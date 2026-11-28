@@ -798,3 +798,45 @@ button.kop-knapp {
 @media (prefers-reduced-motion: reduce) {
     .spinroll-vision-photo img { transition: none; }
 }
+
+
+/* ========================================
+   Startsidan på mobil: porträttbeskuren banner
+   kring motivet som visas i mitten på desktop.
+   Skrivbordsvisningen påverkas inte.
+======================================== */
+@media (max-width: 650px) {
+    /* Endast startbannern, inte produktbilder eller fotocollaget. */
+    img.spinroll-start-banner {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        max-width: none;
+        object-fit: cover;
+        object-position: 50% 50%;
+        z-index: -1;
+    }
+
+    .logga-container {
+        top: 55svh;
+        width: min(88vw, 460px);
+        max-width: none;
+    }
+    .logga-container .start-logga {
+        position: static;
+        height: auto;
+        width: 100%;
+        object-fit: contain;
+    }
+
+    /* Låt mobilbesökaren se hela framsidan innan övergången. */
+    .draperi {
+        margin-top: 64svh;
+        height: 46svh;
+    }
+    .rod-fortsattning {
+        padding-top: 12svh;
+    }
+}
