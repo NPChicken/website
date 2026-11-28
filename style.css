@@ -34,7 +34,7 @@ body {
     min-height: 300vh;
     background-color:#580a17;
     /* Dölj Exile-förhandsvisningen tills besökaren har börjat scrolla. */
-    padding-top: 35vh;
+    padding-top: 17vh;
 }
 
 
@@ -842,6 +842,6 @@ button.kop-knapp {
         height: 50svh;
     }
     .rod-fortsattning {
-        padding-top: 12svh;
+        padding-top: 6svh;
     }
 }
