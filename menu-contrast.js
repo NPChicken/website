@@ -6,9 +6,9 @@
     if (!button) return;
 
     const isPeach = color => {
-        const match = color.match(/^rgba?\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)(?:\\s*,\\s*([\\d.]+))?\\s*\\)$/);
-        if (!match || (match[4] !== undefined && Number(match[4]) < 0.95)) return false;
-        const r = +match[1], g = +match[2], b = +match[3];
+        const values = color.replace(/[^0-9.,]/g, "").split(",").map(Number);
+        if (values.length < 3 || (values.length > 3 && values[3] < 0.95)) return false;
+        const [r, g, b] = values;
         return Math.abs(r - 242) < 18 && Math.abs(g - 201) < 18 && Math.abs(b - 158) < 18;
     };
 
