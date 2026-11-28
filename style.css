@@ -675,7 +675,7 @@ button.kop-knapp {
     z-index: 0;
 }
 .spinroll-vision-wave-top { top: -79px; }
-.spinroll-vision-wave-bottom { bottom: -79px; }
+.spinroll-vision-wave-bottom { bottom: 0; }
 .spinroll-vision-inner {
     position: relative;
     z-index: 1;
