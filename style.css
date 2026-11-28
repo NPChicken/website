@@ -34,9 +34,17 @@ body {
     min-height: 300vh;
     background-color:#580a17;
     /* Dölj Exile-förhandsvisningen tills besökaren har börjat scrolla. */
-    padding-top: 35vh;
+    padding-top: 17vh;
 }
 
+
+/* Stora skrivbordsskärmar (t.ex. 2560×1440): visa först hela bannern.
+   Full HD behåller sin nuvarande placering av produktpreviewn. */
+@media (min-width: 2200px) and (min-height: 1200px) {
+    .rod-fortsattning {
+        padding-top: 31vh;
+    }
+}
 
 /* Placera modellen och köpsektionen bredvid varandra */
 .produkt-sektion {
@@ -231,8 +239,9 @@ img {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 5;
-    width: 100%;
-    max-width: 800px;
+    /* Samma relativa storlek på 1920p och 2560p, men aldrig utanför skärmen. */
+    width: min(calc(100vw - 48px), clamp(700px, 41.667vw, 1200px));
+    max-width: none;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -841,6 +850,6 @@ button.kop-knapp {
         height: 50svh;
     }
     .rod-fortsattning {
-        padding-top: 12svh;
+        padding-top: 6svh;
     }
 }
