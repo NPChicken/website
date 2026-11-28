@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nyheter från SpinRoll UF – följ arbetet med Exile, våra spel och det som händer bakom kulisserna.">
+    <title>Nyheter | SpinRoll UF</title>
+    <link rel="icon" type="image/png" href="/pictures/d20.png">
+    <!-- Återanvänd produktsidans grundstil, så meny och typografi känns igen. -->
+    <link rel="stylesheet" href="style-exile.css">
+    <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="style-nyheter.css?v=20261128-tighter-spacing">
+    <link rel="stylesheet" href="menu-contrast.css?v=20261128-peach">
+</head>
+<body>
+    <button class="menyknapp" id="menyknapp"
+        aria-label="Öppna meny" aria-expanded="false" aria-controls="sidomeny">☰</button>
+    <nav class="sidomeny" id="sidomeny" aria-label="Huvudmeny">
+        <a href="index.html">Hem</a>
+        <a href="exile.html">Exile</a>
+        <a href="om-oss.html">Om oss</a>
+        <a href="nyheter.html" aria-current="page">Nyheter</a>
+    </nav>
+
+    <main class="news-main" id="innehall">
+        <header class="news-heading">
+            <a class="exile-brand" href="index.html" aria-label="SpinRoll UF – startsidan">
+                <img src="pictures/logo.png" alt="SpinRoll UF">
+            </a>
+            <span class="exile-eyebrow">DET SENASTE FRÅN SPINROLL UF</span>
+            <h1>NYHETER</h1>
+            <p class="news-tagline">Från idé till spelbord.</p>
+        </header>
+
+        <section class="news-hero" aria-labelledby="news-hero-title">
+            <div class="news-hero-art">
+                <div class="news-card-carousel" id="news-card-carousel" role="region"
+                     aria-roledescription="bildspel" aria-label="Bläddra bland kort från Exile">
+                    <div class="news-card-stage" id="news-card-stage"></div>
+                    <button class="news-carousel-arrow news-carousel-prev" type="button"
+                            id="news-carousel-prev" aria-label="Föregående kort">‹</button>
+                    <button class="news-carousel-arrow news-carousel-next" type="button"
+                            id="news-carousel-next" aria-label="Nästa kort">›</button>
+                    <span class="news-carousel-status" id="news-carousel-status"
+                          role="status" aria-live="polite" aria-atomic="true"></span>
+                </div>
+            </div>
+            <div class="news-hero-copy">
+                <span class="exile-kicker">BAKOM KULISSERNA</span>
+                <h2 id="news-hero-title">Följ spelet från <span>första idé till sista kort.</span></h2>
+                <p>Här samlar vi det senaste från SpinRoll UF. Följ utvecklingen av Exile, våra projekt och allt som händer längs vägen.</p>
+                <a class="news-primary-link" href="exile.html">Upptäck Exile <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section class="news-updates" aria-labelledby="news-updates-title">
+            <div class="news-section-header">
+                <div>
+                    <span class="exile-kicker">SPINROLL / AKTUELLT</span>
+                    <h2 id="news-updates-title">Senaste nytt.</h2>
+                </div>
+                <span class="news-section-rule" aria-hidden="true"></span>
+            </div>
+
+            <!-- Nyhetsartiklar placeras här när det finns verkliga publiceringar.
+                 Lägg inte till påhittade nyheter eller publiceringsdatum. -->
+            <div class="news-empty">
+                <div class="news-empty-symbol" aria-hidden="true">✳</div>
+                <div>
+                    <span class="news-empty-label">INGA NYHETER PUBLICERADE ÄN</span>
+                    <h3>Det här är bara början.</h3>
+                    <p>Snart hittar du våra senaste uppdateringar här. Under tiden kan du upptäcka Exile och lära känna personerna bakom spelet.</p>
+                    <div class="news-links">
+                        <a href="exile.html">Läs om Exile <span aria-hidden="true">↗</span></a>
+                        <a href="om-oss.html">Lär känna oss <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-bottom">
+            <span class="exile-kicker">SPINROLL UF</span>
+            <p>Vi skapar spel som för människor närmare varandra.</p>
+            <a href="om-oss.html">Mer om oss <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
+
+    <!-- Gemensam sidfot -->
+        <footer class="spinroll-footer">
+            <div class="spinroll-footer-grid">
+                <div>
+                    <a href="index.html"><img class="footer-logo" src="pictures/logo.png" alt="SpinRoll UF"></a>
+                </div>
+                <section>
+                    <h2>Nyhetsbrev</h2>
+                    <p>Få nyheter om Exile och SpinRoll UF.</p>
+                    <div id="sib-form-container" class="sib-form-container">
+                        <div id="success-message" class="sib-form-message-panel" aria-live="polite">
+                            <span class="sib-form-message-panel__inner-text">Din prenumeration har registrerats.</span>
+                        </div>
+                        <div id="error-message" class="sib-form-message-panel" aria-live="polite">
+                            <span class="sib-form-message-panel__inner-text">Det gick inte att registrera din e-postadress. Försök igen.</span>
+                        </div>
+                        <div id="sib-container">
+                            <form id="sib-form" method="POST" action="https://af36d876.sibforms.com/serve/MUIFAOG-b0QKm3M3pDNDpLhLX-ugaO2yENql6vDGOIvn5oX87ZIbWqXPOmYbuO2uMygLgJFtSSFdXLPRXASgMmmhrycAx6N2xEF0QpjDxNHADZvSMejjNV58OMmoy81viOS4nvJ1RtY8iFwKsU2b6RJWYk7XX_jby45fgd4bJ4D6qcFnXB8j_MFwisQnv_LgwiG2a6hck9qVXx9WOg==" class="footer-newsletter" data-type="subscription">
+                                <div class="sib-input sib-form-block">
+                                    <div class="form__entry entry_block">
+                                        <div class="form__label-row">
+                                            <label for="footer-email">E-postadress</label>
+                                            <div class="entry__field">
+                                                <input class="input" id="footer-email" name="EMAIL" type="email" autocomplete="email" placeholder="din@epost.se" data-required="true" required>
+                                            </div>
+                                        </div>
+                                        <label class="entry__error entry__error--primary" aria-live="polite"></label>
+                                    </div>
+                                </div>
+                                <!-- Google reCAPTCHA (från Brevos HTML-kod) -->
+                                <div class="sib-captcha sib-form-block">
+                                    <div class="form__entry entry_block">
+                                        <div class="form__label-row">
+                                            <div class="g-recaptcha sib-visible-recaptcha"
+                                                 id="sib-captcha"
+                                                 data-sitekey="6LfD9DEuAAAAABzURKyZY0KmJ-1rSXKmKPjl8K0S"
+                                                 data-callback="handleCaptchaResponse"></div>
+                                        </div>
+                                        <label class="entry__error entry__error--primary" aria-live="polite"></label>
+                                    </div>
+                                </div>
+                                <div class="sib-optin sib-form-block" data-required="true">
+                                    <div class="form__entry entry_mcq">
+                                        <div class="form__label-row">
+                                            <label class="footer-consent">
+                                                <input type="checkbox" name="OPT_IN" value="1" class="input_replaced" required>
+                                                <span>Jag samtycker till att SpinRoll UF skickar nyhetsbrev till min e-postadress.</span>
+                                            </label>
+                                        </div>
+                                        <label class="entry__error entry__error--primary" aria-live="polite"></label>
+                                    </div>
+                                </div>
+                                <div class="sib-form-block">
+                                    <button class="sib-form-block__button sib-form-block__button-with-loader" type="submit">
+                                        <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-189.946-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/></svg>
+                                        Prenumerera
+                                    </button>
+                                </div>
+                                <div class="footer-honeypot" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+                                <input type="hidden" name="locale" value="en">
+                                <p class="footer-note">Vi använder Brevo för att hantera nyhetsbrev. Du kan avregistrera dig via länken i varje utskick.</p>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Kontakt &amp; information</h2>
+                    <address class="footer-contact">
+                        <strong>SpinRoll UF</strong>
+                        <span>Hydrovägen 3, Västerås, Sverige</span>
+                        <a href="mailto:john.svartstrom@hitachigymnasiet.se">John Svartström: john.svartstrom@hitachigymnasiet.se</a>
+                        <a href="mailto:Julius.saers@hitachigymnasiet.se">Julius Saers: Julius.saers@hitachigymnasiet.se</a>
+                        <a href="mailto:wictor.fredriksson@hitachigymnasiet.se">Wictor Fredriksson: wictor.fredriksson@hitachigymnasiet.se</a>
+                        <a href="mailto:ida.tengner@hitachigymnasiet.se">Ida Tengnér: ida.tengner@hitachigymnasiet.se</a>
+                    </address>
+                    <a class="footer-about-link" href="om-oss.html">Om oss</a>
+                </section>
+            </div>
+            <div class="spinroll-footer-bottom">© 2026 SpinRoll UF</div>
+        </footer>
+    <script>
+        const menyknapp = document.getElementById("menyknapp");
+        const sidomeny = document.getElementById("sidomeny");
+        function closeMenu() {
+            sidomeny.classList.remove("oppen");
+            menyknapp.textContent = "☰";
+            menyknapp.setAttribute("aria-expanded", "false");
+            menyknapp.setAttribute("aria-label", "Öppna meny");
+        }
+        menyknapp.addEventListener("click", () => {
+            const oppen = sidomeny.classList.toggle("oppen");
+            menyknapp.textContent = oppen ? "×" : "☰";
+            menyknapp.setAttribute("aria-expanded", String(oppen));
+            menyknapp.setAttribute("aria-label", oppen ? "Stäng meny" : "Öppna meny");
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && sidomeny.classList.contains("oppen")) closeMenu();
+        });
+        // Kortkarusell: behåll samma DOM-element så CSS kan animera deras
+        // positioner när man bläddrar, istället för att byta ut bilderna direkt.
+        const newsCardData = [
+            { src: "pictures/Fireball!.png", alt: "Fireball" },
+            { src: "pictures/Magic hand!.png", alt: "Magic Hand" },
+            { src: "pictures/The hat!.png", alt: "The Hat" },
+            { src: "pictures/Jester!! red.png", alt: "Jester, rött" },
+            { src: "pictures/Jester!! blue.png", alt: "Jester, blått" }
+        ];
+        const newsStage = document.getElementById("news-card-stage");
+        const newsStatus = document.getElementById("news-carousel-status");
+        const newsCarousel = document.getElementById("news-card-carousel");
+        const newsSlides = newsCardData.map((card) => {
+            const slide = document.createElement("div");
+            slide.className = "news-carousel-card";
+            const img = document.createElement("img");
+            img.src = card.src;
+            img.alt = "";
+            img.loading = "eager";
+            img.decoding = "async";
+            img.draggable = false;
+            slide.appendChild(img);
+            newsStage.appendChild(slide);
+            return slide;
+        });
+        let newsCardIndex = 0;
+
+        function renderNewsCards() {
+            newsSlides.forEach((slide, index) => {
+                const offset = (index - newsCardIndex + newsSlides.length) % newsSlides.length;
+                const position = ["center", "right", "far-right", "far-left", "left"][offset];
+                slide.dataset.position = position;
+                slide.setAttribute("aria-hidden", String(position !== "center"));
+            });
+            newsStatus.textContent = "Kort " + (newsCardIndex + 1) + " av " +
+                newsCardData.length + ": " + newsCardData[newsCardIndex].alt;
+        }
+
+        function changeNewsCard(direction) {
+            newsCardIndex = (newsCardIndex + direction + newsSlides.length) % newsSlides.length;
+            renderNewsCards();
+        }
+        document.getElementById("news-carousel-prev")
+            .addEventListener("click", () => changeNewsCard(-1));
+        document.getElementById("news-carousel-next")
+            .addEventListener("click", () => changeNewsCard(1));
+        newsCarousel.addEventListener("keydown", event => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                changeNewsCard(event.key === "ArrowRight" ? 1 : -1);
+            }
+        });
+        renderNewsCards();
+    </script>
+    <!-- Samma nyhetsbrevsfunktion och bekräftelse som på övriga sidor. -->
+    <script>
+        function handleCaptchaResponse() {
+            const captcha = document.getElementById("sib-captcha");
+            if (captcha) captcha.dispatchEvent(new Event("captchaChange"));
+        }
+        window.LOCALE = "en";
+        window.EMAIL_INVALID_MESSAGE = "Ange en giltig e-postadress.";
+        window.REQUIRED_ERROR_MESSAGE = "Det här fältet måste fyllas i.";
+        window.GENERIC_INVALID_MESSAGE = "Kontrollera uppgifterna och försök igen.";
+        window.translation = {common: {selectedList: "{quantity} lista vald", selectedLists: "{quantity} listor valda"}};
+        window.AUTOHIDE = false;
+    </script>
+    <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+    <script defer src="footer.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js?hl=sv" async defer></script>
+    <script src="menu-contrast.js?v=20261128-peach" defer></script>
+</body>
+</html>

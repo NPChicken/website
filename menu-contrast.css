@@ -1,0 +1,17 @@
+/* SpinRolls egna färger – inga blend modes som skiftar persika till blått.
+   JS sätter .menyknapp-over-peach när knappen ligger ovanpå en ljus yta. */
+.menyknapp,
+.menyknapp:has(+ .sidomeny.oppen) {
+    color: #f2c99e;
+    background: transparent;
+    mix-blend-mode: normal;
+    transition: color .16s ease;
+}
+.menyknapp.menyknapp-over-peach:not(:has(+ .sidomeny.oppen)) {
+    color: #580a17;
+}
+.menyknapp[aria-controls="sidomeny"] { border-color: currentColor; }
+.menyknapp:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+    .menyknapp { transition: none; }
+}
