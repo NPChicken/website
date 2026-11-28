@@ -664,15 +664,34 @@ button.kop-knapp {
     background: #f2c99e;
     color: #580a17;
     font-family: Arial, sans-serif;
+    /* Oregelbundna, mjuka kanter skiljer av företagets kapitel från Exile. */
+    clip-path: polygon(
+        0 18px, 8% 13px, 19% 19px, 32% 9px, 46% 16px, 60% 7px,
+        74% 13px, 87% 8px, 100% 17px,
+        100% calc(100% - 13px), 89% calc(100% - 8px),
+        75% calc(100% - 18px), 62% calc(100% - 9px),
+        47% calc(100% - 16px), 33% calc(100% - 7px),
+        18% calc(100% - 17px), 7% calc(100% - 9px),
+        0 calc(100% - 15px)
+    );
 }
-.spinroll-vision::before {
+.spinroll-vision::before,
+.spinroll-vision::after {
     content: "";
     position: absolute;
-    top: -12px;
     left: 0;
     right: 0;
-    height: 12px;
+    height: 26px;
     background: #b73c54;
+    pointer-events: none;
+}
+.spinroll-vision::before {
+    top: 5px;
+    clip-path: polygon(0 45%, 25% 30%, 50% 10%, 75% 25%, 100% 45%, 100% 100%, 0 100%);
+}
+.spinroll-vision::after {
+    bottom: 5px;
+    clip-path: polygon(0 0, 100% 0, 100% 55%, 75% 60%, 50% 90%, 25% 65%, 0 55%);
 }
 .spinroll-vision-inner {
     width: min(1180px, 100%);
@@ -700,12 +719,6 @@ button.kop-knapp {
     font-weight: 900;
     text-wrap: balance;
 }
-.spinroll-vision-subtitle {
-    margin: 25px 0 0;
-    font-size: clamp(20px, 2.5vw, 30px);
-    line-height: 1.35;
-    font-weight: 600;
-}
 .spinroll-vision-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
@@ -720,7 +733,7 @@ button.kop-knapp {
 }
 .spinroll-vision-story p:last-child { margin-bottom: 0; }
 .spinroll-vision-story strong { font-weight: 800; }
-.spinroll-vision-story p:nth-child(2) {
+.spinroll-vision-story p:nth-child(3) {
     font-size: clamp(18px, 1.8vw, 22px);
     font-weight: 800;
     line-height: 1.5;
@@ -790,7 +803,6 @@ button.kop-knapp {
     }
     .spinroll-vision-intro { margin-bottom: 34px; }
     .spinroll-vision h2 { font-size: clamp(38px, 10vw, 53px); }
-    .spinroll-vision-subtitle { margin-top: 17px; }
     .spinroll-vision-story p { margin-bottom: 17px; }
     .spinroll-vision-gallery {
         gap: 8px;
