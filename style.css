@@ -231,8 +231,9 @@ img {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 5;
-    width: 100%;
-    max-width: 800px;
+    /* Samma relativa storlek på 1920p och 2560p, men aldrig utanför skärmen. */
+    width: min(calc(100vw - 48px), clamp(700px, 41.667vw, 1200px));
+    max-width: none;
     display: flex;
     justify-content: center;
     align-items: center;
