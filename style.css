@@ -823,8 +823,9 @@ button.kop-knapp {
     }
 
     .logga-container {
-        top: 55svh;
-        width: min(88vw, 460px);
+        /* Lägg loggan närmare övergången från motivet till vinrött. */
+        top: 67svh;
+        width: min(94vw, 490px);
         max-width: none;
     }
     .logga-container .start-logga {
