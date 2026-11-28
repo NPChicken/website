@@ -17,17 +17,17 @@
 /* Exile-kort: tre synliga kort i perspektiv, med två dolda för sömlös bläddring. */
 .news-hero-art {
     position: relative; display: flex; align-items: center; justify-content: center;
-    min-width: 0; min-height: 440px; isolation: isolate;
+    min-width: 0; min-height: 500px; isolation: isolate;
 }
 .news-card-carousel {
     position: relative; width: 100%; max-width: 560px;
-    height: 430px; --card-shift: 135px;
+    height: 490px; --card-shift: 158px;
 }
 .news-card-stage { position: absolute; inset: 0; perspective: 1100px; pointer-events: none; }
 .news-carousel-card {
     position: absolute;
     left: 50%; top: 50%;
-    width: clamp(145px, 42%, 220px);
+    width: clamp(170px, 49%, 255px);
     aspect-ratio: 0.72;
     transform-style: preserve-3d;
     transform-origin: center;
@@ -51,37 +51,37 @@
 .news-carousel-card[data-position="left"] {
     z-index: 3; opacity: .95;
     transform: translate(-50%,-50%) translateX(calc(-1 * var(--card-shift)))
-               rotateY(45deg) scale(.85);
+               rotateY(-45deg) scale(.89);
     filter: brightness(.84);
 }
 .news-carousel-card[data-position="right"] {
     z-index: 3; opacity: .95;
     transform: translate(-50%,-50%) translateX(var(--card-shift))
-               rotateY(-45deg) scale(.85);
+               rotateY(45deg) scale(.89);
     filter: brightness(.84);
 }
 .news-carousel-card[data-position="far-left"] {
     z-index: 1; opacity: 0;
     transform: translate(-50%,-50%) translateX(calc(-2.2 * var(--card-shift)))
-               rotateY(55deg) scale(.68);
+               rotateY(-55deg) scale(.72);
 }
 .news-carousel-card[data-position="far-right"] {
     z-index: 1; opacity: 0;
     transform: translate(-50%,-50%) translateX(calc(2.2 * var(--card-shift)))
-               rotateY(-55deg) scale(.68);
+               rotateY(55deg) scale(.72);
 }
 .news-carousel-arrow {
     position: absolute; top: 50%; z-index: 9;
     transform: translateY(-50%);
     display: grid; place-items: center;
     width: 45px; height: 45px;
-    border: 1px solid #f2c99e; border-radius: 12px;
-    background: #580a17; color: #f2c99e;
+    border: 0; border-radius: 0;
+    background: transparent; color: #f2c99e;
     font: 35px/1 Arial, sans-serif;
     cursor: pointer;
     transition: background-color .2s, color .2s;
 }
-.news-carousel-arrow:hover { background: #f2c99e; color: #580a17; }
+.news-carousel-arrow:hover { background: transparent; color: #fff; }
 .news-carousel-arrow:focus-visible { outline: 3px solid #f2c99e; outline-offset: 4px; }
 .news-carousel-prev { left: 0; }
 .news-carousel-next { right: 0; }
@@ -134,9 +134,9 @@
 .news-main a:focus-visible, .news-footer a:focus-visible { outline: 3px solid #f2c99e; outline-offset: 5px; }
 @media (max-width: 850px) {
     .news-hero { grid-template-columns: 1fr; gap: 4px; }
-    .news-hero-art { min-height: 360px; }
-    .news-card-carousel { height: 350px; --card-shift: 115px; }
-    .news-carousel-card { width: clamp(140px, 43%, 195px); }
+    .news-hero-art { min-height: 400px; }
+    .news-card-carousel { height: 390px; --card-shift: 120px; }
+    .news-carousel-card { width: clamp(160px, 46%, 215px); }
     .news-hero-copy { text-align: center; }
     .news-hero-copy p { margin-left: auto; margin-right: auto; }
 }
@@ -144,10 +144,10 @@
     .news-main { padding: 32px 16px 0; }
     .news-heading { margin-bottom: 18px; }
     .news-heading h1 { font-size: clamp(48px, 13vw, 76px); }
-    .news-hero-art { min-height: 295px; }
-    .news-card-carousel { height: 290px; --card-shift: 76px; }
-    .news-carousel-card { width: clamp(126px, 42%, 160px); }
-    .news-carousel-arrow { width: 36px; height: 42px; font-size: 29px; border-radius: 9px; }
+    .news-hero-art { min-height: 335px; }
+    .news-card-carousel { height: 330px; --card-shift: 82px; }
+    .news-carousel-card { width: clamp(144px, 45%, 180px); }
+    .news-carousel-arrow { width: 36px; height: 42px; font-size: 34px; border-radius: 0; }
     .news-hero { padding-bottom: 25px; }
     .news-hero-copy h2 { font-size: 33px; }
     .news-updates { padding: 65px 0 75px; }
