@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nyheter och uppdateringar från SpinRoll UF om Exile och våra spelprojekt.">
+    <title>Nyheter | SpinRoll UF</title>
+    <link rel="icon" type="image/png" href="/pictures/d20.png">
+    <link rel="stylesheet" href="style-om-oss.css">
+    <link rel="stylesheet" href="style-nyheter.css">
+</head>
+<body>
+    <button class="menyknapp" id="menyknapp" aria-label="Öppna meny"
+            aria-expanded="false" aria-controls="sidomeny">☰</button>
+    <nav class="sidomeny" id="sidomeny" aria-label="Huvudmeny">
+        <a href="index.html">Hem</a>
+        <a href="exile.html">Exile</a>
+        <a href="om-oss.html">Om oss</a>
+        <a href="nyheter.html" aria-current="page">Nyheter</a>
+    </nav>
+
+    <main class="news-main">
+        <a class="news-brand" href="index.html" aria-label="SpinRoll UF – startsidan">
+            <img src="pictures/logo.png" alt="SpinRoll UF">
+        </a>
+        <header class="news-intro">
+            <p class="news-eyebrow">SPINROLL UF / NYHETER</p>
+            <h1>Det senaste från <em>SpinRoll.</em></h1>
+            <p>Här samlar vi nyheter, uppdateringar och glimtar bakom kulisserna från våra spelprojekt.</p>
+        </header>
+        <section class="news-feed" aria-labelledby="news-feed-title">
+            <div class="news-section-heading">
+                <h2 id="news-feed-title">Nyheter</h2>
+                <span>Följ utvecklingen</span>
+            </div>
+            <!-- Lägg till riktiga nyheter här när de publiceras. Inga påhittade datum eller händelser. -->
+            <article class="news-empty">
+                <span class="news-decoration" aria-hidden="true">✦</span>
+                <p class="news-overline">SNART HÄNDER DET MER</p>
+                <h3>Här kommer våra uppdateringar.</h3>
+                <p>Vi har inte publicerat några nyheter här ännu. Under tiden kan du läsa om Exile och lära känna oss bakom SpinRoll UF.</p>
+                <div class="news-actions">
+                    <a href="exile.html">Upptäck Exile <span aria-hidden="true">↗</span></a>
+                    <a href="om-oss.html">Om oss <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer class="news-footer">
+        <a href="index.html">SpinRoll UF</a>
+        <span>© 2026 SpinRoll UF</span>
+    </footer>
+    <script>
+        const menyknapp = document.getElementById("menyknapp");
+        const sidomeny = document.getElementById("sidomeny");
+        menyknapp.addEventListener("click", () => {
+            const oppen = sidomeny.classList.toggle("oppen");
+            menyknapp.textContent = oppen ? "×" : "☰";
+            menyknapp.setAttribute("aria-expanded", String(oppen));
+            menyknapp.setAttribute("aria-label", oppen ? "Stäng meny" : "Öppna meny");
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && sidomeny.classList.contains("oppen")) menyknapp.click();
+        });
+    </script>
+</body>
+</html>
