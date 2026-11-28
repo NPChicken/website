@@ -1,0 +1,26 @@
+/* SpinRoll UF – nyhetssida */
+body { background: #580a17; color: #f2c99e; font-family: Arial, Helvetica, sans-serif; }
+.news-main { width: min(1100px, 100% - 42px); margin: 0 auto; padding: 42px 0 110px; }
+.news-brand { display: block; width: fit-content; margin: 0 auto 70px; }
+.news-brand img { width: clamp(150px, 22vw, 225px); height: auto; display: block; }
+.news-intro { text-align: center; max-width: 770px; margin: 0 auto 90px; }
+.news-eyebrow, .news-overline { font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+.news-intro h1 { color: #fff; font-size: clamp(43px, 7vw, 82px); letter-spacing: -.055em; line-height: 1.08; margin: 19px 0 23px; }
+.news-intro h1 em { color: #f2c99e; font-family: Georgia, serif; font-weight: 400; }
+.news-intro > p:last-child { color: #edc4c5; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.65; }
+.news-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.news-section-heading h2 { font-size: 26px; color: #fff; margin: 0; }
+.news-section-heading span { font-size: 13px; color: #ddb4b8; }
+.news-empty { border: 1px solid rgba(242,201,158,.25); border-radius: 20px; padding: clamp(29px,5vw,66px); background: linear-gradient(135deg, #741a2b, #480914); }
+.news-decoration { color: #f2c99e; font-size: 34px; }
+.news-overline { margin: 18px 0 10px; }
+.news-empty h3 { color: #fff; font-size: clamp(25px,3.8vw,39px); margin: 0 0 14px; }
+.news-empty > p:not(.news-overline) { color: #eed0ca; max-width: 600px; line-height: 1.7; }
+.news-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 28px; }
+.news-actions a { display: inline-flex; gap: 18px; align-items: center; padding: 13px 18px; border-radius: 9px; border: 1px solid rgba(242,201,158,.45); color: #f2c99e; text-decoration: none; font-weight: 700; }
+.news-actions a:first-child { background: #f2c99e; color: #580a17; }
+.news-actions a:hover { filter: brightness(1.13); }
+.news-footer { border-top: 1px solid rgba(242,201,158,.22); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 26px max(22px, calc((100vw - 1100px)/2)); font-size: 13px; color: #dec0be; }
+.news-footer a { color: #f2c99e; text-decoration: none; font-weight: 800; }
+.sidomeny a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 600px) { .news-brand { margin-bottom: 50px; } .news-intro { margin-bottom: 58px; } .news-section-heading { flex-wrap: wrap; } }
