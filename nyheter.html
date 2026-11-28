@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="/pictures/d20.png">
     <!-- Återanvänd produktsidans grundstil, så meny och typografi känns igen. -->
     <link rel="stylesheet" href="style-exile.css">
-    <link rel="stylesheet" href="style-nyheter.css?v=20261128-exile-theme">
+    <link rel="stylesheet" href="style-nyheter.css?v=20261128-card-carousel">
 </head>
 <body>
     <button class="menyknapp" id="menyknapp"
@@ -31,10 +31,17 @@
         </header>
 
         <section class="news-hero" aria-labelledby="news-hero-title">
-            <div class="news-hero-art" aria-hidden="true">
-                <div class="news-art-halo"></div>
-                <img class="news-art-eclipse" src="pictures/eclipse.png" alt="">
-                <span class="news-art-word">SPINROLL</span>
+            <div class="news-hero-art">
+                <div class="news-card-carousel" id="news-card-carousel" role="region"
+                     aria-roledescription="bildspel" aria-label="Bläddra bland kort från Exile">
+                    <div class="news-card-stage" id="news-card-stage"></div>
+                    <button class="news-carousel-arrow news-carousel-prev" type="button"
+                            id="news-carousel-prev" aria-label="Föregående kort">‹</button>
+                    <button class="news-carousel-arrow news-carousel-next" type="button"
+                            id="news-carousel-next" aria-label="Nästa kort">›</button>
+                    <span class="news-carousel-status" id="news-carousel-status"
+                          role="status" aria-live="polite" aria-atomic="true"></span>
+                </div>
             </div>
             <div class="news-hero-copy">
                 <span class="exile-kicker">BAKOM KULISSERNA</span>
@@ -98,6 +105,59 @@
         document.addEventListener("keydown", event => {
             if (event.key === "Escape" && sidomeny.classList.contains("oppen")) closeMenu();
         });
+        // Kortkarusell: behåll samma DOM-element så CSS kan animera deras
+        // positioner när man bläddrar, istället för att byta ut bilderna direkt.
+        const newsCardData = [
+            { src: "pictures/Fireball!.png", alt: "Fireball" },
+            { src: "pictures/Magic hand!.png", alt: "Magic Hand" },
+            { src: "pictures/The hat!.png", alt: "The Hat" },
+            { src: "pictures/Jester!! red.png", alt: "Jester, rött" },
+            { src: "pictures/Jester!! blue.png", alt: "Jester, blått" }
+        ];
+        const newsStage = document.getElementById("news-card-stage");
+        const newsStatus = document.getElementById("news-carousel-status");
+        const newsCarousel = document.getElementById("news-card-carousel");
+        const newsSlides = newsCardData.map((card) => {
+            const slide = document.createElement("div");
+            slide.className = "news-carousel-card";
+            const img = document.createElement("img");
+            img.src = card.src;
+            img.alt = "";
+            img.loading = "eager";
+            img.decoding = "async";
+            img.draggable = false;
+            slide.appendChild(img);
+            newsStage.appendChild(slide);
+            return slide;
+        });
+        let newsCardIndex = 0;
+
+        function renderNewsCards() {
+            newsSlides.forEach((slide, index) => {
+                const offset = (index - newsCardIndex + newsSlides.length) % newsSlides.length;
+                const position = ["center", "right", "far-right", "far-left", "left"][offset];
+                slide.dataset.position = position;
+                slide.setAttribute("aria-hidden", String(position !== "center"));
+            });
+            newsStatus.textContent = "Kort " + (newsCardIndex + 1) + " av " +
+                newsCardData.length + ": " + newsCardData[newsCardIndex].alt;
+        }
+
+        function changeNewsCard(direction) {
+            newsCardIndex = (newsCardIndex + direction + newsSlides.length) % newsSlides.length;
+            renderNewsCards();
+        }
+        document.getElementById("news-carousel-prev")
+            .addEventListener("click", () => changeNewsCard(-1));
+        document.getElementById("news-carousel-next")
+            .addEventListener("click", () => changeNewsCard(1));
+        newsCarousel.addEventListener("keydown", event => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                changeNewsCard(event.key === "ArrowRight" ? 1 : -1);
+            }
+        });
+        renderNewsCards();
     </script>
 </body>
 </html>
