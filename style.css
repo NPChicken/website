@@ -684,6 +684,12 @@ button.kop-knapp {
     font-weight: 900;
     text-wrap: balance;
 }
+.spinroll-vision-subtitle {
+    margin: 22px 0 0;
+    font-size: clamp(19px, 2vw, 25px);
+    line-height: 1.35;
+    font-weight: 700;
+}
 .spinroll-vision-line {
     display: block;
     width: 72px;
