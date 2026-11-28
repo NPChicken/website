@@ -1,19 +1,17 @@
-/* Delad navigationskontrast för publika sidor.
-   Difference blandar en vit ikon med färgen bakom den: ljus ikon på
-   mörka ytor och mörk ikon på ljusa ytor, även under scrollning. */
+/* SpinRolls egna färger – inga blend modes som skiftar persika till blått.
+   JS sätter .menyknapp-over-peach när knappen ligger ovanpå en ljus yta. */
 .menyknapp,
 .menyknapp:has(+ .sidomeny.oppen) {
-    color: #fff;
+    color: #f2c99e;
     background: transparent;
-    mix-blend-mode: difference;
-    /* Viktigt: en opak bakgrund skulle dölja ytan som ska avgöra kontrasten. */
+    mix-blend-mode: normal;
+    transition: color .16s ease;
 }
-.menyknapp:focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 4px;
+.menyknapp.menyknapp-over-peach:not(:has(+ .sidomeny.oppen)) {
+    color: #580a17;
 }
-/* Exile/Nyheter har redan en inramad menyknapp – låt också ramen
-   anpassas till bakgrunden och undvik en fast vinröd platta. */
-.menyknapp[aria-controls="sidomeny"] {
-    border-color: currentColor;
+.menyknapp[aria-controls="sidomeny"] { border-color: currentColor; }
+.menyknapp:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+    .menyknapp { transition: none; }
 }
