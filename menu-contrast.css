@@ -1,7 +1,8 @@
 /* Delad navigationskontrast för publika sidor.
    Difference blandar en vit ikon med färgen bakom den: ljus ikon på
    mörka ytor och mörk ikon på ljusa ytor, även under scrollning. */
-.menyknapp {
+.menyknapp,
+.menyknapp:has(+ .sidomeny.oppen) {
     color: #fff;
     background: transparent;
     mix-blend-mode: difference;
