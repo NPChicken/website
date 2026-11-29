@@ -311,8 +311,28 @@
                         <input type="text" id="news-title" maxlength="160" required placeholder="Vad vill ni berätta?">
                         <label for="news-summary">Kort introduktion</label>
                         <textarea id="news-summary" rows="2" maxlength="450" required placeholder="Visas i nyhetsöversikten"></textarea>
-                        <label for="news-body">Artikeltext</label>
-                        <textarea id="news-body" rows="9" maxlength="12000" required placeholder="Skriv själva nyheten här. Dela upp texten i stycken med en tom rad."></textarea>
+                        <label for="news-body-editor">Artikeltext</label>
+                        <p class="stock-muted">Markera texten för att formatera den. Du kan också infoga bilder direkt i artikeln.</p>
+                        <div class="news-editor" id="news-editor">
+                            <div class="news-editor-toolbar" role="toolbar" aria-label="Formatera artikeltext">
+                                <button type="button" data-news-command="bold" title="Fetstil" aria-label="Fetstil"><strong>B</strong></button>
+                                <button type="button" data-news-command="italic" title="Kursiv" aria-label="Kursiv"><em>I</em></button>
+                                <button type="button" data-news-command="underline" title="Understrykning" aria-label="Understrykning"><u>U</u></button>
+                                <span class="news-editor-toolbar-divider" aria-hidden="true"></span>
+                                <button type="button" data-news-block="p" aria-label="Brödtext">Text</button>
+                                <button type="button" data-news-block="h2" aria-label="Rubrik nivå 2">Rubrik</button>
+                                <button type="button" data-news-block="h3" aria-label="Underrubrik">Underrubrik</button>
+                                <span class="news-editor-toolbar-divider" aria-hidden="true"></span>
+                                <button type="button" data-news-command="insertUnorderedList" aria-label="Punktlista">Punktlista</button>
+                                <button type="button" data-news-command="insertOrderedList" aria-label="Numrerad lista">Numrerad</button>
+                                <button type="button" id="news-editor-link" aria-label="Infoga eller ändra länk">Länk</button>
+                                <button type="button" id="news-editor-image" aria-label="Infoga bild i artikeltexten">Bild</button>
+                                <button type="button" data-news-command="removeFormat" aria-label="Rensa formatering">Rensa</button>
+                            </div>
+                            <div id="news-body-editor" class="news-editor-surface" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Artikeltext" data-placeholder="Skriv din artikel här…" spellcheck="true"></div>
+                        </div>
+                        <input id="news-editor-image-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                        <p class="stock-muted" id="news-editor-help">Bilder får vara högst 5 MB. Bilden laddas upp när du infogar den. Ta bort den ur texten med Backspace eller Delete.</p>
                         <label for="news-image">Bild i nyhetsflödet (JPG, PNG eller WebP, max 5 MB)</label>
                         <p class="stock-muted">Den mindre bilden som syns bredvid notisen på nyhetssidan.</p>
                         <input id="news-image" type="file" accept="image/jpeg,image/png,image/webp">
