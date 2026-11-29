@@ -1941,6 +1941,47 @@ $("staff-news-form").addEventListener("submit", async event => {
     } finally { button.disabled = false; }
 });
 
+// Client-side workspace navigation; authentication and RLS remain unchanged.
+const staffSections = {
+    overview: "Översikt",
+    orders: "Beställningar",
+    stock: "Lager & leveranser",
+    analytics: "Försäljning & analys",
+    news: "Nyheter",
+    calendar: "Kalendarium"
+};
+function selectStaffSection(section, updateHistory = true) {
+    const target = Object.prototype.hasOwnProperty.call(staffSections, section) ? section : "overview";
+    document.querySelectorAll("[data-staff-panel]").forEach(panel => {
+        panel.hidden = panel.dataset.staffPanel !== target;
+    });
+    document.querySelectorAll("[data-staff-view]").forEach(button => {
+        const active = button.dataset.staffView === target;
+        button.classList.toggle("is-active", active);
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+    });
+    $("staff-active-section-heading").textContent = staffSections[target];
+    if (updateHistory) {
+        const url = new URL(window.location.href);
+        url.hash = "panel-" + target;
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+}
+function staffSectionFromHash() {
+    const match = /^#panel-([a-z]+)$/.exec(window.location.hash);
+    return match && Object.prototype.hasOwnProperty.call(staffSections, match[1]) ? match[1] : "overview";
+}
+document.querySelectorAll("[data-staff-view]").forEach(button => {
+    button.addEventListener("click", () => {
+        selectStaffSection(button.dataset.staffView);
+        $("staff-active-section-heading").scrollIntoView({ block: "start", behavior: "auto" });
+    });
+});
+window.addEventListener("hashchange", () => {
+    if (!$("staff-dashboard").hidden) selectStaffSection(staffSectionFromHash(), false);
+});
+
 function showDashboard(user) {
     if (recoveryMode) return;
     const email = user.email || "";
@@ -1949,6 +1990,7 @@ function showDashboard(user) {
     $("staff-email").textContent = email;
     $("auth-layout").hidden = true;
     $("staff-dashboard").hidden = false;
+    selectStaffSection(staffSectionFromHash(), false);
     showMessage();
     void loadOrders();
     void loadStock();
