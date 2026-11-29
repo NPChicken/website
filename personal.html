@@ -7,8 +7,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Inloggning för SpinRoll UF:s personal.">
     <title>Personal | SpinRoll UF</title>
-    <link rel="stylesheet" href="personal.css?v=20261128-unit-profit-highlight">
-    <script type="module" src="personal.js?v=20261128-unit-profit-highlight"></script>
+    <link rel="stylesheet" href="personal.css?v=20261129-calendar">
+    <script type="module" src="personal.js?v=20261129-calendar"></script>
 </head>
 <body>
     <header class="personal-header">
@@ -291,6 +291,48 @@
                         <p class="stock-muted">Testleveranser märks tydligt. Bara markerade testleveranser kan rensas utan lagerjustering.</p>
                         <button type="submit" class="stock-submit">Registrera kommande leverans</button>
                     </form>
+                </div>
+            </section>
+            <section class="staff-calendar" id="staff-calendar" aria-labelledby="staff-calendar-heading">
+                <div class="orders-heading">
+                    <div>
+                        <p class="eyebrow">HEMSIDAN / EVENEMANG</p>
+                        <h2 id="staff-calendar-heading">Kalendarium</h2>
+                        <p class="stock-muted">Lägg till mässor, spelträffar och andra evenemang. Ändringarna visas automatiskt på startsidan.</p>
+                    </div>
+                    <button class="outline-button" type="button" id="staff-calendar-refresh">Uppdatera</button>
+                </div>
+                <p class="stock-note" id="staff-calendar-message" role="status" aria-live="polite"></p>
+                <div class="staff-calendar-layout">
+                    <form class="stock-panel staff-calendar-form" id="staff-calendar-form">
+                        <h3 id="staff-calendar-form-heading">Nytt evenemang</h3>
+                        <input type="hidden" id="calendar-edit-id">
+                        <label for="calendar-title">Namn på evenemanget</label>
+                        <input type="text" id="calendar-title" maxlength="150" required placeholder="Till exempel UF-mässan">
+                        <div class="staff-calendar-date-row">
+                            <div><label for="calendar-start">Startdatum</label><input type="date" id="calendar-start" required></div>
+                            <div><label for="calendar-end">Slutdatum (valfritt)</label><input type="date" id="calendar-end"></div>
+                        </div>
+                        <label for="calendar-time">Tid (valfritt)</label>
+                        <input type="text" id="calendar-time" maxlength="100" placeholder="Till exempel 10.00–16.00">
+                        <label for="calendar-location">Plats (valfritt)</label>
+                        <input type="text" id="calendar-location" maxlength="200" placeholder="Till exempel Västerås">
+                        <label for="calendar-description">Beskrivning (valfritt)</label>
+                        <textarea id="calendar-description" maxlength="1500" rows="3" placeholder="Vad händer och hur hittar besökare er?"></textarea>
+                        <label for="calendar-url">Länk till evenemanget (valfritt)</label>
+                        <input type="url" id="calendar-url" maxlength="1000" placeholder="https://..." pattern="https://.*">
+                        <div class="staff-calendar-form-actions">
+                            <button class="stock-submit" type="submit" id="calendar-save">Publicera evenemang</button>
+                            <button class="outline-button" type="button" id="calendar-cancel" hidden>Avbryt redigering</button>
+                        </div>
+                    </form>
+                    <div class="stock-panel staff-calendar-overview">
+                        <h3>Evenemang</h3>
+                        <p class="stock-muted">Även avslutade evenemang kan redigeras eller tas bort här. På startsidan visas bara aktuella och kommande datum.</p>
+                        <div id="staff-calendar-list" class="staff-calendar-list" aria-live="polite">
+                            <p class="stock-muted">Hämtar evenemang…</p>
+                        </div>
+                    </div>
                 </div>
             </section>
             <p class="signed-in-note">Inloggad som <span id="staff-email"></span></p>
