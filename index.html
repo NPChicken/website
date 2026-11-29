@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SpinRoll UF</title>
-    <link rel="stylesheet" href="style.css?v=20261129-wave-cutout">
+    <link rel="stylesheet" href="style.css?v=20261129-calendar">
     <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
     <link rel="stylesheet" href="footer.css">
     <link rel="stylesheet" href="menu-contrast.css?v=20261128-peach">
@@ -292,6 +292,31 @@
 
     </div>
 
+    <!-- Kalender för kommande marknader, mässor och spelträffar. -->
+    <section class="spinroll-calendar" id="kalendarium" aria-labelledby="spinroll-calendar-title">
+        <div class="spinroll-calendar-inner">
+            <header class="spinroll-calendar-header">
+                <div>
+                    <span class="spinroll-calendar-eyebrow">TRÄFFA OSS PÅ RIKTIGT</span>
+                    <h2 id="spinroll-calendar-title">Kalendarium<span>.</span></h2>
+                    <p>Vi tar med oss spelen ut i världen. Här hittar du mässor, spelträffar och andra tillfällen att möta SpinRoll UF.</p>
+                </div>
+                <span id="spinroll-calendar-count" class="spinroll-calendar-count">Kommande evenemang</span>
+            </header>
+            <div class="spinroll-calendar-list" id="spinroll-calendar-list" aria-live="polite"></div>
+            <div class="spinroll-calendar-empty" id="spinroll-calendar-empty" hidden>
+                <div class="spinroll-calendar-empty-date" aria-hidden="true">
+                    <span>DATUM</span>
+                    <strong>?</strong>
+                </div>
+                <div>
+                    <h3>Vi ses snart!</h3>
+                    <p>Vi har inga inplanerade evenemang att visa just nu. Håll utkik här och på våra sociala medier för att se var du kan träffa oss nästa gång.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Gemensam sidfot -->
     <footer class="spinroll-footer">
         <div class="spinroll-footer-grid">
@@ -506,6 +531,7 @@
     <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
     <script defer src="footer.js"></script>
     <script src="https://www.google.com/recaptcha/api.js?hl=sv" async defer></script>
+    <script src="kalendarium.js?v=20261129-1" defer></script>
     <script src="menu-contrast.js?v=20261128-peach" defer></script>
 </body>
 </html>
