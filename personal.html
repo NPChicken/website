@@ -7,8 +7,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Inloggning för SpinRoll UF:s personal.">
     <title>Personal | SpinRoll UF</title>
-    <link rel="stylesheet" href="personal.css?v=20261129-calendar">
-    <script type="module" src="personal.js?v=20261129-calendar"></script>
+    <link rel="stylesheet" href="personal.css?v=20261129-news">
+    <script type="module" src="personal.js?v=20261129-news"></script>
 </head>
 <body>
     <header class="personal-header">
@@ -291,6 +291,51 @@
                         <p class="stock-muted">Testleveranser märks tydligt. Bara markerade testleveranser kan rensas utan lagerjustering.</p>
                         <button type="submit" class="stock-submit">Registrera kommande leverans</button>
                     </form>
+                </div>
+            </section>
+            <section class="staff-news" id="staff-news" aria-labelledby="staff-news-heading">
+                <div class="orders-heading">
+                    <div>
+                        <p class="eyebrow">HEMSIDAN / INNEHÅLL</p>
+                        <h2 id="staff-news-heading">Nyheter</h2>
+                        <p class="stock-muted">Skriv nyheter och publicera dem på hemsidan. Spara som utkast om texten inte är klar.</p>
+                    </div>
+                    <button type="button" class="outline-button" id="staff-news-refresh">Uppdatera</button>
+                </div>
+                <p class="stock-note" id="staff-news-message" role="status" aria-live="polite"></p>
+                <div class="staff-news-layout">
+                    <form class="stock-panel staff-news-form" id="staff-news-form">
+                        <h3 id="staff-news-form-heading">Ny nyhet</h3>
+                        <input type="hidden" id="news-edit-id">
+                        <label for="news-title">Rubrik</label>
+                        <input type="text" id="news-title" maxlength="160" required placeholder="Vad vill ni berätta?">
+                        <label for="news-summary">Kort introduktion</label>
+                        <textarea id="news-summary" rows="2" maxlength="450" required placeholder="Visas i nyhetsöversikten"></textarea>
+                        <label for="news-body">Artikeltext</label>
+                        <textarea id="news-body" rows="9" maxlength="12000" required placeholder="Skriv själva nyheten här. Dela upp texten i stycken med en tom rad."></textarea>
+                        <label for="news-image">Bild (valfritt, JPG, PNG eller WebP, högst 5 MB)</label>
+                        <input id="news-image" type="file" accept="image/jpeg,image/png,image/webp">
+                        <div class="staff-news-image-preview" id="staff-news-image-preview" hidden>
+                            <img id="staff-news-image-thumbnail" alt="Nuvarande nyhetsbild" loading="lazy">
+                            <label class="stock-test-checkbox" for="news-remove-image">
+                                <input id="news-remove-image" type="checkbox">
+                                <span>Ta bort bilden från artikeln</span>
+                            </label>
+                        </div>
+                        <label class="stock-test-checkbox" for="news-published">
+                            <input type="checkbox" id="news-published" checked>
+                            <span>Publicera direkt på Nyheter-sidan</span>
+                        </label>
+                        <div class="staff-news-form-actions">
+                            <button class="stock-submit" id="news-save" type="submit">Publicera nyhet</button>
+                            <button class="outline-button" id="news-cancel" type="button" hidden>Avbryt redigering</button>
+                        </div>
+                    </form>
+                    <div class="stock-panel staff-news-overview">
+                        <h3>Alla nyheter</h3>
+                        <p class="stock-muted">Publicerade artiklar visas på hemsidan. Utkast syns bara här för personalen.</p>
+                        <div id="staff-news-list" class="staff-news-list" aria-live="polite"><p class="stock-muted">Hämtar nyheter…</p></div>
+                    </div>
                 </div>
             </section>
             <section class="staff-calendar" id="staff-calendar" aria-labelledby="staff-calendar-heading">
