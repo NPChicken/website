@@ -1,6 +1,7 @@
 // SpinRoll UF – publik Supabase-nyckel. Inga hemliga nycklar får användas här.
 // Riktig åtkomstkontroll för framtida data måste ske med RLS/serverkontroller.
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import "./news-richtext.js";
 
 const SUPABASE_URL = "https://bevemgjmcdkcbtsxezsa.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA";
@@ -1613,6 +1614,155 @@ $("staff-calendar-form").addEventListener("submit", async e => {
 let staffNewsArticles = [];
 let staffNewsToken = 0;
 const NEWS_BUCKET = "news-images";
+// A lightweight, Word-like editor. All saved HTML is sanitized using
+// news-richtext.js, both before saving and before public rendering.
+const newsEditor = $("news-body-editor");
+const newsImagePicker = $("news-editor-image-file");
+const richText = window.SpinrollRichText;
+let newsSelection = null;
+let pendingInlineImages = new Set();
+let inlineUploadCount = 0;
+
+function saveNewsSelection() {
+    const selection = window.getSelection();
+    if (selection?.rangeCount && newsEditor.contains(selection.anchorNode)) {
+        newsSelection = selection.getRangeAt(0).cloneRange();
+    }
+}
+function restoreNewsSelection() {
+    newsEditor.focus();
+    const selection = window.getSelection();
+    if (!selection) return;
+    if (newsSelection && newsEditor.contains(newsSelection.commonAncestorContainer)) {
+        selection.removeAllRanges();
+        selection.addRange(newsSelection);
+    }
+}
+function newsBodyContent(value) {
+    richText.render(value || "", newsEditor);
+    newsSelection = null;
+}
+function newsCommand(command, value) {
+    restoreNewsSelection();
+    document.execCommand(command, false, value ?? null);
+    saveNewsSelection();
+}
+$("news-editor").querySelectorAll(".news-editor-toolbar button").forEach(button => {
+    button.addEventListener("mousedown", event => event.preventDefault());
+});
+$("news-editor").querySelectorAll("[data-news-command]").forEach(button => {
+    button.addEventListener("click", () => newsCommand(button.dataset.newsCommand));
+});
+$("news-editor").querySelectorAll("[data-news-block]").forEach(button => {
+    button.addEventListener("click", () => newsCommand("formatBlock", button.dataset.newsBlock));
+});
+newsEditor.addEventListener("mouseup", saveNewsSelection);
+newsEditor.addEventListener("keyup", saveNewsSelection);
+newsEditor.addEventListener("focusout", saveNewsSelection);
+newsEditor.addEventListener("paste", event => {
+    // Paste plain text, never arbitrary HTML from other sites or documents.
+    event.preventDefault();
+    const text = event.clipboardData?.getData("text/plain") || "";
+    document.execCommand("insertText", false, text);
+});
+newsEditor.addEventListener("drop", event => {
+    // Prevent bypassing upload validation with dropped images or HTML.
+    event.preventDefault();
+});
+$("news-editor-link").addEventListener("click", () => {
+    const href = window.prompt("Ange länkens adress (https://...):", "https://");
+    if (href === null) return;
+    const safeHref = richText.trustedLink(href.trim());
+    if (!safeHref) { staffNewsNotice("Ange en giltig webbadress för länken.", true); return; }
+    restoreNewsSelection();
+    const selected = window.getSelection();
+    if (!selected || selected.isCollapsed) {
+        const label = window.prompt("Vilken text ska länken visa?", "Läs mer");
+        if (!label?.trim()) return;
+        document.execCommand("insertText", false, label.trim());
+        // Newly inserted text is now the selection target.
+        const range = window.getSelection()?.getRangeAt(0);
+        if (range?.startContainer?.nodeType === Node.TEXT_NODE) {
+            const len = label.trim().length;
+            range.setStart(range.startContainer, Math.max(0, range.startOffset - len));
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+        }
+    }
+    document.execCommand("createLink", false, safeHref);
+    saveNewsSelection();
+});
+$("news-editor-image").addEventListener("click", () => {
+    saveNewsSelection();
+    newsImagePicker.click();
+});
+newsImagePicker.addEventListener("change", async () => {
+    const file = newsImagePicker.files[0];
+    newsImagePicker.value = "";
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        staffNewsNotice("Bilden måste vara JPG, PNG eller WebP och högst 5 MB.", true);
+        return;
+    }
+    const alt = window.prompt("Beskriv bilden kort (för tillgänglighet):", file.name.replace(/\.[^.]+$/, "")) || "";
+    if (!alt.trim()) {
+        staffNewsNotice("Skriv en kort beskrivning av bilden innan du infogar den.", true);
+        return;
+    }
+    inlineUploadCount++;
+    $("news-save").disabled = true;
+    staffNewsNotice("Laddar upp bilden i artikeltexten…");
+    try {
+        const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[file.type];
+        const path = crypto.randomUUID() + "." + ext;
+        const { error } = await supabase.storage.from(NEWS_BUCKET).upload(path, file, {
+            contentType: file.type, upsert: false, cacheControl: "3600"
+        });
+        if (error) throw error;
+        pendingInlineImages.add(path);
+        restoreNewsSelection();
+        const image = document.createElement("img");
+        image.src = newsImageUrl(path);
+        image.alt = alt.trim().slice(0, 200);
+        image.loading = "lazy";
+        const figure = document.createElement("figure");
+        figure.append(image);
+        const after = document.createElement("p");
+        after.append(document.createElement("br"));
+        const selection = window.getSelection();
+        let range;
+        if (selection?.rangeCount && newsEditor.contains(selection.anchorNode)) {
+            range = selection.getRangeAt(0);
+            range.deleteContents();
+            range.insertNode(figure);
+            figure.after(after);
+        } else {
+            newsEditor.append(figure, after);
+        }
+        const cursor = document.createRange();
+        cursor.selectNodeContents(after);
+        cursor.collapse(true);
+        selection?.removeAllRanges();
+        selection?.addRange(cursor);
+        saveNewsSelection();
+        staffNewsNotice("Bilden är infogad. Spara artikeln när du är klar.");
+    } catch (error) {
+        staffNewsNotice("Kunde inte ladda upp bilden: " + (error.message || "Okänt fel"), true);
+    } finally {
+        inlineUploadCount--;
+        if (inlineUploadCount === 0) $("news-save").disabled = false;
+    }
+});
+function clearPendingNewsImages(discard) {
+    const pending = [...pendingInlineImages];
+    pendingInlineImages.clear();
+    if (discard && pending.length) {
+        void supabase.storage.from(NEWS_BUCKET).remove(pending).then(({ error }) => {
+            if (error) console.warn("Could not clean up unused inline images:", error);
+        });
+    }
+}
+
 function staffNewsNotice(message, isError = false) {
     const node = $("staff-news-message");
     node.textContent = message;
@@ -1621,7 +1771,9 @@ function staffNewsNotice(message, isError = false) {
 function newsImageUrl(path) {
     return path ? supabase.storage.from(NEWS_BUCKET).getPublicUrl(path).data.publicUrl : "";
 }
-function resetNewsForm() {
+function resetNewsForm(discard = true) {
+    clearPendingNewsImages(discard);
+    newsBodyContent("");
     $("staff-news-form").reset();
     $("news-edit-id").value = "";
     $("staff-news-form-heading").textContent = "Ny nyhet";
@@ -1659,7 +1811,8 @@ function renderStaffNews() {
             $("news-edit-id").value = article.id;
             $("news-title").value = article.title;
             $("news-summary").value = article.summary;
-            $("news-body").value = article.body;
+            clearPendingNewsImages(true);
+            newsBodyContent(article.body);
             $("news-published").checked = article.published;
             $("news-image").value = "";
             $("news-hero-image").value = "";
@@ -1735,9 +1888,11 @@ $("staff-news-form").addEventListener("submit", async event => {
     const heroFile = $("news-hero-image").files[0];
     const title = $("news-title").value.trim();
     const summary = $("news-summary").value.trim();
-    const body = $("news-body").value.trim();
+    const body = richText.serialize(newsEditor);
     const published = $("news-published").checked;
     if (!title || !summary || !body) { staffNewsNotice("Rubrik, introduktion och artikeltext krävs.", true); return; }
+    if (body.length > 60000) { staffNewsNotice("Artikeltexten är för lång (max 60 000 tecken inklusive formatering).", true); return; }
+    if (inlineUploadCount > 0) { staffNewsNotice("Vänta tills bilden är färdiguppladdad.", true); return; }
     for (const chosen of [file, heroFile]) {
         if (chosen && (!["image/jpeg","image/png","image/webp"].includes(chosen.type) || chosen.size > 5*1024*1024)) {
             staffNewsNotice("Bilderna måste vara JPG, PNG eller WebP och högst 5 MB per bild.", true);
@@ -1777,7 +1932,7 @@ $("staff-news-form").addEventListener("submit", async event => {
             : await supabase.from("news_articles").insert(payload).select("id");
         if (result.error) throw result.error;
         if (!result.data?.length) throw new Error("Inga ändringar sparades. Kontrollera personalbehörigheten.");
-        resetNewsForm();
+        resetNewsForm(false);
         await loadStaffNews();
         staffNewsNotice(published ? "Nyheten är publicerad på nyhetssidan." : "Utkastet har sparats.");
     } catch (error) {
