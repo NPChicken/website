@@ -7,8 +7,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Inloggning för SpinRoll UF:s personal.">
     <title>Personal | SpinRoll UF</title>
-    <link rel="stylesheet" href="personal.css?v=20261129-news">
-    <script type="module" src="personal.js?v=20261129-news"></script>
+    <link rel="stylesheet" href="personal.css?v=20261129-staff-nav">
+    <script type="module" src="personal.js?v=20261129-staff-nav"></script>
 </head>
 <body>
     <header class="personal-header">
@@ -82,6 +82,20 @@
                 </div>
                 <button type="button" class="outline-button" id="logout-button">Logga ut <span aria-hidden="true">↗</span></button>
             </div>
+            <div class="staff-workspace">
+                <nav class="staff-sidebar" aria-label="Personalpanelens delar">
+                    <p class="staff-sidebar-eyebrow">ARBETSOMRÅDEN</p>
+                    <button type="button" data-staff-view="overview" aria-controls="staff-panel-overview" aria-current="page">Översikt</button>
+                    <button type="button" data-staff-view="orders" aria-controls="staff-orders">Beställningar</button>
+                    <button type="button" data-staff-view="stock" aria-controls="staff-stock">Lager &amp; leveranser</button>
+                    <button type="button" data-staff-view="analytics" aria-controls="sales-analytics">Försäljning &amp; analys</button>
+                    <button type="button" data-staff-view="news" aria-controls="staff-news">Nyheter</button>
+                    <button type="button" data-staff-view="calendar" aria-controls="staff-calendar">Kalendarium</button>
+                    <div class="staff-sidebar-bottom"><span>SpinRoll UF</span><small>Personalpanel</small></div>
+                </nav>
+                <div class="staff-workspace-main">
+                    <div class="staff-active-section-heading" id="staff-active-section-heading" aria-live="polite">Översikt</div>
+                    <div id="staff-panel-overview" data-staff-panel="overview">
             <div class="dashboard-banner">
                 <span class="banner-icon" aria-hidden="true">✦</span>
                 <div>
@@ -111,7 +125,8 @@
                     <span class="tile-status" id="stock-count">Laddar…</span>
                 </article>
             </div>
-            <section class="analytics-section" id="sales-analytics" aria-labelledby="analytics-title">
+                    </div>
+            <section class="analytics-section" id="sales-analytics" data-staff-panel="analytics" hidden aria-labelledby="analytics-title">
                 <div class="orders-heading">
                     <div>
                         <p class="eyebrow">EKONOMI / MARKNADSFÖRING</p>
@@ -179,7 +194,7 @@
                     </section>
                 </div>
             </section>
-            <section class="staff-orders" aria-labelledby="staff-orders-heading">
+            <section class="staff-orders" id="staff-orders" data-staff-panel="orders" hidden aria-labelledby="staff-orders-heading">
                 <div class="orders-heading">
                     <div>
                         <p class="eyebrow">BETALNINGAR / TESTLÄGE</p>
@@ -198,7 +213,7 @@
                 <div id="orders-list" class="orders-list"></div>
                 <p class="orders-caption">Visar och filtrerar de 50 senaste testordrarna. Status sparas endast när du klickar på Spara status.</p>
             </section>
-            <section class="stock-section" aria-labelledby="stock-title">
+            <section class="stock-section" id="staff-stock" data-staff-panel="stock" hidden aria-labelledby="stock-title">
                 <div class="orders-heading">
                     <div>
                         <p class="eyebrow">PRODUKTION / LAGER</p>
@@ -293,7 +308,7 @@
                     </form>
                 </div>
             </section>
-            <section class="staff-news" id="staff-news" aria-labelledby="staff-news-heading">
+            <section class="staff-news" id="staff-news" data-staff-panel="news" hidden aria-labelledby="staff-news-heading">
                 <div class="orders-heading">
                     <div>
                         <p class="eyebrow">HEMSIDAN / INNEHÅLL</p>
@@ -369,7 +384,7 @@
                     </div>
                 </div>
             </section>
-            <section class="staff-calendar" id="staff-calendar" aria-labelledby="staff-calendar-heading">
+            <section class="staff-calendar" id="staff-calendar" data-staff-panel="calendar" hidden aria-labelledby="staff-calendar-heading">
                 <div class="orders-heading">
                     <div>
                         <p class="eyebrow">HEMSIDAN / EVENEMANG</p>
@@ -411,7 +426,9 @@
                     </div>
                 </div>
             </section>
-            <p class="signed-in-note">Inloggad som <span id="staff-email"></span></p>
+                    <p class="signed-in-note">Inloggad som <span id="staff-email"></span></p>
+                </div>
+            </div>
         </section>
     </main>
     <footer class="personal-footer"><span>© 2026 SpinRoll UF</span><a href="index.html">Tillbaka till hemsidan ↗</a></footer>
