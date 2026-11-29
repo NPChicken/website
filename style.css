@@ -1039,3 +1039,242 @@ button.kop-knapp {
 @media (prefers-reduced-motion: reduce) {
     .spinroll-games-link { transition: none; }
 }
+
+
+/* ========================================
+   SPELKVÄLLEN BÖRJAR HÄR – sociala medier
+   Lekfullt "spelbord" med polaroid, klistermärken och handritade accenter.
+======================================== */
+.spinroll-social {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    overflow: hidden;
+    background: #f2c99e;
+    color: #580a17;
+    font-family: Arial, sans-serif;
+    padding: clamp(90px, 10vw, 140px) 26px 0;
+}
+.spinroll-social::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(88,10,23,.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: .45;
+    pointer-events: none;
+}
+.spinroll-social-inner {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    gap: clamp(35px, 5vw, 85px);
+    align-items: center;
+}
+.spinroll-social-copy { position: relative; z-index: 2; padding-bottom: 55px; }
+.spinroll-social-label {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    color: #a52c49;
+    font-size: 12px;
+    letter-spacing: .16em;
+    font-weight: 900;
+}
+.spinroll-social-label span { font-size: 24px; }
+.spinroll-social h2 {
+    margin: 17px 0 25px;
+    font-size: clamp(55px, 6.4vw, 91px);
+    letter-spacing: -.065em;
+    line-height: .99;
+    font-weight: 900;
+}
+.spinroll-social h2 em {
+    position: relative;
+    color: #bc3553;
+    font-style: normal;
+    white-space: nowrap;
+}
+.spinroll-social h2 em::after {
+    content: "";
+    position: absolute;
+    left: -4%;
+    right: -6%;
+    bottom: -6px;
+    border-bottom: 5px solid #bc3553;
+    border-radius: 50%;
+    transform: rotate(-3deg);
+}
+.spinroll-social-copy > p {
+    color: #6c2a30;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.7;
+    max-width: 570px;
+    margin: 0 0 34px;
+}
+.spinroll-social-links { display: flex; flex-wrap: wrap; gap: 15px; }
+.spinroll-social-button {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: min(260px, 100%);
+    min-height: 90px;
+    padding: 15px 17px;
+    border: 2px solid #580a17;
+    border-radius: 12px;
+    box-shadow: 5px 6px 0 #580a17;
+    color: #f2c99e;
+    background: #580a17;
+    text-decoration: none;
+    transform: rotate(-1.5deg);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.spinroll-social-button-tt {
+    background: #bd3854;
+    border-color: #580a17;
+    color: #fff1da;
+    transform: rotate(1.5deg);
+}
+.spinroll-social-button:hover,
+.spinroll-social-button:focus-visible {
+    transform: rotate(0) translateY(-5px);
+    box-shadow: 7px 10px 0 #580a17;
+}
+.spinroll-social-button:focus-visible { outline: 3px solid #bd3854; outline-offset: 8px; }
+.spinroll-social-button-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-size: 25px;
+    line-height: 1;
+}
+.spinroll-social-button > span:nth-child(2) { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.spinroll-social-button small { font-size: 9px; font-weight: 900; letter-spacing: .13em; }
+.spinroll-social-button strong { font-size: 22px; line-height: 1.15; }
+.spinroll-social-handle { font-size: 12px; opacity: .85; }
+.spinroll-social-arrow { font-size: 26px; font-weight: 800; margin-left: auto; align-self: flex-start; }
+.spinroll-social-scene {
+    position: relative;
+    min-width: 0;
+    min-height: 540px;
+    display: grid;
+    place-items: center;
+}
+.spinroll-social-polaroid {
+    position: relative;
+    z-index: 1;
+    width: min(390px, 79%);
+    margin: 0;
+    padding: 15px 15px 58px;
+    background: #fff3df;
+    box-shadow: 12px 18px 0 rgba(88,10,23,.15), 0 12px 38px rgba(88,10,23,.18);
+    transform: rotate(7deg);
+}
+.spinroll-social-polaroid img {
+    display: block;
+    position: static;
+    width: 100%;
+    height: 350px;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+.spinroll-social-polaroid figcaption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    text-align: center;
+    font-size: 19px;
+    letter-spacing: -.02em;
+    font-weight: 800;
+    color: #580a17;
+    transform: rotate(-3deg);
+}
+.spinroll-social-polaroid figcaption span { color: #bc3553; font-size: 25px; vertical-align: middle; }
+.spinroll-social-stamp {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 8%;
+    display: grid;
+    place-items: center;
+    width: clamp(115px, 13vw, 160px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px dashed #f2c99e;
+    outline: 5px solid #bd3854;
+    outline-offset: -1px;
+    background: #bd3854;
+    color: #fff2dd;
+    transform: rotate(-15deg);
+    text-align: center;
+    font-weight: 900;
+    font-size: clamp(17px, 1.9vw, 24px);
+    line-height: 1.03;
+}
+.spinroll-social-stamp-star { position: absolute; bottom: 9px; right: 20px; font-size: 23px; }
+.spinroll-social-note {
+    position: absolute;
+    z-index: 2;
+    right: -7px;
+    bottom: 7%;
+    background: #580a17;
+    color: #f2c99e;
+    padding: 15px 21px;
+    box-shadow: 5px 6px 0 #b83853;
+    font-size: 18px;
+    font-weight: 800;
+    transform: rotate(-7deg);
+}
+.spinroll-social-note span { color: #ffb0bd; }
+.spinroll-social-scribble { position: absolute; color: #ba3654; font-weight: 900; pointer-events: none; }
+.spinroll-social-scribble-a { top: 0; right: 8%; font-size: 76px; transform: rotate(18deg); }
+.spinroll-social-scribble-b { bottom: 11%; left: 0; font-size: 63px; transform: rotate(-16deg); }
+.spinroll-social-bottom {
+    margin: clamp(30px, 5vw, 70px) -26px 0;
+    padding: 18px 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+    color: #f2c99e;
+    background: #bd3854;
+    font-size: clamp(11px, 1.3vw, 17px);
+    letter-spacing: .2em;
+    font-weight: 900;
+    transform: rotate(-1.2deg) scale(1.03);
+}
+@media (max-width: 900px) {
+    .spinroll-social-inner { grid-template-columns: 1fr; gap: 0; }
+    .spinroll-social-copy { padding-bottom: 10px; }
+    .spinroll-social-scene { min-height: 480px; }
+    .spinroll-social-stamp { left: 13%; }
+    .spinroll-social-note { right: 12%; }
+}
+@media (max-width: 540px) {
+    .spinroll-social { padding: 76px 19px 0; }
+    .spinroll-social h2 { font-size: clamp(49px, 12vw, 68px); }
+    .spinroll-social-copy > p { margin-bottom: 27px; }
+    .spinroll-social-links { gap: 14px; }
+    .spinroll-social-button { width: min(100%, 340px); transform: rotate(-1deg); }
+    .spinroll-social-button-tt { transform: rotate(1deg); }
+    .spinroll-social-scene { min-height: 375px; margin-top: 32px; }
+    .spinroll-social-polaroid { width: min(275px, 78%); padding: 10px 10px 43px; }
+    .spinroll-social-polaroid img { height: 255px; }
+    .spinroll-social-polaroid figcaption { bottom: 8px; font-size: 15px; }
+    .spinroll-social-stamp { left: 0; top: 0; width: 99px; font-size: 16px; }
+    .spinroll-social-stamp-star { font-size: 14px; right: 10px; bottom: 7px; }
+    .spinroll-social-note { right: 0; bottom: 0; padding: 11px 13px; font-size: 14px; }
+    .spinroll-social-scribble-a { font-size: 44px; top: -20px; }
+    .spinroll-social-scribble-b { font-size: 42px; }
+    .spinroll-social-bottom { margin: 44px -19px 0; padding: 15px 0; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spinroll-social-button { transition: none; }
+}
