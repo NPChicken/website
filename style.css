@@ -670,9 +670,19 @@ button.kop-knapp {
     width: 100vw;
     margin: clamp(90px, 10vw, 145px) 0 0 calc(50% - 50vw);
     padding: clamp(77px, 9vw, 128px) 32px clamp(135px, 12vw, 175px);
-    background: #f2c99e;
+    /* Bakgrunden slutar före SVG-vågen, så sidobanden kan löpa
+       obrutet bakom den genomskinliga delen av nederkanten. */
+    background: transparent;
     color: #580a17;
     font-family: Arial, sans-serif;
+}
+.spinroll-vision::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 79px;
+    background: #f2c99e;
+    z-index: 0;
+    pointer-events: none;
 }
 .spinroll-vision-wave {
     position: absolute;
