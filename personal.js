@@ -1630,6 +1630,8 @@ function resetNewsForm() {
     $("news-cancel").hidden = true;
     $("staff-news-image-preview").hidden = true;
     $("staff-news-image-thumbnail").removeAttribute("src");
+    $("staff-news-hero-preview").hidden = true;
+    $("staff-news-hero-thumbnail").removeAttribute("src");
 }
 function newsDisplayDate(value) {
     if (!value) return "Utkast";
@@ -1660,10 +1662,15 @@ function renderStaffNews() {
             $("news-body").value = article.body;
             $("news-published").checked = article.published;
             $("news-image").value = "";
+            $("news-hero-image").value = "";
             $("news-remove-image").checked = false;
+            $("news-remove-hero").checked = false;
             $("staff-news-image-preview").hidden = !article.image_path;
             if (article.image_path) $("staff-news-image-thumbnail").src = newsImageUrl(article.image_path);
             else $("staff-news-image-thumbnail").removeAttribute("src");
+            $("staff-news-hero-preview").hidden = !article.hero_image_path;
+            if (article.hero_image_path) $("staff-news-hero-thumbnail").src = newsImageUrl(article.hero_image_path);
+            else $("staff-news-hero-thumbnail").removeAttribute("src");
             $("staff-news-form-heading").textContent = "Redigera nyhet";
             $("news-save").textContent = "Spara ändringar";
             $("news-cancel").hidden = false;
@@ -1687,6 +1694,13 @@ function renderStaffNews() {
             await loadStaffNews();
             staffNewsNotice("Nyheten har tagits bort.");
         });
+        if (article.published) {
+            const view = element("a", "outline-button", "Visa artikel");
+            view.href = "nyhet.html?id=" + encodeURIComponent(article.id);
+            view.target = "_blank";
+            view.rel = "noopener noreferrer";
+            actions.append(view);
+        }
         actions.append(edit, del);
         card.append(actions);
         list.append(card);
@@ -1696,7 +1710,7 @@ async function loadStaffNews() {
     const token = ++staffNewsToken;
     staffNewsNotice("Hämtar nyheter…");
     const { data, error } = await supabase.from("news_articles")
-        .select("id,title,summary,body,image_path,published,published_at,created_at")
+        .select("id,title,summary,body,image_path,hero_image_path,published,published_at,created_at")
         .order("created_at", { ascending: false });
     if (token !== staffNewsToken || $("staff-dashboard").hidden) return;
     if (error) {
@@ -1718,33 +1732,42 @@ $("staff-news-form").addEventListener("submit", async event => {
     const id = $("news-edit-id").value;
     const current = staffNewsArticles.find(a => a.id === id);
     const file = $("news-image").files[0];
+    const heroFile = $("news-hero-image").files[0];
     const title = $("news-title").value.trim();
     const summary = $("news-summary").value.trim();
     const body = $("news-body").value.trim();
     const published = $("news-published").checked;
     if (!title || !summary || !body) { staffNewsNotice("Rubrik, introduktion och artikeltext krävs.", true); return; }
-    if (file && (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5*1024*1024)) {
-        staffNewsNotice("Bilden måste vara JPG, PNG eller WebP och högst 5 MB.", true); return;
+    for (const chosen of [file, heroFile]) {
+        if (chosen && (!["image/jpeg","image/png","image/webp"].includes(chosen.type) || chosen.size > 5*1024*1024)) {
+            staffNewsNotice("Bilderna måste vara JPG, PNG eller WebP och högst 5 MB per bild.", true);
+            return;
+        }
     }
     const button = $("news-save");
     button.disabled = true;
     staffNewsNotice("Sparar nyheten…");
-    let uploadedPath = null;
+    const uploadedPaths = [];
     try {
-        let imagePath = $("news-remove-image").checked ? null : (current?.image_path || null);
-        if (file) {
-            const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[file.type];
+        async function uploadImage(chosen) {
+            if (!chosen) return null;
+            const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[chosen.type];
             const path = crypto.randomUUID() + "." + ext;
-            const { error } = await supabase.storage.from(NEWS_BUCKET).upload(path, file, {
-                contentType: file.type, upsert: false, cacheControl: "3600"
+            const { error } = await supabase.storage.from(NEWS_BUCKET).upload(path, chosen, {
+                contentType: chosen.type, upsert: false, cacheControl: "3600"
             });
             if (error) throw error;
-            uploadedPath = path;
-            imagePath = path;
+            uploadedPaths.push(path);
+            return path;
         }
+        const imagePath = await uploadImage(file)
+            || ($("news-remove-image").checked ? null : (current?.image_path || null));
+        const heroPath = await uploadImage(heroFile)
+            || ($("news-remove-hero").checked ? null : (current?.hero_image_path || null));
         const payload = {
             title, summary, body,
             image_path: imagePath,
+            hero_image_path: heroPath,
             published,
             published_at: published ? (current?.published_at || new Date().toISOString()) : null,
             updated_at: new Date().toISOString()
@@ -1758,7 +1781,7 @@ $("staff-news-form").addEventListener("submit", async event => {
         await loadStaffNews();
         staffNewsNotice(published ? "Nyheten är publicerad på nyhetssidan." : "Utkastet har sparats.");
     } catch (error) {
-        if (uploadedPath) await supabase.storage.from(NEWS_BUCKET).remove([uploadedPath]);
+        if (uploadedPaths.length) await supabase.storage.from(NEWS_BUCKET).remove(uploadedPaths);
         staffNewsNotice("Kunde inte spara nyheten: " + (error.message || "Okänt fel"), true);
     } finally { button.disabled = false; }
 });
