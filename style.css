@@ -1314,7 +1314,9 @@ button.kop-knapp {
 .spinroll-calendar {
     position: relative;
     z-index: 2;
-    background: #580a17;
+    /* Samma vinröda bakgrund som föräldern, så sidobanden
+       kan fortsätta obrutet även bakom kalendariet. */
+    background: transparent;
     color: #f2c99e;
     font-family: Arial, sans-serif;
     padding: clamp(88px, 9vw, 135px) 26px clamp(95px, 10vw, 145px);
