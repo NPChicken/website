@@ -1,22 +1,7 @@
-/* SpinRoll UF – kalendarium.
-   Lägg till era bekräftade evenemang i listan nedan.
-   Datum måste vara ÅÅÅÅ-MM-DD. Slutdatum, tid, plats, beskrivning och länk är frivilliga.
-
-   EXEMPEL (ta bort kommentartecknen och byt ut uppgifterna):
-   {
-     title: "Namn på evenemanget",
-     date: "2027-02-15",
-     endDate: "2027-02-16",
-     time: "10.00–16.00",
-     location: "Västerås",
-     description: "Träffa oss och testa Exile!",
-     url: "https://exempel.se/evenemang"
-   }
-
-   Evenemang sorteras automatiskt i datumordning.
-   Passerade evenemang döljs automatiskt efter sista dagen. */
-const spinrollEvents = [
-];
+/* SpinRoll UF – publikt kalendarium.
+   Evenemangen hämtas från Supabase. Endast personal kan ändra dem. */
+const CALENDAR_SUPABASE_URL = "https://bevemgjmcdkcbtsxezsa.supabase.co";
+const CALENDAR_SUPABASE_KEY = "sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA";
 
 (() => {
     const list = document.getElementById("spinroll-calendar-list");
@@ -58,21 +43,39 @@ const spinrollEvents = [
 
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const events = spinrollEvents
-        .map(event => ({ ...event, start: parseDate(event.date), end: parseDate(event.endDate || event.date) }))
-        .filter(event => typeof event.title === "string" && event.title.trim() && event.start && event.end
-            && event.end >= event.start && event.end >= today)
-        .sort((a, b) => a.start - b.start);
+    async function loadEvents() {
+        try {
+            const url = CALENDAR_SUPABASE_URL + "/rest/v1/calendar_events?select=title,start_date,end_date,event_time,location,description,event_url&order=start_date.asc";
+            const response = await fetch(url, {
+                headers: { apikey: CALENDAR_SUPABASE_KEY }
+            });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const rows = await response.json();
+            if (!Array.isArray(rows)) throw new Error("Ogiltigt kalendersvar");
+            const events = rows
+                .map(event => ({
+                    ...event,
+                    title: event.title,
+                    date: event.start_date,
+                    endDate: event.end_date,
+                    time: event.event_time,
+                    url: event.event_url,
+                    start: parseDate(event.start_date),
+                    end: parseDate(event.end_date || event.start_date)
+                }))
+                .filter(event => typeof event.title === "string" && event.title.trim() && event.start && event.end
+                    && event.end >= event.start && event.end >= today)
+                .sort((a, b) => a.start - b.start);
+            list.replaceChildren();
+            if (!events.length) {
+                empty.hidden = false;
+                if (count) count.textContent = "Fler datum kommer snart";
+                return;
+            }
+            empty.hidden = true;
+            if (count) count.textContent = events.length === 1 ? "1 kommande evenemang" : events.length + " kommande evenemang";
 
-    if (!events.length) {
-        empty.hidden = false;
-        if (count) count.textContent = "Fler datum kommer snart";
-        return;
-    }
-    empty.hidden = true;
-    if (count) count.textContent = events.length === 1 ? "1 kommande evenemang" : events.length + " kommande evenemang";
-
-    for (const event of events) {
+            for (const event of events) {
         const row = el("article", "spinroll-calendar-event");
         const dateBox = el("div", "spinroll-calendar-date");
         dateBox.append(el("span", "spinroll-calendar-day", String(event.start.getDate())),
@@ -96,6 +99,14 @@ const spinrollEvents = [
                 }
             } catch { /* Ogiltig länk utelämnas. */ }
         }
-        list.append(row);
+                list.append(row);
+            }
+        } catch (error) {
+            empty.hidden = true;
+            list.replaceChildren(el("p", "spinroll-calendar-error", "Kunde inte hämta evenemang just nu. Försök igen senare."));
+            if (count) count.textContent = "Tillfälligt otillgängligt";
+            console.error("SpinRoll calendar could not load:", error);
+        }
     }
+    void loadEvents();
 })();
