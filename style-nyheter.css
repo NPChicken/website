@@ -153,3 +153,48 @@
 @media (prefers-reduced-motion: reduce) {
     .news-primary-link, .news-carousel-card, .news-carousel-arrow { transition: none; }
 }
+
+/* News feed: articles link to their own pages instead of expanding inline. */
+.news-load-status { color: #f2c99e; font-size: 16px; padding: 14px 0; }
+.news-load-status[hidden], .news-empty[hidden] { display: none !important; }
+.news-articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.news-entry { min-width: 0; background: #f2c99e; border-radius: 15px; overflow: hidden; }
+.news-entry-link { display: block; height: 100%; color: #580a17; text-decoration: none; transition: transform .2s, background .2s; }
+.news-entry-link:hover { background: #ffe0bf; }
+.news-entry-link:focus-visible { outline: 4px solid #da5972; outline-offset: -4px; }
+.news-entry-image { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #752138; }
+.news-entry-content { padding: clamp(23px, 3vw, 34px); }
+.news-entry-date { color: #94334a; font-size: 12px; font-weight: 800; letter-spacing: .055em; }
+.news-entry-title { margin: 14px 0; font-size: clamp(25px, 3vw, 37px); letter-spacing: -.035em; line-height: 1.13; }
+.news-entry-summary { color: #693137; margin: 0 0 24px; font-size: 16px; line-height: 1.65; }
+.news-entry-read { display: inline-block; border-bottom: 2px solid #580a17; padding-bottom: 5px; font-weight: 900; font-size: 14px; }
+@media (max-width: 710px) { .news-articles { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Separate news article view – editorial layout in brand colors. */
+.news-story-shell { width: min(1140px, 100%); margin: 0 auto; padding: 66px 26px 110px; min-height: 62vh; }
+.news-story-back { display: inline-block; margin: 0 0 42px; font-weight: 800; color: #f2c99e; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 7px; }
+.news-story-back:hover { color: #fff; }
+.news-story-header { width: min(840px, 100%); margin: 0 auto 42px; text-align: center; }
+.news-story-kicker { font-size: 12px; font-weight: 900; color: #ef9ba9; letter-spacing: .19em; }
+.news-story-date { display: block; font-size: 14px; margin: 22px 0; color: #f2c99e; }
+.news-story-header h1 { margin: 0; font-size: clamp(44px, 7.7vw, 98px); line-height: 1.03; font-weight: 900; color: #fff; letter-spacing: -.057em; overflow-wrap: break-word; }
+.news-story-summary { font-size: clamp(20px, 2vw, 26px); line-height: 1.58; color: #f2c99e; margin: 27px auto 0; max-width: 760px; }
+.news-story-hero { width: 100%; margin: 0 auto clamp(45px, 6vw, 85px); }
+.news-story-hero[hidden], .news-story[hidden], .news-story-feedback[hidden] { display: none !important; }
+.news-story-hero img { display: block; width: 100%; max-height: 660px; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px; }
+.news-story-body { width: min(790px, 100%); margin: 0 auto; color: #f9ece5; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.9; overflow-wrap: break-word; }
+.news-story-body p { margin: 0 0 1.5em; white-space: pre-line; }
+.news-story-body p:first-child::first-letter { font-size: 1.2em; font-weight: 900; }
+.news-story-feedback { color: #f2c99e; border: 1px solid rgba(242,201,158,.3); border-radius: 10px; padding: 28px; text-align: center; font-size: 17px; }
+.news-story-cta { margin: 85px auto 0; border-top: 1px solid rgba(242,201,158,.35); padding: 38px 0 0; text-align: center; }
+.news-story-cta p { font-size: 23px; color: #fff; font-weight: 800; margin: 0 0 18px; }
+.news-story-cta a { display: inline-block; border: 1px solid #f2c99e; border-radius: 9px; padding: 13px 24px; background: #f2c99e; color: #580a17; text-decoration: none; font-weight: 800; }
+.news-story-cta a:hover { background: #ffe0bf; }
+@media (max-width: 600px) {
+    .news-story-shell { padding: 42px 17px 75px; }
+    .news-story-back { margin-bottom: 30px; }
+    .news-story-header { margin-bottom: 32px; }
+    .news-story-hero img { border-radius: 8px; }
+    .news-story-body { font-size: 17px; line-height: 1.75; }
+}
+@media (prefers-reduced-motion: reduce) { .news-entry-link { transition: none; } }

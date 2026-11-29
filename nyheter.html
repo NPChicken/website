@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="style-exile.css">
     <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
     <link rel="stylesheet" href="footer.css">
-    <link rel="stylesheet" href="style-nyheter.css?v=20261129-no-symbols">
+    <link rel="stylesheet" href="style-nyheter.css?v=20261129-articles">
     <link rel="stylesheet" href="menu-contrast.css?v=20261128-peach">
 </head>
 <body>
@@ -63,9 +63,9 @@
                 <span class="news-section-rule" aria-hidden="true"></span>
             </div>
 
-            <!-- Nyhetsartiklar placeras här när det finns verkliga publiceringar.
-                 Lägg inte till påhittade nyheter eller publiceringsdatum. -->
-            <div class="news-empty">
+            <p class="news-load-status" id="news-load-status" role="status" aria-live="polite">Hämtar de senaste nyheterna…</p>
+            <div class="news-articles" id="news-articles" aria-live="polite"></div>
+            <div class="news-empty" hidden>
                 <div>
                     <span class="news-empty-label">INGA NYHETER PUBLICERADE ÄN</span>
                     <h3>Det här är bara början.</h3>
@@ -253,6 +253,7 @@
     <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
     <script defer src="footer.js"></script>
     <script src="https://www.google.com/recaptcha/api.js?hl=sv" async defer></script>
+    <script src="nyheter-feed.js?v=20261129-articles" defer></script>
     <script src="menu-contrast.js?v=20261128-peach" defer></script>
 </body>
 </html>
