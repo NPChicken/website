@@ -670,9 +670,19 @@ button.kop-knapp {
     width: 100vw;
     margin: clamp(90px, 10vw, 145px) 0 0 calc(50% - 50vw);
     padding: clamp(77px, 9vw, 128px) 32px clamp(135px, 12vw, 175px);
-    background: #f2c99e;
+    /* Bakgrunden slutar före SVG-vågen, så sidobanden kan löpa
+       obrutet bakom den genomskinliga delen av nederkanten. */
+    background: transparent;
     color: #580a17;
     font-family: Arial, sans-serif;
+}
+.spinroll-vision::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 79px;
+    background: #f2c99e;
+    z-index: 0;
+    pointer-events: none;
 }
 .spinroll-vision-wave {
     position: absolute;
@@ -853,3 +863,578 @@ button.kop-knapp {
         padding-top: 6svh;
     }
 }
+
+
+/* ========================================
+   VÅRA SPEL – egen spelkatalog efter om oss.
+   Inga generella img-regler får ärvas från hero-bannern.
+======================================== */
+.spinroll-games {
+    position: relative;
+    z-index: 1;
+    padding: clamp(108px, 12vw, 175px) 28px clamp(90px, 10vw, 145px);
+    /* Transparent så sidobanden på .rod-fortsattning syns bakom sektionen. */
+    background: transparent;
+    color: #f2c99e;
+    font-family: Arial, sans-serif;
+}
+/* Banden ritas av .rod-fortsattning hela vägen bakom företagets sektion.
+   Våra spel är genomskinlig så de blir synliga igen utan toning. */
+.spinroll-games-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+.spinroll-games-heading { max-width: 790px; margin: 0 0 clamp(46px, 6vw, 77px); }
+.spinroll-games-eyebrow,
+.spinroll-games-number,
+.spinroll-games-art-caption {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .22em;
+}
+.spinroll-games-eyebrow { color: #e3a4a5; }
+.spinroll-games-heading h2 {
+    margin: 14px 0 17px;
+    color: #f2c99e;
+    font-size: clamp(55px, 9.2vw, 120px);
+    font-weight: 900;
+    line-height: .97;
+    letter-spacing: -.065em;
+}
+.spinroll-games-period { color: #d45b72; }
+.spinroll-games-heading > p {
+    max-width: 580px;
+    font-size: clamp(17px, 1.7vw, 21px);
+    line-height: 1.65;
+    color: #eac0aa;
+    margin: 0;
+}
+.spinroll-games-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    min-height: 510px;
+    overflow: hidden;
+    border: 1px solid rgba(242, 201, 158, .25);
+    border-radius: 20px;
+    background: #400916;
+}
+.spinroll-games-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 50% 42%, #8e2646 0%, #5b112b 46%, #2c0716 100%);
+    overflow: hidden;
+}
+.spinroll-games-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 28%, rgba(25, 2, 13, .42) 100%);
+}
+.spinroll-games-art-glow {
+    position: absolute;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #d25b78;
+    filter: blur(95px);
+    opacity: .36;
+}
+.spinroll-games-art .spinroll-games-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: clamp(138px, 31%, 210px);
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, .45);
+    border-radius: 8px;
+    transform-origin: center 85%;
+}
+.spinroll-games-card-left { z-index: 1; transform: translate(-108%, -45%) rotate(-16deg); }
+.spinroll-games-card-center { z-index: 2; transform: translate(-50%, -54%) rotate(-1deg); }
+.spinroll-games-card-right { z-index: 1; transform: translate(8%, -43%) rotate(15deg); }
+.spinroll-games-art-caption {
+    position: absolute;
+    bottom: 26px;
+    left: 22px;
+    right: 22px;
+    z-index: 4;
+    text-align: center;
+    color: #f2c99e;
+    font-size: 10px;
+}
+.spinroll-games-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(32px, 5.1vw, 76px);
+}
+.spinroll-games-number { color: #d9939d; }
+.spinroll-games-details h3 {
+    color: #f2c99e;
+    font-size: clamp(66px, 7.2vw, 102px);
+    line-height: .98;
+    letter-spacing: -.065em;
+    margin: 22px 0 8px;
+}
+.spinroll-games-tagline {
+    margin: 0 0 22px !important;
+    font-size: clamp(19px, 2vw, 25px) !important;
+    font-weight: 800;
+    color: #f0adb0 !important;
+}
+.spinroll-games-details > p:not(.spinroll-games-tagline) {
+    color: #edc9b5;
+    font-size: 17px;
+    line-height: 1.75;
+    margin: 0 0 25px;
+}
+.spinroll-games-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px 24px;
+    margin-bottom: 30px;
+    color: #e2b9ab;
+    font-size: 14px;
+}
+.spinroll-games-facts span { white-space: nowrap; }
+.spinroll-games-facts strong { color: #f2c99e; font-size: 17px; }
+.spinroll-games-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    border: 1px solid #f2c99e;
+    border-radius: 9px;
+    background: #f2c99e;
+    padding: 15px 22px;
+    color: #580a17;
+    text-decoration: none;
+    font-weight: 800;
+    transition: background .2s ease, transform .2s ease;
+}
+.spinroll-games-link span { font-size: 23px; line-height: .75; }
+.spinroll-games-link:hover { background: #ffe0bd; transform: translateY(-2px); }
+.spinroll-games-link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.spinroll-games-outro {
+    text-align: center;
+    margin: 45px 0 0;
+    color: #f2c99e;
+    font-size: clamp(16px, 1.7vw, 20px);
+    font-weight: 800;
+}
+.spinroll-games-outro span { color: #daa9a8; font-weight: 400; }
+@media (max-width: 800px) {
+    .spinroll-games-feature { grid-template-columns: 1fr; }
+    .spinroll-games-art { min-height: 390px; }
+    .spinroll-games-details { padding: clamp(28px, 6vw, 52px); }
+    .spinroll-games-details h3 { font-size: clamp(62px, 11vw, 100px); }
+}
+@media (max-width: 540px) {
+    .spinroll-games { padding: 87px 18px 95px; }
+    .spinroll-games-heading { margin-bottom: 36px; }
+    .spinroll-games-heading h2 { font-size: clamp(53px, 14vw, 77px); }
+    .spinroll-games-feature { border-radius: 12px; }
+    .spinroll-games-art { min-height: 285px; }
+    .spinroll-games-art .spinroll-games-card { width: clamp(115px, 35%, 170px); }
+    .spinroll-games-art-caption { bottom: 18px; font-size: 8px; }
+    .spinroll-games-details { padding: 31px 24px 35px; }
+    .spinroll-games-facts { gap: 10px 17px; }
+    .spinroll-games-outro { margin-top: 34px; line-height: 1.5; }
+    .spinroll-games-outro span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spinroll-games-link { transition: none; }
+}
+
+
+/* ========================================
+   SPELKVÄLLEN BÖRJAR HÄR – sociala medier
+   Lekfullt "spelbord" med polaroid, klistermärken och handritade accenter.
+======================================== */
+.spinroll-social {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    overflow: hidden;
+    background: #f2c99e;
+    color: #580a17;
+    font-family: Arial, sans-serif;
+    /* Själva bakgrunden får diagonala kanter; innehållet hålls rakt. */
+    clip-path: polygon(0 36px, 100% 0, 100% calc(100% - 32px), 0 100%);
+    padding: clamp(115px, 11vw, 165px) 26px 0;
+}
+.spinroll-social::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(88,10,23,.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: .45;
+    pointer-events: none;
+}
+.spinroll-social-inner {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    gap: clamp(35px, 5vw, 85px);
+    align-items: center;
+}
+.spinroll-social-copy { position: relative; z-index: 2; padding-bottom: 55px; }
+.spinroll-social-label {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    color: #a52c49;
+    font-size: 12px;
+    letter-spacing: .16em;
+    font-weight: 900;
+}
+
+.spinroll-social h2 {
+    margin: 17px 0 25px;
+    font-size: clamp(55px, 6.4vw, 91px);
+    letter-spacing: -.065em;
+    line-height: .99;
+    font-weight: 900;
+}
+.spinroll-social h2 em {
+    position: relative;
+    color: #bc3553;
+    font-style: normal;
+    white-space: nowrap;
+}
+.spinroll-social h2 em::after {
+    content: "";
+    position: absolute;
+    left: -4%;
+    right: -6%;
+    bottom: -6px;
+    border-bottom: 5px solid #bc3553;
+    border-radius: 50%;
+    transform: rotate(-3deg);
+}
+.spinroll-social-copy > p {
+    color: #6c2a30;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.7;
+    max-width: 570px;
+    margin: 0 0 34px;
+}
+.spinroll-social-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; max-width: 570px; }
+.spinroll-social-button {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    min-width: 0;
+    width: 100%;
+    min-height: 100px;
+    padding: 16px 18px;
+    border: 2px solid #580a17;
+    border-radius: 12px;
+    box-shadow: 5px 6px 0 #580a17;
+    color: #f2c99e;
+    background: #580a17;
+    text-decoration: none;
+    transform: rotate(-1.5deg);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.spinroll-social-button-tt {
+    background: #bd3854;
+    border-color: #580a17;
+    color: #fff1da;
+    transform: rotate(1.5deg);
+}
+.spinroll-social-button:hover,
+.spinroll-social-button:focus-visible {
+    transform: rotate(0) translateY(-5px);
+    box-shadow: 7px 10px 0 #580a17;
+}
+.spinroll-social-button:focus-visible { outline: 3px solid #bd3854; outline-offset: 8px; }
+
+.spinroll-social-brand-icon { display: block; flex: 0 0 36px; width: 36px; height: 36px; }
+.spinroll-social-button-text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.spinroll-social-button small { display: block; font-size: 10px; font-weight: 900; letter-spacing: .13em; }
+.spinroll-social-button strong { display: block; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.15; white-space: nowrap; }
+.spinroll-social-handle { display: block; font-size: 12px; opacity: .85; line-height: 1.3; }
+
+.spinroll-social-scene {
+    position: relative;
+    min-width: 0;
+    min-height: 540px;
+    display: grid;
+    place-items: center;
+}
+.spinroll-social-polaroid {
+    position: relative;
+    z-index: 1;
+    width: min(390px, 79%);
+    margin: 0;
+    padding: 15px 15px 58px;
+    background: #fff3df;
+    box-shadow: 12px 18px 0 rgba(88,10,23,.15), 0 12px 38px rgba(88,10,23,.18);
+    transform: rotate(7deg);
+}
+.spinroll-social-polaroid img {
+    display: block;
+    position: static;
+    width: 100%;
+    height: 350px;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+.spinroll-social-polaroid figcaption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    text-align: center;
+    font-size: 19px;
+    letter-spacing: -.02em;
+    font-weight: 800;
+    color: #580a17;
+    transform: rotate(-3deg);
+}
+
+.spinroll-social-stamp {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 8%;
+    display: grid;
+    place-items: center;
+    width: clamp(115px, 13vw, 160px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px dashed #f2c99e;
+    outline: 5px solid #bd3854;
+    outline-offset: -1px;
+    background: #bd3854;
+    color: #fff2dd;
+    transform: rotate(-15deg);
+    text-align: center;
+    font-weight: 900;
+    font-size: clamp(17px, 1.9vw, 24px);
+    line-height: 1.03;
+}
+
+.spinroll-social-note {
+    position: absolute;
+    z-index: 2;
+    right: -7px;
+    bottom: 7%;
+    background: #580a17;
+    color: #f2c99e;
+    padding: 15px 21px;
+    box-shadow: 5px 6px 0 #b83853;
+    font-size: 18px;
+    font-weight: 800;
+    transform: rotate(-7deg);
+}
+
+
+
+
+.spinroll-social-bottom {
+    margin: clamp(30px, 5vw, 70px) -26px 0;
+    padding: 18px 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+    color: #f2c99e;
+    background: #bd3854;
+    font-size: clamp(11px, 1.3vw, 17px);
+    letter-spacing: .2em;
+    font-weight: 900;
+    transform: rotate(-1.2deg) scale(1.03);
+}
+@media (max-width: 900px) {
+    .spinroll-social-links { max-width: 640px; }
+    .spinroll-social-inner { grid-template-columns: 1fr; gap: 0; }
+    .spinroll-social-copy { padding-bottom: 10px; }
+    .spinroll-social-scene { min-height: 480px; }
+    .spinroll-social-stamp { left: 13%; }
+    .spinroll-social-note { right: 12%; }
+}
+@media (max-width: 540px) {
+    .spinroll-social {
+        padding: 98px 19px 0;
+        clip-path: polygon(0 20px, 100% 0, 100% calc(100% - 20px), 0 100%);
+    }
+    .spinroll-social h2 { font-size: clamp(49px, 12vw, 68px); }
+    .spinroll-social-copy > p { margin-bottom: 27px; }
+    .spinroll-social-links { grid-template-columns: 1fr; gap: 17px; }
+    .spinroll-social-button { width: min(100%, 360px); transform: rotate(-1deg); }
+    .spinroll-social-button-tt { transform: rotate(1deg); }
+    .spinroll-social-scene { min-height: 375px; margin-top: 32px; }
+    .spinroll-social-polaroid { width: min(275px, 78%); padding: 10px 10px 43px; }
+    .spinroll-social-polaroid img { height: 255px; }
+    .spinroll-social-polaroid figcaption { bottom: 8px; font-size: 15px; }
+    .spinroll-social-stamp { left: 0; top: 0; width: 99px; font-size: 16px; }
+    
+    .spinroll-social-note { right: 0; bottom: 0; padding: 11px 13px; font-size: 14px; }
+    
+    
+    .spinroll-social-bottom { margin: 44px -19px 0; padding: 15px 0; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spinroll-social-button { transition: none; }
+}
+
+
+/* ========================================
+   KALENDARIUM – längst ned på startsidan.
+======================================== */
+.spinroll-calendar {
+    position: relative;
+    z-index: 2;
+    background: #580a17;
+    color: #f2c99e;
+    font-family: Arial, sans-serif;
+    padding: clamp(88px, 9vw, 135px) 26px clamp(95px, 10vw, 145px);
+}
+.spinroll-calendar-inner { width: min(1170px, 100%); margin: 0 auto; }
+.spinroll-calendar-header {
+    display: flex;
+    gap: 28px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: clamp(35px, 5vw, 62px);
+}
+.spinroll-calendar-header > div { max-width: 760px; }
+.spinroll-calendar-eyebrow {
+    display: block;
+    color: #f0a1a9;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .21em;
+}
+.spinroll-calendar-header h2 {
+    margin: 14px 0 19px;
+    font-size: clamp(52px, 8vw, 106px);
+    line-height: 1;
+    letter-spacing: -.06em;
+    font-weight: 900;
+}
+.spinroll-calendar-header h2 span { color: #c44860; }
+.spinroll-calendar-header p {
+    margin: 0;
+    max-width: 620px;
+    color: #edc5b4;
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.7;
+}
+.spinroll-calendar-count {
+    flex: 0 0 auto;
+    padding: 12px 17px;
+    color: #f2c99e;
+    border: 1px solid rgba(242, 201, 158, .38);
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.spinroll-calendar-list { display: grid; gap: 14px; }
+.spinroll-calendar-event {
+    display: grid;
+    grid-template-columns: 102px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(20px, 3.5vw, 48px);
+    background: #f2c99e;
+    border-radius: 15px;
+    color: #580a17;
+    padding: clamp(20px, 3vw, 30px);
+}
+.spinroll-calendar-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 105px;
+    background: #580a17;
+    border-radius: 10px;
+    color: #f2c99e;
+}
+.spinroll-calendar-day { font-size: 48px; font-weight: 900; letter-spacing: -.06em; line-height: 1; }
+.spinroll-calendar-month { font-size: 14px; font-weight: 900; letter-spacing: .12em; margin-top: 7px; }
+.spinroll-calendar-when {
+    margin: 0 0 9px;
+    color: #922b47;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+.spinroll-calendar-event-title { margin: 0 0 8px; font-size: clamp(23px, 3vw, 32px); line-height: 1.2; }
+.spinroll-calendar-place { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+.spinroll-calendar-description { margin: 0; max-width: 600px; font-size: 15px; line-height: 1.55; }
+.spinroll-calendar-link {
+    padding: 13px 18px;
+    color: #f2c99e;
+    background: #580a17;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.spinroll-calendar-link:hover { background: #a62f49; }
+.spinroll-calendar-link:focus-visible { outline: 3px solid #a62f49; outline-offset: 4px; }
+.spinroll-calendar-empty {
+    display: flex;
+    gap: clamp(20px, 4vw, 44px);
+    align-items: center;
+    padding: clamp(26px, 5vw, 58px);
+    background: #430817;
+    border: 1px solid rgba(242, 201, 158, .25);
+    border-radius: 17px;
+}
+.spinroll-calendar-empty[hidden] { display: none; }
+.spinroll-calendar-empty-date {
+    display: flex;
+    flex: 0 0 105px;
+    min-height: 112px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #b83c58;
+    color: #ffe3c4;
+    border-radius: 10px;
+    transform: rotate(-6deg);
+}
+.spinroll-calendar-empty-date span { font-size: 13px; font-weight: 900; letter-spacing: .12em; }
+.spinroll-calendar-empty-date strong { font-size: 62px; font-weight: 900; line-height: 1; }
+.spinroll-calendar-empty h3 { margin: 0 0 12px; font-size: clamp(27px, 3vw, 42px); }
+.spinroll-calendar-empty p { margin: 0; max-width: 680px; font-size: 17px; line-height: 1.65; color: #ecc4b4; }
+@media (max-width: 800px) {
+    .spinroll-calendar-header { align-items: flex-start; flex-direction: column; }
+    .spinroll-calendar-event { grid-template-columns: 80px minmax(0, 1fr); gap: 18px; }
+    .spinroll-calendar-date { min-height: 90px; }
+    .spinroll-calendar-day { font-size: 40px; }
+    .spinroll-calendar-link { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 540px) {
+    .spinroll-calendar { padding: 78px 18px 100px; }
+    .spinroll-calendar-header h2 { font-size: clamp(47px, 12vw, 65px); }
+    .spinroll-calendar-event { padding: 16px; gap: 14px; grid-template-columns: 69px minmax(0, 1fr); }
+    .spinroll-calendar-date { min-height: 82px; }
+    .spinroll-calendar-day { font-size: 34px; }
+    .spinroll-calendar-month { font-size: 11px; }
+    .spinroll-calendar-empty { flex-direction: column; align-items: flex-start; padding: 27px; }
+    .spinroll-calendar-empty-date { flex-basis: auto; width: 96px; min-height: 97px; }
+}
+
+.spinroll-calendar-error { padding: 24px; border: 1px solid rgba(242,201,158,.4); border-radius: 12px; color: #f2c99e; }

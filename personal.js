@@ -45,6 +45,10 @@ function showMessage(message = "", kind = "error") {
 }
 
 function showAuthView(id) {
+    staffCalendarLoadToken++;
+    staffCalendarEvents = [];
+    calendarResetForm();
+    $("staff-calendar-list").replaceChildren();
     stockFetchSequence++;
     stockItems = [];
     stockLocations = [];
@@ -1463,6 +1467,144 @@ $("analytics-post-form").addEventListener("submit", async event => {
     }
 });
 
+// Kalenderhantering. RLS i Supabase begränsar skrivåtkomst till aktiv personal.
+let staffCalendarEvents = [];
+let staffCalendarLoadToken = 0;
+
+function calendarNotice(message, error = false) {
+    const node = $("staff-calendar-message");
+    node.textContent = message;
+    node.className = "stock-note" + (error ? " is-error" : "");
+}
+function calendarResetForm() {
+    $("staff-calendar-form").reset();
+    $("calendar-edit-id").value = "";
+    $("staff-calendar-form-heading").textContent = "Nytt evenemang";
+    $("calendar-save").textContent = "Publicera evenemang";
+    $("calendar-cancel").hidden = true;
+}
+function calendarDateDisplay(value) {
+    if (!value) return "";
+    const bits = value.split("-");
+    return bits.length === 3 ? bits[2] + "/" + bits[1] + " " + bits[0] : value;
+}
+function renderStaffCalendar() {
+    const list = $("staff-calendar-list");
+    list.replaceChildren();
+    if (!staffCalendarEvents.length) {
+        list.append(element("p", "stock-muted", "Inga evenemang har lagts till ännu."));
+        return;
+    }
+    const today = new Date().toLocaleDateString("sv-SE", {
+        year: "numeric", month: "2-digit", day: "2-digit"
+    }).replace(/\s/g, "");
+    for (const event of staffCalendarEvents) {
+        const card = element("article", "staff-calendar-item");
+        const info = element("div", "staff-calendar-item-info");
+        const date = event.start_date + (event.end_date && event.end_date !== event.start_date ? " – " + event.end_date : "");
+        info.append(element("p", "staff-calendar-item-date", date));
+        info.append(element("h4", "", event.title));
+        if (event.location) info.append(element("p", "staff-calendar-item-meta", event.location));
+        if (event.event_time) info.append(element("p", "staff-calendar-item-meta", event.event_time));
+        if (event.description) info.append(element("p", "staff-calendar-item-description", event.description));
+        if ((event.end_date || event.start_date) < today) info.append(element("span", "staff-calendar-past", "Avslutat"));
+        const actions = element("div", "staff-calendar-item-actions");
+        const edit = element("button", "outline-button", "Redigera");
+        edit.type = "button";
+        edit.addEventListener("click", () => {
+            $("calendar-edit-id").value = event.id;
+            $("calendar-title").value = event.title;
+            $("calendar-start").value = event.start_date;
+            $("calendar-end").value = event.end_date || "";
+            $("calendar-time").value = event.event_time || "";
+            $("calendar-location").value = event.location || "";
+            $("calendar-description").value = event.description || "";
+            $("calendar-url").value = event.event_url || "";
+            $("staff-calendar-form-heading").textContent = "Redigera evenemang";
+            $("calendar-save").textContent = "Spara ändringar";
+            $("calendar-cancel").hidden = false;
+            $("staff-calendar-form").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        const remove = element("button", "outline-button staff-calendar-delete", "Ta bort");
+        remove.type = "button";
+        remove.addEventListener("click", async () => {
+            if (!window.confirm('Ta bort evenemanget "' + event.title + '"?')) return;
+            remove.disabled = true;
+            calendarNotice("Tar bort evenemang…");
+            const { error } = await supabase.from("calendar_events").delete().eq("id", event.id);
+            if (error) {
+                calendarNotice("Kunde inte ta bort: " + error.message, true);
+                remove.disabled = false;
+                return;
+            }
+            if ($("calendar-edit-id").value === event.id) calendarResetForm();
+            await loadStaffCalendar();
+            calendarNotice("Evenemanget har tagits bort.");
+        });
+        actions.append(edit, remove);
+        card.append(info, actions);
+        list.append(card);
+    }
+}
+async function loadStaffCalendar() {
+    const token = ++staffCalendarLoadToken;
+    calendarNotice("Hämtar evenemang…");
+    const { data, error } = await supabase.from("calendar_events")
+        .select("id,title,start_date,end_date,event_time,location,description,event_url")
+        .order("start_date", { ascending: true });
+    if (token !== staffCalendarLoadToken || $("staff-dashboard").hidden) return;
+    if (error) {
+        calendarNotice("Kunde inte hämta evenemang. Kontrollera att SQL-migrationen för kalendariet är körd. " + error.message, true);
+        $("staff-calendar-list").replaceChildren(element("p", "stock-muted", "Kalendarium kunde inte läsas."));
+        return;
+    }
+    staffCalendarEvents = data || [];
+    renderStaffCalendar();
+    calendarNotice(staffCalendarEvents.length + " evenemang i kalendern.");
+}
+$("staff-calendar-refresh").addEventListener("click", () => { void loadStaffCalendar(); });
+$("calendar-cancel").addEventListener("click", calendarResetForm);
+$("staff-calendar-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const start = $("calendar-start").value, end = $("calendar-end").value || null;
+    if (end && end < start) {
+        calendarNotice("Slutdatum får inte vara före startdatum.", true);
+        return;
+    }
+    const rawUrl = $("calendar-url").value.trim();
+    if (rawUrl && !/^https:\/\//i.test(rawUrl)) {
+        calendarNotice("Evenemangslänken måste börja med https://.", true);
+        return;
+    }
+    const payload = {
+        title: $("calendar-title").value.trim(),
+        start_date: start,
+        end_date: end,
+        event_time: $("calendar-time").value.trim() || null,
+        location: $("calendar-location").value.trim() || null,
+        description: $("calendar-description").value.trim() || null,
+        event_url: rawUrl || null
+    };
+    const id = $("calendar-edit-id").value;
+    const save = $("calendar-save");
+    save.disabled = true;
+    calendarNotice(id ? "Sparar ändringar…" : "Publicerar evenemang…");
+    try {
+        const result = id
+            ? await supabase.from("calendar_events").update(payload).eq("id", id).select("id")
+            : await supabase.from("calendar_events").insert(payload).select("id");
+        if (result.error) throw result.error;
+        if (!result.data?.length) throw new Error("Ingen ändring sparades. Kontrollera dina behörigheter.");
+        calendarResetForm();
+        await loadStaffCalendar();
+        calendarNotice(id ? "Ändringarna har sparats." : "Evenemanget har publicerats på startsidan.");
+    } catch (error) {
+        calendarNotice("Kunde inte spara evenemanget: " + error.message, true);
+    } finally {
+        save.disabled = false;
+    }
+});
+
 function showDashboard(user) {
     if (recoveryMode) return;
     const email = user.email || "";
@@ -1475,6 +1617,7 @@ function showDashboard(user) {
     void loadOrders();
     void loadStock();
     void loadAnalytics();
+    void loadStaffCalendar();
 }
 
 async function renderSession(session) {

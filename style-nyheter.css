@@ -110,11 +110,10 @@
 .news-section-header h2 { color: #fff; font-size: clamp(35px, 5vw, 57px); margin: 10px 0 0; letter-spacing: -.035em; }
 .news-section-rule { flex: 1; border-bottom: 1px solid rgba(242,201,158,.45); margin-bottom: 9px; }
 .news-empty {
-    display: grid; grid-template-columns: 170px minmax(0,1fr); align-items: center; gap: 34px;
+    display: block;
     padding: clamp(30px, 6vw, 72px);
     background: #f2c99e; color: #580a17; border-radius: 18px;
 }
-.news-empty-symbol { font-size: clamp(85px, 15vw, 180px); line-height: 1; text-align: center; opacity: .7; }
 .news-empty-label { display: block; color: #91364c; letter-spacing: .16em; font-size: 12px; font-weight: 800; }
 .news-empty h3 { font-size: clamp(28px, 3.8vw, 43px); margin: 12px 0 16px; line-height: 1.17; }
 .news-empty p { max-width: 620px; font-size: 17px; line-height: 1.75; margin: 0; }
@@ -149,7 +148,6 @@
     .news-hero-copy h2 { font-size: 33px; }
     .news-updates { padding: 28px 0 75px; }
     .news-empty { grid-template-columns: 1fr; gap: 4px; padding: 30px 24px; }
-    .news-empty-symbol { font-size: 70px; text-align: left; }
     .news-empty p { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SpinRoll UF</title>
-    <link rel="stylesheet" href="style.css?v=20261128-qhd-offset">
+    <link rel="stylesheet" href="style.css?v=20261129-calendar-supabase">
     <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
     <link rel="stylesheet" href="footer.css">
     <link rel="stylesheet" href="menu-contrast.css?v=20261128-peach">
@@ -192,13 +192,130 @@
                 </div>
             </div>
             <svg class="spinroll-vision-wave spinroll-vision-wave-bottom" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <!-- Samma mjuka kurva för både kanten och bandet, ritad INUTI sektionen. -->
-                <path fill="#b73c54" d="M0 26 C190 13 295 62 485 43 S823 17 1010 36 S1120 30 1200 26 L1200 80 L0 80 Z"/>
-                <path fill="#580a17" d="M0 42 C190 29 295 78 485 59 S823 33 1010 52 S1120 46 1200 42 L1200 80 L0 80 Z"/>
+                <!-- En transparent utskärning i nederkanten: sidobanden ligger
+                     kvar bakom vågen i stället för att täckas av mörkröd färg. -->
+                <defs>
+                    <mask id="spinroll-wave-peach-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80">
+                        <rect width="1200" height="80" fill="white"/>
+                        <path fill="black" d="M0 26 C190 13 295 62 485 43 S823 17 1010 36 S1120 30 1200 26 L1200 80 L0 80 Z"/>
+                    </mask>
+                    <mask id="spinroll-wave-red-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="80">
+                        <rect width="1200" height="80" fill="white"/>
+                        <path fill="black" d="M0 42 C190 29 295 78 485 59 S823 33 1010 52 S1120 46 1200 42 L1200 80 L0 80 Z"/>
+                    </mask>
+                </defs>
+                <path fill="#b73c54" d="M0 26 C190 13 295 62 485 43 S823 17 1010 36 S1120 30 1200 26 L1200 80 L0 80 Z" mask="url(#spinroll-wave-red-cut)"/>
+                <rect width="1200" height="80" fill="#f2c99e" mask="url(#spinroll-wave-peach-cut)"/>
             </svg>
         </section>
 
+        <!-- Spelkatalog: ett stort spotlight-spel, enkelt att bygga ut med fler titlar. -->
+        <section class="spinroll-games" id="vara-spel" aria-labelledby="spinroll-games-heading">
+            <div class="spinroll-games-inner">
+                <header class="spinroll-games-heading">
+                    <span class="spinroll-games-eyebrow">FRÅN IDÉ TILL SPELKVÄLL</span>
+                    <h2 id="spinroll-games-heading">Våra spel<span class="spinroll-games-period">.</span></h2>
+                    <p>Världar att kliva in i, hemligheter att avslöja och spelkvällar att minnas. Upptäck spelen vi skapar.</p>
+                </header>
+
+                <article class="spinroll-games-feature" aria-labelledby="spinroll-games-exile">
+                    <div class="spinroll-games-art" aria-label="Spelkort från Exile">
+                        <div class="spinroll-games-art-glow" aria-hidden="true"></div>
+                        <img class="spinroll-games-card spinroll-games-card-left" src="pictures/Fireball!.png" alt="" loading="lazy" decoding="async">
+                        <img class="spinroll-games-card spinroll-games-card-center" src="pictures/The hat!.png" alt="" loading="lazy" decoding="async">
+                        <img class="spinroll-games-card spinroll-games-card-right" src="pictures/Magic hand!.png" alt="" loading="lazy" decoding="async">
+                        <span class="spinroll-games-art-caption">ETT SPEL DÄR INGEN GÅR SÄKER</span>
+                    </div>
+                    <div class="spinroll-games-details">
+                        <span class="spinroll-games-number">01 / VÅRT FÖRSTA SPEL</span>
+                        <h3 id="spinroll-games-exile">EXILE</h3>
+                        <p class="spinroll-games-tagline">Lita inte på någon.</p>
+                        <p>Ritualen. Förrädarna. Vem kan du egentligen lita på? I Exile gäller det att veta vem du kan lita på och spela dina kort rätt.</p>
+                        <div class="spinroll-games-facts" aria-label="Fakta om Exile">
+                            <span><strong>5–12</strong> spelare</span>
+                            <span><strong>30–40</strong> min</span>
+                            <span><strong>12+</strong> år</span>
+                        </div>
+                        <a class="spinroll-games-link" href="exile.html">Upptäck Exile</a>
+                    </div>
+                </article>
+
+                <p class="spinroll-games-outro">Det här är bara början. <span>Fler spelidéer väntar på att få liv.</span></p>
+            </div>
+        </section>
+
+        <!-- Våra sociala medier: en lekfull inbjudan till livet kring spelbordet. -->
+        <section class="spinroll-social" id="spelkvallen" aria-labelledby="spinroll-social-title">
+            <div class="spinroll-social-inner">
+                <div class="spinroll-social-copy">
+                    <span class="spinroll-social-label">HÄNGLA MED OSS</span>
+                    <h2 id="spinroll-social-title">Spelkvällen<br>börjar <em>här!</em></h2>
+                    <p>Speltester som spårar ur, idéer som tar form och allt däremellan. Häng med bakom kulisserna hos SpinRoll – vi lovar att det inte bara blir regelgenomgångar.</p>
+                    <div class="spinroll-social-links">
+                        <a class="spinroll-social-button spinroll-social-button-ig" href="https://www.instagram.com/spinrolluf" target="_blank" rel="noopener noreferrer" aria-label="Följ SpinRoll UF på Instagram (öppnas i ny flik)">
+                            <svg class="spinroll-social-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect>
+                                <circle cx="12" cy="12" r="4.2"></circle>
+                                <circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                            <span class="spinroll-social-button-text">
+                                <small>FÖLJ OSS PÅ</small>
+                                <strong>Instagram</strong>
+                                <span class="spinroll-social-handle">@spinrolluf</span>
+                            </span>
+                        </a>
+                        <a class="spinroll-social-button spinroll-social-button-tt" href="https://www.tiktok.com/@spinroll.uf" target="_blank" rel="noopener noreferrer" aria-label="Följ SpinRoll UF på TikTok (öppnas i ny flik)">
+                            <svg class="spinroll-social-brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M15.8 2.1h3.1c.22 2.53 1.68 4.21 4.1 4.39v3.38a9.1 9.1 0 0 1-4.1-1.36v6.68a7.1 7.1 0 1 1-7.1-7.1c.42 0 .83.04 1.23.11v3.49a3.75 3.75 0 1 0 2.77 3.62V2.1z"></path>
+                            </svg>
+                            <span class="spinroll-social-button-text">
+                                <small>HITTA OSS PÅ</small>
+                                <strong>TikTok</strong>
+                                <span class="spinroll-social-handle">@spinroll.uf</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="spinroll-social-scene" aria-label="En glimt bakom kulisserna hos SpinRoll">
+                    
+                    
+                    <figure class="spinroll-social-polaroid">
+                        <img src="pictures/IMG_7602.JPG" alt="En bild bakom kulisserna från SpinRoll UF" loading="lazy" decoding="async">
+                        <figcaption>bakom kulisserna</figcaption>
+                    </figure>
+                    <div class="spinroll-social-stamp" aria-hidden="true"><span>FÖLJ<br>VÅR<br>RESA!</span></div>
+                    <div class="spinroll-social-note" aria-hidden="true">Vi ses i flödet!</div>
+                </div>
+            </div>
+            <div class="spinroll-social-bottom" aria-hidden="true">IDÉER • SKRATT • SPELKVÄLLAR • IDÉER • SKRATT • SPELKVÄLLAR •</div>
+        </section>
+
     </div>
+
+    <!-- Kalender för kommande marknader, mässor och spelträffar. -->
+    <section class="spinroll-calendar" id="kalendarium" aria-labelledby="spinroll-calendar-title">
+        <div class="spinroll-calendar-inner">
+            <header class="spinroll-calendar-header">
+                <div>
+                    <span class="spinroll-calendar-eyebrow">TRÄFFA OSS PÅ RIKTIGT</span>
+                    <h2 id="spinroll-calendar-title">Kalendarium<span>.</span></h2>
+                    <p>Vi tar med oss spelen ut i världen. Här hittar du mässor, spelträffar och andra tillfällen att möta SpinRoll UF.</p>
+                </div>
+                <span id="spinroll-calendar-count" class="spinroll-calendar-count">Kommande evenemang</span>
+            </header>
+            <div class="spinroll-calendar-list" id="spinroll-calendar-list" aria-live="polite"></div>
+            <div class="spinroll-calendar-empty" id="spinroll-calendar-empty" hidden>
+                <div class="spinroll-calendar-empty-date" aria-hidden="true">
+                    <span>DATUM</span>
+                    <strong>?</strong>
+                </div>
+                <div>
+                    <h3>Vi ses snart!</h3>
+                    <p>Vi har inga inplanerade evenemang att visa just nu. Håll utkik här och på våra sociala medier för att se var du kan träffa oss nästa gång.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Gemensam sidfot -->
     <footer class="spinroll-footer">
@@ -414,6 +531,7 @@
     <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
     <script defer src="footer.js"></script>
     <script src="https://www.google.com/recaptcha/api.js?hl=sv" async defer></script>
+    <script src="kalendarium.js?v=20261129-supabase" defer></script>
     <script src="menu-contrast.js?v=20261128-peach" defer></script>
 </body>
 </html>
