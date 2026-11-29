@@ -313,13 +313,24 @@
                         <textarea id="news-summary" rows="2" maxlength="450" required placeholder="Visas i nyhetsöversikten"></textarea>
                         <label for="news-body">Artikeltext</label>
                         <textarea id="news-body" rows="9" maxlength="12000" required placeholder="Skriv själva nyheten här. Dela upp texten i stycken med en tom rad."></textarea>
-                        <label for="news-image">Bild (valfritt, JPG, PNG eller WebP, högst 5 MB)</label>
+                        <label for="news-image">Bild i nyhetsflödet (JPG, PNG eller WebP, max 5 MB)</label>
+                        <p class="stock-muted">Den mindre bilden som syns bredvid notisen på nyhetssidan.</p>
                         <input id="news-image" type="file" accept="image/jpeg,image/png,image/webp">
                         <div class="staff-news-image-preview" id="staff-news-image-preview" hidden>
-                            <img id="staff-news-image-thumbnail" alt="Nuvarande nyhetsbild" loading="lazy">
+                            <img id="staff-news-image-thumbnail" alt="Nuvarande bild i nyhetsflödet" loading="lazy">
                             <label class="stock-test-checkbox" for="news-remove-image">
                                 <input id="news-remove-image" type="checkbox">
-                                <span>Ta bort bilden från artikeln</span>
+                                <span>Ta bort bilden från nyhetsflödet</span>
+                            </label>
+                        </div>
+                        <label for="news-hero-image">Omslagsbild till artikelns egen sida (JPG, PNG eller WebP, max 5 MB)</label>
+                        <p class="stock-muted">Den stora bilden överst på artikelns egen sida. Lämna tomt för att använda flödesbilden.</p>
+                        <input id="news-hero-image" type="file" accept="image/jpeg,image/png,image/webp">
+                        <div class="staff-news-image-preview" id="staff-news-hero-preview" hidden>
+                            <img id="staff-news-hero-thumbnail" alt="Nuvarande omslagsbild" loading="lazy">
+                            <label class="stock-test-checkbox" for="news-remove-hero">
+                                <input id="news-remove-hero" type="checkbox">
+                                <span>Ta bort omslagsbilden</span>
                             </label>
                         </div>
                         <label class="stock-test-checkbox" for="news-published">
