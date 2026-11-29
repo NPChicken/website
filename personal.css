@@ -569,3 +569,38 @@ a { color: inherit; }
     color: var(--cream);
     font-size: 24px;
 }
+
+/* Kalendarium – personalredigering */
+.staff-calendar { margin-top: 60px; }
+.staff-calendar-layout { display: grid; grid-template-columns: minmax(290px,.9fr) minmax(0,1.1fr); gap: 22px; margin-top: 26px; align-items: start; }
+.staff-calendar .orders-heading { align-items: flex-start; }
+.staff-calendar-form, .staff-calendar-overview { min-width: 0; }
+.staff-calendar-form label { display: block; margin: 16px 0 7px; color: var(--cream); font-size: 13px; font-weight: 700; }
+.staff-calendar-form input:not([type="hidden"]), .staff-calendar-form textarea {
+    display: block; width: 100%; min-width: 0; border-radius: 8px;
+    border: 1px solid var(--line); padding: 12px 13px; color: #fff;
+    background: #380713; font: inherit;
+}
+.staff-calendar-form textarea { resize: vertical; }
+.staff-calendar-date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.staff-calendar-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.staff-calendar-form-actions button { width: auto; }
+.staff-calendar-list { display: grid; gap: 13px; margin-top: 20px; }
+.staff-calendar-item { border: 1px solid var(--line); background: rgba(0,0,0,.13); border-radius: 12px; padding: 18px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.staff-calendar-item-info { min-width: 0; overflow-wrap: anywhere; }
+.staff-calendar-item h4 { font-size: 19px; margin: 7px 0 12px; }
+.staff-calendar-item-date { margin: 0; color: #f2c99e; font-size: 13px; font-weight: 800; }
+.staff-calendar-item-meta, .staff-calendar-item-description { margin: 6px 0; font-size: 13px; line-height: 1.5; }
+.staff-calendar-item-description { color: #e6bfc1; }
+.staff-calendar-item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.staff-calendar-item-actions button { font-size: 12px; padding: 9px 11px; }
+.staff-calendar-delete { border-color: #e79ca2; }
+.staff-calendar-past { display: inline-block; font-size: 12px; margin-top: 8px; color: #f0abb2; }
+#staff-calendar-message.is-error { color: #ffd4d4; }
+@media (max-width: 900px) {
+    .staff-calendar-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+    .staff-calendar-date-row { grid-template-columns: 1fr; gap: 0; }
+    .staff-calendar-item { flex-direction: column; }
+}
