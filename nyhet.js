@@ -45,14 +45,10 @@
                 hero.hidden = false;
             }
             const content = document.getElementById("news-story-body");
-            const paragraphs = data.body.split(/\n\s*\n/);
-            content.replaceChildren();
-            for (const paragraph of paragraphs) {
-                if (!paragraph.trim()) continue;
-                const p = document.createElement("p");
-                p.textContent = paragraph.trim();
-                content.append(p);
+            if (!window.SpinrollRichText) {
+                throw new Error("Textformattering kunde inte laddas");
             }
+            window.SpinrollRichText.render(data.body, content);
             article.hidden = false;
             message.hidden = true;
         } catch (error) {
