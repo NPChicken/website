@@ -853,3 +853,189 @@ button.kop-knapp {
         padding-top: 6svh;
     }
 }
+
+
+/* ========================================
+   VÅRA SPEL – egen spelkatalog efter om oss.
+   Inga generella img-regler får ärvas från hero-bannern.
+======================================== */
+.spinroll-games {
+    position: relative;
+    z-index: 1;
+    padding: clamp(108px, 12vw, 175px) 28px clamp(90px, 10vw, 145px);
+    background: #580a17;
+    color: #f2c99e;
+    font-family: Arial, sans-serif;
+}
+.spinroll-games-inner { width: min(1180px, 100%); margin: 0 auto; }
+.spinroll-games-heading { max-width: 790px; margin: 0 0 clamp(46px, 6vw, 77px); }
+.spinroll-games-eyebrow,
+.spinroll-games-number,
+.spinroll-games-art-caption {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .22em;
+}
+.spinroll-games-eyebrow { color: #e3a4a5; }
+.spinroll-games-heading h2 {
+    margin: 14px 0 17px;
+    color: #f2c99e;
+    font-size: clamp(55px, 9.2vw, 120px);
+    font-weight: 900;
+    line-height: .97;
+    letter-spacing: -.065em;
+}
+.spinroll-games-period { color: #d45b72; }
+.spinroll-games-heading > p {
+    max-width: 580px;
+    font-size: clamp(17px, 1.7vw, 21px);
+    line-height: 1.65;
+    color: #eac0aa;
+    margin: 0;
+}
+.spinroll-games-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    min-height: 510px;
+    overflow: hidden;
+    border: 1px solid rgba(242, 201, 158, .25);
+    border-radius: 20px;
+    background: #400916;
+}
+.spinroll-games-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 50% 42%, #8e2646 0%, #5b112b 46%, #2c0716 100%);
+    overflow: hidden;
+}
+.spinroll-games-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 28%, rgba(25, 2, 13, .42) 100%);
+}
+.spinroll-games-art-glow {
+    position: absolute;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #d25b78;
+    filter: blur(95px);
+    opacity: .36;
+}
+.spinroll-games-art .spinroll-games-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: clamp(138px, 31%, 210px);
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, .45);
+    border-radius: 8px;
+    transform-origin: center 85%;
+}
+.spinroll-games-card-left { z-index: 1; transform: translate(-108%, -45%) rotate(-16deg); }
+.spinroll-games-card-center { z-index: 2; transform: translate(-50%, -54%) rotate(-1deg); }
+.spinroll-games-card-right { z-index: 1; transform: translate(8%, -43%) rotate(15deg); }
+.spinroll-games-art-caption {
+    position: absolute;
+    bottom: 26px;
+    left: 22px;
+    right: 22px;
+    z-index: 4;
+    text-align: center;
+    color: #f2c99e;
+    font-size: 10px;
+}
+.spinroll-games-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(32px, 5.1vw, 76px);
+}
+.spinroll-games-number { color: #d9939d; }
+.spinroll-games-details h3 {
+    color: #f2c99e;
+    font-size: clamp(66px, 7.2vw, 102px);
+    line-height: .98;
+    letter-spacing: -.065em;
+    margin: 22px 0 8px;
+}
+.spinroll-games-tagline {
+    margin: 0 0 22px !important;
+    font-size: clamp(19px, 2vw, 25px) !important;
+    font-weight: 800;
+    color: #f0adb0 !important;
+}
+.spinroll-games-details > p:not(.spinroll-games-tagline) {
+    color: #edc9b5;
+    font-size: 17px;
+    line-height: 1.75;
+    margin: 0 0 25px;
+}
+.spinroll-games-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px 24px;
+    margin-bottom: 30px;
+    color: #e2b9ab;
+    font-size: 14px;
+}
+.spinroll-games-facts span { white-space: nowrap; }
+.spinroll-games-facts strong { color: #f2c99e; font-size: 17px; }
+.spinroll-games-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    border: 1px solid #f2c99e;
+    border-radius: 9px;
+    background: #f2c99e;
+    padding: 15px 22px;
+    color: #580a17;
+    text-decoration: none;
+    font-weight: 800;
+    transition: background .2s ease, transform .2s ease;
+}
+.spinroll-games-link span { font-size: 23px; line-height: .75; }
+.spinroll-games-link:hover { background: #ffe0bd; transform: translateY(-2px); }
+.spinroll-games-link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.spinroll-games-outro {
+    text-align: center;
+    margin: 45px 0 0;
+    color: #f2c99e;
+    font-size: clamp(16px, 1.7vw, 20px);
+    font-weight: 800;
+}
+.spinroll-games-outro span { color: #daa9a8; font-weight: 400; }
+@media (max-width: 800px) {
+    .spinroll-games-feature { grid-template-columns: 1fr; }
+    .spinroll-games-art { min-height: 390px; }
+    .spinroll-games-details { padding: clamp(28px, 6vw, 52px); }
+    .spinroll-games-details h3 { font-size: clamp(62px, 11vw, 100px); }
+}
+@media (max-width: 540px) {
+    .spinroll-games { padding: 87px 18px 95px; }
+    .spinroll-games-heading { margin-bottom: 36px; }
+    .spinroll-games-heading h2 { font-size: clamp(53px, 14vw, 77px); }
+    .spinroll-games-feature { border-radius: 12px; }
+    .spinroll-games-art { min-height: 285px; }
+    .spinroll-games-art .spinroll-games-card { width: clamp(115px, 35%, 170px); }
+    .spinroll-games-art-caption { bottom: 18px; font-size: 8px; }
+    .spinroll-games-details { padding: 31px 24px 35px; }
+    .spinroll-games-facts { gap: 10px 17px; }
+    .spinroll-games-outro { margin-top: 34px; line-height: 1.5; }
+    .spinroll-games-outro span { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spinroll-games-link { transition: none; }
+}
