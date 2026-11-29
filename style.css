@@ -1250,8 +1250,14 @@ button.kop-knapp {
 
 
 .spinroll-social-bottom {
+    /* Samma diagonala kant som persikobakgrunden – utan rotation/skalning
+       som annars lämnar raka restkanter och små hörn i vinrött. */
     margin: clamp(30px, 5vw, 70px) -26px 0;
-    padding: 18px 10px;
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 22px 34px;
     overflow: hidden;
     white-space: nowrap;
     text-align: center;
@@ -1260,7 +1266,7 @@ button.kop-knapp {
     font-size: clamp(11px, 1.3vw, 17px);
     letter-spacing: .2em;
     font-weight: 900;
-    transform: rotate(-1.2deg) scale(1.03);
+    clip-path: polygon(0 27px, 100% 0, 100% 100%, 0 100%);
 }
 @media (max-width: 900px) {
     .spinroll-social-links { max-width: 640px; }
@@ -1289,7 +1295,13 @@ button.kop-knapp {
     .spinroll-social-note { right: 0; bottom: 0; padding: 11px 13px; font-size: 14px; }
     
     
-    .spinroll-social-bottom { margin: 44px -19px 0; padding: 15px 0; font-size: 11px; }
+    .spinroll-social-bottom {
+        margin: 44px -19px 0;
+        min-height: 78px;
+        padding: 23px 12px 28px;
+        font-size: 11px;
+        clip-path: polygon(0 17px, 100% 0, 100% 100%, 0 100%);
+    }
 }
 @media (prefers-reduced-motion: reduce) {
     .spinroll-social-button { transition: none; }
@@ -1302,7 +1314,9 @@ button.kop-knapp {
 .spinroll-calendar {
     position: relative;
     z-index: 2;
-    background: #580a17;
+    /* Samma vinröda bakgrund som föräldern, så sidobanden
+       kan fortsätta obrutet även bakom kalendariet. */
+    background: transparent;
     color: #f2c99e;
     font-family: Arial, sans-serif;
     padding: clamp(88px, 9vw, 135px) 26px clamp(95px, 10vw, 145px);
