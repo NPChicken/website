@@ -1053,7 +1053,9 @@ button.kop-knapp {
     background: #f2c99e;
     color: #580a17;
     font-family: Arial, sans-serif;
-    padding: clamp(90px, 10vw, 140px) 26px 0;
+    /* Själva bakgrunden får diagonala kanter; innehållet hålls rakt. */
+    clip-path: polygon(0 36px, 100% 0, 100% calc(100% - 32px), 0 100%);
+    padding: clamp(115px, 11vw, 165px) 26px 0;
 }
 .spinroll-social::before {
     content: "";
@@ -1251,7 +1253,10 @@ button.kop-knapp {
     .spinroll-social-note { right: 12%; }
 }
 @media (max-width: 540px) {
-    .spinroll-social { padding: 76px 19px 0; }
+    .spinroll-social {
+        padding: 98px 19px 0;
+        clip-path: polygon(0 20px, 100% 0, 100% calc(100% - 20px), 0 100%);
+    }
     .spinroll-social h2 { font-size: clamp(49px, 12vw, 68px); }
     .spinroll-social-copy > p { margin-bottom: 27px; }
     .spinroll-social-links { grid-template-columns: 1fr; gap: 17px; }
