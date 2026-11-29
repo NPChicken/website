@@ -1294,3 +1294,145 @@ button.kop-knapp {
 @media (prefers-reduced-motion: reduce) {
     .spinroll-social-button { transition: none; }
 }
+
+
+/* ========================================
+   KALENDARIUM – längst ned på startsidan.
+======================================== */
+.spinroll-calendar {
+    position: relative;
+    z-index: 2;
+    background: #580a17;
+    color: #f2c99e;
+    font-family: Arial, sans-serif;
+    padding: clamp(88px, 9vw, 135px) 26px clamp(95px, 10vw, 145px);
+}
+.spinroll-calendar-inner { width: min(1170px, 100%); margin: 0 auto; }
+.spinroll-calendar-header {
+    display: flex;
+    gap: 28px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: clamp(35px, 5vw, 62px);
+}
+.spinroll-calendar-header > div { max-width: 760px; }
+.spinroll-calendar-eyebrow {
+    display: block;
+    color: #f0a1a9;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .21em;
+}
+.spinroll-calendar-header h2 {
+    margin: 14px 0 19px;
+    font-size: clamp(52px, 8vw, 106px);
+    line-height: 1;
+    letter-spacing: -.06em;
+    font-weight: 900;
+}
+.spinroll-calendar-header h2 span { color: #c44860; }
+.spinroll-calendar-header p {
+    margin: 0;
+    max-width: 620px;
+    color: #edc5b4;
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.7;
+}
+.spinroll-calendar-count {
+    flex: 0 0 auto;
+    padding: 12px 17px;
+    color: #f2c99e;
+    border: 1px solid rgba(242, 201, 158, .38);
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.spinroll-calendar-list { display: grid; gap: 14px; }
+.spinroll-calendar-event {
+    display: grid;
+    grid-template-columns: 102px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(20px, 3.5vw, 48px);
+    background: #f2c99e;
+    border-radius: 15px;
+    color: #580a17;
+    padding: clamp(20px, 3vw, 30px);
+}
+.spinroll-calendar-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 105px;
+    background: #580a17;
+    border-radius: 10px;
+    color: #f2c99e;
+}
+.spinroll-calendar-day { font-size: 48px; font-weight: 900; letter-spacing: -.06em; line-height: 1; }
+.spinroll-calendar-month { font-size: 14px; font-weight: 900; letter-spacing: .12em; margin-top: 7px; }
+.spinroll-calendar-when {
+    margin: 0 0 9px;
+    color: #922b47;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+.spinroll-calendar-event-title { margin: 0 0 8px; font-size: clamp(23px, 3vw, 32px); line-height: 1.2; }
+.spinroll-calendar-place { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+.spinroll-calendar-description { margin: 0; max-width: 600px; font-size: 15px; line-height: 1.55; }
+.spinroll-calendar-link {
+    padding: 13px 18px;
+    color: #f2c99e;
+    background: #580a17;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.spinroll-calendar-link:hover { background: #a62f49; }
+.spinroll-calendar-link:focus-visible { outline: 3px solid #a62f49; outline-offset: 4px; }
+.spinroll-calendar-empty {
+    display: flex;
+    gap: clamp(20px, 4vw, 44px);
+    align-items: center;
+    padding: clamp(26px, 5vw, 58px);
+    background: #430817;
+    border: 1px solid rgba(242, 201, 158, .25);
+    border-radius: 17px;
+}
+.spinroll-calendar-empty[hidden] { display: none; }
+.spinroll-calendar-empty-date {
+    display: flex;
+    flex: 0 0 105px;
+    min-height: 112px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #b83c58;
+    color: #ffe3c4;
+    border-radius: 10px;
+    transform: rotate(-6deg);
+}
+.spinroll-calendar-empty-date span { font-size: 13px; font-weight: 900; letter-spacing: .12em; }
+.spinroll-calendar-empty-date strong { font-size: 62px; font-weight: 900; line-height: 1; }
+.spinroll-calendar-empty h3 { margin: 0 0 12px; font-size: clamp(27px, 3vw, 42px); }
+.spinroll-calendar-empty p { margin: 0; max-width: 680px; font-size: 17px; line-height: 1.65; color: #ecc4b4; }
+@media (max-width: 800px) {
+    .spinroll-calendar-header { align-items: flex-start; flex-direction: column; }
+    .spinroll-calendar-event { grid-template-columns: 80px minmax(0, 1fr); gap: 18px; }
+    .spinroll-calendar-date { min-height: 90px; }
+    .spinroll-calendar-day { font-size: 40px; }
+    .spinroll-calendar-link { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 540px) {
+    .spinroll-calendar { padding: 78px 18px 100px; }
+    .spinroll-calendar-header h2 { font-size: clamp(47px, 12vw, 65px); }
+    .spinroll-calendar-event { padding: 16px; gap: 14px; grid-template-columns: 69px minmax(0, 1fr); }
+    .spinroll-calendar-date { min-height: 82px; }
+    .spinroll-calendar-day { font-size: 34px; }
+    .spinroll-calendar-month { font-size: 11px; }
+    .spinroll-calendar-empty { flex-direction: column; align-items: flex-start; padding: 27px; }
+    .spinroll-calendar-empty-date { flex-basis: auto; width: 96px; min-height: 97px; }
+}
