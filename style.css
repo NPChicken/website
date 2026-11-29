@@ -868,33 +868,13 @@ button.kop-knapp {
     color: #f2c99e;
     font-family: Arial, sans-serif;
 }
-/* Låt sidobanden återkomma mjukt efter den persikofärgade sektionen.
-   De ska inte börja som hårt avklippta lodräta remsor vid vågkanten. */
-.spinroll-games::before,
-.spinroll-games::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 100px;
-    height: 240px;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(to bottom, #580a17 0%, #580a17 12%, rgba(88,10,23,0) 100%);
-}
-.spinroll-games::before { left: 0; }
-.spinroll-games::after { right: 0; }
+/* Banden ritas av .rod-fortsattning hela vägen bakom företagets sektion.
+   Våra spel är genomskinlig så de blir synliga igen utan toning. */
 .spinroll-games-inner {
     position: relative;
     z-index: 1;
     width: min(1180px, 100%);
     margin: 0 auto;
-}
-@media (max-width: 750px) {
-    .spinroll-games::before,
-    .spinroll-games::after {
-        width: 55px;
-        height: 170px;
-    }
 }
 .spinroll-games-heading { max-width: 790px; margin: 0 0 clamp(46px, 6vw, 77px); }
 .spinroll-games-eyebrow,
