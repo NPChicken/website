@@ -12,8 +12,7 @@ export default {
   if (request.method!=="POST") return reply(405,"method");
   if (!request.headers.get("Content-Type")?.startsWith("application/json")) return reply(415,"type");
   if (!env.BREVO_API_KEY || !env.RATE_SECRET || !env.IP_LIMIT || !env.EMAIL_LIMIT || !env.GLOBAL_LIMIT ||
-      !Number.isSafeInteger(Number(env.BREVO_LIST_ID)) || Number(env.BREVO_LIST_ID)<1 ||
-      !Number.isSafeInteger(Number(env.BREVO_TEMPLATE_ID)) || Number(env.BREVO_TEMPLATE_ID)<1) return reply(503,"configuration");
+      !Number.isSafeInteger(Number(env.BREVO_LIST_ID)) || Number(env.BREVO_LIST_ID)<1) return reply(503,"configuration");
   try {
    const ip=request.headers.get("CF-Connecting-IP");
    if (!ip) return reply(403,"origin");
@@ -29,9 +28,17 @@ export default {
    if(email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(400,"invalid");
    if (!(await env.EMAIL_LIMIT.limit({key:await digest("email:"+email.toLowerCase())})).success ||
        !(await env.GLOBAL_LIMIT.limit({key:"newsletter"})).success) return reply(429,"rate");
-   const response=await fetch("https://api.brevo.com/v3/contacts/doubleOptinConfirmation",{
+   const apiHeaders={"api-key":env.BREVO_API_KEY,"Content-Type":"application/json"};
+   // Never automatically reactivate a globally unsubscribed contact.
+   const existing=await fetch("https://api.brevo.com/v3/contacts/"+encodeURIComponent(email),{headers:apiHeaders});
+   if(existing.ok){
+    const contact=await existing.json();
+    if(contact.emailBlacklisted===true) return reply(409,"unavailable");
+    if(Array.isArray(contact.listIds)&&contact.listIds.includes(Number(env.BREVO_LIST_ID))) return reply(200,"accepted");
+   } else if(existing.status!==404) return reply(502,"provider");
+   const response=await fetch("https://api.brevo.com/v3/contacts",{
     method:"POST",headers:{"api-key":env.BREVO_API_KEY,"Content-Type":"application/json"},
-    body:JSON.stringify({email,includeListIds:[Number(env.BREVO_LIST_ID)],templateId:Number(env.BREVO_TEMPLATE_ID),redirectionUrl:"https://spinroll.se/",contactPixelTrackingConsent:false,attributes:{SPINROLL_CONSENT:"newsletter-v1 | "+new Date().toISOString()}})
+    body:JSON.stringify({email,listIds:[Number(env.BREVO_LIST_ID)],updateEnabled:true,attributes:{SPINROLL_CONSENT:"newsletter-single-v1 | "+new Date().toISOString()}})
    });
    if(!response.ok){console.warn("Newsletter provider status",response.status);return reply(502,"provider");}
    return reply(200,"accepted");
