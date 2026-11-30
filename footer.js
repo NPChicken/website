@@ -6,6 +6,61 @@ document.addEventListener("DOMContentLoaded", () => {
     const successPanel = document.querySelector(".spinroll-footer #success-message");
     if (!form || !successPanel) return;
 
+
+    // Load Google only after an explicit newsletter security-check request.
+    const captcha = form.querySelector("#sib-captcha");
+    if (captcha) {
+        const activate = document.createElement("button");
+        activate.type = "button";
+        activate.className = "sib-form-block__button";
+        activate.textContent = "Aktivera säkerhetskontroll";
+        const status = document.createElement("p");
+        status.className = "footer-note";
+        status.setAttribute("role", "status");
+        status.textContent = "Säkerhetskontrollen använder Google reCAPTCHA och kan lagra cookies.";
+        captcha.before(activate, status);
+        let loading = false;
+        let widget = null;
+        function loadCaptcha() {
+            if (loading || widget !== null) return;
+            loading = true;
+            activate.disabled = true;
+            status.textContent = "Laddar säkerhetskontrollen…";
+            const script = document.createElement("script");
+            window.spinrollCaptchaReady = () => {
+                try {
+                    widget = window.grecaptcha.render(captcha, {
+                        sitekey: captcha.dataset.sitekey,
+                        callback: window.handleCaptchaResponse
+                    });
+                    activate.hidden = true;
+                    status.textContent = "";
+                } catch (error) {
+                    fail();
+                }
+            };
+            function fail() {
+                loading = false;
+                activate.disabled = false;
+                status.textContent = "Säkerhetskontrollen kunde inte laddas. Försök igen.";
+                script.remove();
+            }
+            script.onerror = fail;
+            script.src = "https://www.google.com/recaptcha/api.js?hl=sv&render=explicit&onload=spinrollCaptchaReady";
+            script.async = true;
+            document.head.appendChild(script);
+        }
+        activate.addEventListener("click", loadCaptcha);
+        form.addEventListener("submit", event => {
+            if (widget === null || !window.grecaptcha.getResponse(widget)) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                status.textContent = "Aktivera och slutför säkerhetskontrollen innan du prenumererar.";
+                if (widget === null) activate.focus();
+            }
+        }, true);
+    }
+
     const popup = document.createElement("div");
     popup.id = "spinroll-newsletter-popup";
     popup.className = "spinroll-newsletter-popup";
