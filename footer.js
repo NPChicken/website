@@ -1,65 +1,9 @@
-/* SpinRoll UF – bekräftelse för Brevos inbäddade formulär.
-   Brevos egen main.js sköter sändning och validering.
-   Visa popup först när Brevos success-panel faktiskt blir aktiv. */
+/* First-party newsletter form and confirmation dialog. */
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector(".spinroll-footer #sib-form");
     const successPanel = document.querySelector(".spinroll-footer #success-message");
     if (!form || !successPanel) return;
 
-
-    // Load Google only after an explicit newsletter security-check request.
-    const captcha = form.querySelector("#sib-captcha");
-    if (captcha) {
-        const activate = document.createElement("button");
-        activate.type = "button";
-        activate.className = "sib-form-block__button";
-        activate.textContent = "Aktivera säkerhetskontroll";
-        const status = document.createElement("p");
-        status.className = "footer-note";
-        status.setAttribute("role", "status");
-        status.textContent = "Säkerhetskontrollen använder Google reCAPTCHA och kan lagra cookies.";
-        captcha.before(activate, status);
-        let loading = false;
-        let widget = null;
-        function loadCaptcha() {
-            if (loading || widget !== null) return;
-            loading = true;
-            activate.disabled = true;
-            status.textContent = "Laddar säkerhetskontrollen…";
-            const script = document.createElement("script");
-            window.spinrollCaptchaReady = () => {
-                try {
-                    widget = window.grecaptcha.render(captcha, {
-                        sitekey: captcha.dataset.sitekey,
-                        callback: window.handleCaptchaResponse
-                    });
-                    activate.hidden = true;
-                    status.textContent = "";
-                } catch (error) {
-                    fail();
-                }
-            };
-            function fail() {
-                loading = false;
-                activate.disabled = false;
-                status.textContent = "Säkerhetskontrollen kunde inte laddas. Försök igen.";
-                script.remove();
-            }
-            script.onerror = fail;
-            script.src = "https://www.google.com/recaptcha/api.js?hl=sv&render=explicit&onload=spinrollCaptchaReady";
-            script.async = true;
-            document.head.appendChild(script);
-        }
-        activate.addEventListener("click", loadCaptcha);
-        form.addEventListener("submit", event => {
-            if (widget === null || !window.grecaptcha.getResponse(widget)) {
-                event.preventDefault();
-                event.stopImmediatePropagation();
-                status.textContent = "Aktivera och slutför säkerhetskontrollen innan du prenumererar.";
-                if (widget === null) activate.focus();
-            }
-        }, true);
-    }
 
     const popup = document.createElement("div");
     popup.id = "spinroll-newsletter-popup";
@@ -79,12 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="m7 12 3.5 3.5L17 9"></path>
             </svg>
-            <h2 id="spinroll-newsletter-title">Bekräfta din e-postadress</h2>
+            <h2 id="spinroll-newsletter-title">Tack för din prenumeration!</h2>
             <p id="spinroll-newsletter-description">
-                Tack för att du vill följa SpinRoll! Vi har tagit emot din anmälan.
-                Öppna mejlet från oss och klicka på bekräftelselänken
-                för att slutföra din prenumeration. Kolla även skräpposten
-                om du inte hittar mejlet.
+                Du är nu registrerad för SpinRolls nyhetsbrev. Håll utkik efter
+                spännande nyheter, kommande spel och evenemang!
             </p>
             <button type="button" class="spinroll-newsletter-done">Stäng</button>
         </section>
@@ -95,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeButton = popup.querySelector(".spinroll-newsletter-close");
     const doneButton = popup.querySelector(".spinroll-newsletter-done");
     let previouslyFocused = null;
-    let awaitingResponse = false;
     let showing = false;
 
     function closePopup() {
@@ -109,15 +50,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function openPopup() {
         if (showing) return;
         showing = true;
-        awaitingResponse = false;
         previouslyFocused = document.activeElement;
         popup.hidden = false;
         dialog.focus();
         form.reset();
-        // Gör reCAPTCHA redo för nästa registrering.
-        if (window.grecaptcha && typeof window.grecaptcha.reset === "function") {
-            try { window.grecaptcha.reset(); } catch (error) { /* widgeten är inte laddad */ }
-        }
     }
 
     closeButton.addEventListener("click", closePopup);
@@ -141,21 +77,37 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    form.addEventListener("submit", () => {
-        awaitingResponse = true;
-    });
-
-    // Brevos JS lägger till denna klass först när servern bekräftat
-    // registreringen. Ett klick på knappen räcker alltså inte.
-    const observer = new MutationObserver(() => {
-        if (awaitingResponse &&
-            successPanel.classList.contains("sib-form-message-panel--active")) {
+    const button = form.querySelector('button[type="submit"]');
+    const errorPanel = document.getElementById("error-message");
+    const errorText = errorPanel.querySelector(".sib-form-message-panel__inner-text");
+    button.disabled = false;
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (button.disabled || !form.reportValidity()) return;
+        errorPanel.hidden = true;
+        errorPanel.classList.remove("sib-form-message-panel--active");
+        button.disabled = true;
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                credentials: "omit",
+                body: JSON.stringify({
+                    email: form.elements.EMAIL.value,
+                    consent: form.elements.OPT_IN.checked,
+                    honeypot: form.elements.email_address_check.value
+                })
+            });
+            if (!response.ok) throw new Error(response.status === 429 ?
+                "För många försök. Vänta en stund och försök igen." :
+                "Det gick inte att registrera din e-postadress. Försök igen.");
+            const result = await response.json();
+            if (result.code !== "accepted") throw new Error("Registreringen kunde inte bekräftas.");
             openPopup();
-        }
-    });
-    observer.observe(successPanel, {
-        attributes: true,
-        attributeFilter: ["class", "style"],
-        subtree: true
+        } catch (error) {
+            errorText.textContent = error.message || "Registreringen misslyckades.";
+            errorPanel.hidden = false;
+            errorPanel.classList.add("sib-form-message-panel--active");
+        } finally { button.disabled = false; }
     });
 });
