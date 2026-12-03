@@ -1207,7 +1207,7 @@ button.kop-knapp {
     letter-spacing: -.02em;
     font-weight: 800;
     color: #580a17;
-    transform: rotate(-3deg);
+    transform: none;
 }
 
 .spinroll-social-stamp {
@@ -1452,3 +1452,20 @@ button.kop-knapp {
 }
 
 .spinroll-calendar-error { padding: 24px; border: 1px solid rgba(242,201,158,.4); border-radius: 12px; color: #f2c99e; }
+
+/* Follow the diagonal ribbon's centerline without rotating its background. */
+.spinroll-social-bottom {
+    --ribbon-rise: 29.5px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+.spinroll-social-bottom > span {
+    display: block;
+    flex: none;
+    transform: translateY(-1.25px) rotate(-1deg);
+    transform: translateY(-1.25px) rotate(atan2(calc(-1 * var(--ribbon-rise)), 100vw));
+}
+@media (max-width: 600px) {
+    .spinroll-social-bottom { --ribbon-rise: 18.5px; padding-top: 25px; padding-bottom: 25px; }
+    .spinroll-social-bottom > span { transform: translateY(-.75px) rotate(atan2(calc(-1 * var(--ribbon-rise)), 100vw)); }
+}
