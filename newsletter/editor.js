@@ -50,7 +50,7 @@ export function initNewsletter(db) {
  function control(parent,obj,key,label,opts={}){
   const l=document.createElement("label");l.textContent=label;let input;
   if(opts.choices){input=document.createElement("select");for(const [v,t] of opts.choices)input.add(new Option(t,v));}
-  else {input=document.createElement(opts.multi?"textarea":"input");input.type=opts.type||"text";if(opts.multi)input.rows=4;if(opts.type==="number"){input.min=opts.min;input.max=opts.max;}input.maxLength=key==="text"?4000:1000;}
+  else {input=document.createElement(opts.multi?"textarea":"input");if(opts.multi)input.rows=4;else input.type=opts.type||"text";if(opts.type==="number"){input.min=opts.min;input.max=opts.max;}input.maxLength=key==="text"?4000:1000;}
   if(opts.type==="checkbox")input.checked=!!obj[key];else input.value=obj[key]??opts.default??"";
   input.addEventListener(opts.choices||opts.type==="checkbox"?"change":"input",()=>{obj[key]=opts.type==="checkbox"?input.checked:opts.type==="number"?num(input.value,opts.default,opts.min,opts.max):input.value;if(opts.refresh)render();change();});l.append(input);parent.append(l);return input;
  }
@@ -84,10 +84,10 @@ export function initNewsletter(db) {
     if(["heading","text"].includes(b.type)){control(item,b,"bold","Fetstil",{type:"checkbox"});control(item,b,"italic","Kursiv",{type:"checkbox"});}
     if(b.type==="text")control(item,b,"list","Punktlista (en punkt per rad)",{type:"checkbox"});
    });
-   const bar=document.createElement("div");bar.className="newsletter-toolbar";for(const [type,label] of Object.entries(types))bar.append(button("+ "+label,()=>{if(allowed(1)){s.items.push({type,text:"",col:"0"});render();change();}}));card.append(bar);target.append(card);
+   const bar=document.createElement("div");bar.className="newsletter-toolbar";for(const [type,label] of Object.entries(types))bar.append(button("+ "+label,()=>{if(allowed(1)){s.items.push({type,text:"",col:"0"});dirty=true;render();preview();}}));card.append(bar);target.append(card);
   });preview();
  }
- function add(items,options={}){if(blocks.length>=50||!allowed(items.length+1)){note("Max 50 sektioner.");return;}blocks.push(section(items,options));render();change();}
+ function add(items,options={}){if(blocks.length>=50||!allowed(items.length+1)){note("Max 50 sektioner.");return;}blocks.push(section(items,options));dirty=true;render();preview();$("newsletter-blocks").lastElementChild?.scrollIntoView({block:"nearest"});}
  function reset(row=null){current=row?.id||null;revision=row?.updated_at||null;fields.forEach(k=>{$("newsletter-"+k).value=row?.[k]||"";});blocks=normalize(structuredClone(row?.blocks||[]));dirty=false;render();}
  function canSwitch(){return !busy&&!uploadCount&&(!dirty||confirm("Osparade ändringar försvinner. Fortsätta?"));}
  async function load(){
