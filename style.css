@@ -1207,7 +1207,7 @@ button.kop-knapp {
     letter-spacing: -.02em;
     font-weight: 800;
     color: #580a17;
-    transform: rotate(-3deg);
+    transform: none;
 }
 
 .spinroll-social-stamp {
