@@ -8,7 +8,7 @@
     <meta name="description" content="Inloggning för SpinRoll UF:s personal.">
     <title>Personal | SpinRoll UF</title>
     <link rel="stylesheet" href="personal.css?v=20261129-staff-nav">
-    <script type="module" src="personal.js?v=20261129-staff-nav"></script>
+    <script type="module" src="personal.js?v=20261203-newsletter"></script>
 </head>
 <body>
     <header class="personal-header">
@@ -90,6 +90,7 @@
                     <button type="button" data-staff-view="stock" aria-controls="staff-stock">Lager &amp; leveranser</button>
                     <button type="button" data-staff-view="analytics" aria-controls="sales-analytics">Försäljning &amp; analys</button>
                     <button type="button" data-staff-view="news" aria-controls="staff-news">Nyheter</button>
+                    <button type="button" data-staff-view="newsletter" aria-controls="staff-newsletter">Nyhetsbrev</button>
                     <button type="button" data-staff-view="calendar" aria-controls="staff-calendar">Kalendarium</button>
                     <div class="staff-sidebar-bottom"><span>SpinRoll UF</span><small>Personalpanel</small></div>
                 </nav>
@@ -381,6 +382,36 @@
                         <h3>Alla nyheter</h3>
                         <p class="stock-muted">Publicerade artiklar visas på hemsidan. Utkast syns bara här för personalen.</p>
                         <div id="staff-news-list" class="staff-news-list" aria-live="polite"><p class="stock-muted">Hämtar nyheter…</p></div>
+                    </div>
+                </div>
+            </section>
+            <section class="staff-news" id="staff-newsletter" data-staff-panel="newsletter" hidden aria-labelledby="staff-newsletter-heading">
+                <div class="orders-heading">
+                    <div>
+                        <p class="eyebrow">MARKNADSFÖRING / NYHETSBREV</p>
+                        <h2 id="staff-newsletter-heading">Nyhetsbrev</h2>
+                        <p class="stock-muted">Skapa och hantera SpinRolls nyhetsbrev från personalpanelen.</p>
+                    </div>
+                </div>
+                <div class="analytics-metrics">
+                    <article class="analytics-metric"><span>Prenumeranter</span><strong>–</strong><small>Inväntar koppling till Brevo</small></article>
+                    <article class="analytics-metric"><span>Utkast</span><strong>–</strong><small>Redigeraren kommer i nästa etapp</small></article>
+                    <article class="analytics-metric"><span>Skickade nyhetsbrev</span><strong>–</strong><small>Inväntar utskickshistorik</small></article>
+                </div>
+                <div class="staff-news-layout">
+                    <div class="stock-panel">
+                        <h3>Mejlmall</h3>
+                        <p class="stock-muted">SpinRolls gemensamma design för kommande nyhetsbrev. Förhandsvisningen innehåller exempeltext och exempelbilder.</p>
+                        <p><a class="outline-button" href="newsletter/template.html" target="_blank" rel="noopener noreferrer">Öppna mejlmallen ↗</a></p>
+                        <iframe title="Förhandsvisning av SpinRolls mejlmall" data-newsletter-preview="newsletter/template.html" sandbox="" referrerpolicy="no-referrer" loading="lazy" style="display:block;width:100%;height:620px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#eee7e2;"></iframe>
+                    </div>
+                    <div class="stock-panel">
+                        <h3>Skapa nyhetsbrev</h3>
+                        <p class="stock-muted">Här kommer blockredigeraren för rubriker, bilder, text, länkar och nyheter från hemsidan.</p>
+                        <button class="stock-submit" type="button" disabled>Skapa nyhetsbrev</button>
+                        <p class="stock-muted">Inte tillgängligt ännu.</p>
+                        <h3 style="margin-top:30px;">Utskickshistorik</h3>
+                        <p class="stock-muted">Historik och testutskick blir tillgängliga när Brevo-integrationen för utskick är klar. Inga mejl skickas från denna sida ännu.</p>
                     </div>
                 </div>
             </section>
