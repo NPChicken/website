@@ -7,8 +7,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Inloggning för SpinRoll UF:s personal.">
     <title>Personal | SpinRoll UF</title>
-    <link rel="stylesheet" href="personal.css?v=20261129-staff-nav">
-    <script type="module" src="personal.js?v=20261203-newsletter"></script>
+    <link rel="stylesheet" href="personal.css?v=20261203-newsletter-editor">
+    <script type="module" src="personal.js?v=20261203-newsletter-editor"></script>
 </head>
 <body>
     <header class="personal-header">
@@ -394,24 +394,42 @@
                     </div>
                 </div>
                 <div class="analytics-metrics">
-                    <article class="analytics-metric"><span>Prenumeranter</span><strong>–</strong><small>Inväntar koppling till Brevo</small></article>
-                    <article class="analytics-metric"><span>Utkast</span><strong>–</strong><small>Redigeraren kommer i nästa etapp</small></article>
-                    <article class="analytics-metric"><span>Skickade nyhetsbrev</span><strong>–</strong><small>Inväntar utskickshistorik</small></article>
+                    <article class="analytics-metric"><span>Prenumeranter</span><strong>–</strong><small>Inväntar Brevo</small></article>
+                    <article class="analytics-metric"><span>Utkast</span><strong id="newsletter-count">–</strong><small>Sparade nyhetsbrev</small></article>
+                    <article class="analytics-metric"><span>Skickade</span><strong>–</strong><small>Utskick aktiveras senare</small></article>
                 </div>
-                <div class="staff-news-layout">
-                    <div class="stock-panel">
-                        <h3>Mejlmall</h3>
-                        <p class="stock-muted">SpinRolls gemensamma design för kommande nyhetsbrev. Förhandsvisningen innehåller exempeltext och exempelbilder.</p>
-                        <p><a class="outline-button" href="newsletter/template.html" target="_blank" rel="noopener noreferrer">Öppna mejlmallen ↗</a></p>
-                        <iframe title="Förhandsvisning av SpinRolls mejlmall" data-newsletter-preview="newsletter/template.html" sandbox="" referrerpolicy="no-referrer" loading="lazy" style="display:block;width:100%;height:620px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#eee7e2;"></iframe>
-                    </div>
-                    <div class="stock-panel">
-                        <h3>Skapa nyhetsbrev</h3>
-                        <p class="stock-muted">Här kommer blockredigeraren för rubriker, bilder, text, länkar och nyheter från hemsidan.</p>
-                        <button class="stock-submit" type="button" disabled>Skapa nyhetsbrev</button>
-                        <p class="stock-muted">Inte tillgängligt ännu.</p>
-                        <h3 style="margin-top:30px;">Utskickshistorik</h3>
-                        <p class="stock-muted">Historik och testutskick blir tillgängliga när Brevo-integrationen för utskick är klar. Inga mejl skickas från denna sida ännu.</p>
+                <p id="newsletter-status" class="stock-note" role="status" aria-live="polite"></p>
+                <div class="stock-panel newsletter-library">
+                    <h3>Sparade utkast</h3>
+                    <button class="outline-button" type="button" id="newsletter-new">Nytt nyhetsbrev +</button>
+                    <div id="newsletter-drafts" class="staff-news-list"></div>
+                </div>
+                <div class="staff-news-layout newsletter-workbench">
+                    <form id="newsletter-form" class="stock-panel staff-news-form">
+                        <h3>Redigera nyhetsbrev</h3>
+                        <label for="newsletter-name">Internt namn</label><input id="newsletter-name" maxlength="150" required>
+                        <label for="newsletter-subject">Ämnesrad</label><input id="newsletter-subject" maxlength="200">
+                        <label for="newsletter-preheader">Förhandsvisningstext</label><input id="newsletter-preheader" maxlength="250">
+                        <label for="newsletter-edition">Utgåva</label><input id="newsletter-edition" maxlength="100" placeholder="December 2026">
+                        <h3 style="margin-top:24px">Innehåll</h3>
+                        <div id="newsletter-blocks"></div>
+                        <div class="newsletter-toolbar" aria-label="Lägg till innehåll">
+                            <button type="button" class="outline-button" data-newsletter-add="heading">+ Rubrik</button>
+                            <button type="button" class="outline-button" data-newsletter-add="text">+ Text</button>
+                            <button type="button" class="outline-button" data-newsletter-add="image">+ Bild</button>
+                            <button type="button" class="outline-button" data-newsletter-add="button">+ Knapp</button>
+                        </div>
+                        <label for="newsletter-article">Importera publicerad nyhet</label>
+                        <select id="newsletter-article"><option value="">Välj nyhet</option></select>
+                        <button type="button" class="outline-button" id="newsletter-import">Importera</button>
+                        <div class="staff-news-form-actions"><button class="stock-submit" type="submit" id="newsletter-save">Spara utkast</button></div>
+                    </form>
+                    <div class="stock-panel newsletter-preview-panel">
+                        <h3>Förhandsvisning</h3>
+                        <div class="newsletter-toolbar"><button type="button" class="outline-button" id="newsletter-desktop" aria-pressed="true">Dator</button><button type="button" class="outline-button" id="newsletter-mobile" aria-pressed="false">Mobil</button><a href="newsletter/template.html" target="_blank" rel="noopener noreferrer" class="outline-button">Originalmall ↗</a></div>
+                        <p id="newsletter-preview-subject" class="stock-muted"></p>
+                        <iframe title="Förhandsvisning av nyhetsbrev" id="newsletter-preview" sandbox="" referrerpolicy="no-referrer"></iframe>
+                        <p class="stock-muted">Förhandsvisning i webbläsaren. Inga mejl skickas ännu.</p>
                     </div>
                 </div>
             </section>

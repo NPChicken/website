@@ -2,6 +2,7 @@
 // Riktig åtkomstkontroll för framtida data måste ske med RLS/serverkontroller.
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import "./news-richtext.js";
+import { initNewsletter } from "./newsletter/editor.js?v=20261203";
 
 const SUPABASE_URL = "https://bevemgjmcdkcbtsxezsa.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA";
@@ -46,6 +47,7 @@ function showMessage(message = "", kind = "error") {
 }
 
 function showAuthView(id) {
+    newsletterEditor.clear();
     staffNewsToken++;
     staffNewsArticles = [];
     resetNewsForm();
@@ -1941,6 +1943,8 @@ $("staff-news-form").addEventListener("submit", async event => {
     } finally { button.disabled = false; }
 });
 
+const newsletterEditor = initNewsletter(supabase);
+
 // Client-side workspace navigation; authentication and RLS remain unchanged.
 const staffSections = {
     overview: "Översikt",
@@ -1963,10 +1967,7 @@ function selectStaffSection(section, updateHistory = true) {
         else button.removeAttribute("aria-current");
     });
     $("staff-active-section-heading").textContent = staffSections[target];
-    const preview = document.querySelector("[data-newsletter-preview]");
-    if (target === "newsletter" && preview && !preview.hasAttribute("src")) {
-        preview.src = preview.dataset.newsletterPreview;
-    }
+    if (target === "newsletter") newsletterEditor.open();
     if (updateHistory) {
         const url = new URL(window.location.href);
         url.hash = "panel-" + target;
