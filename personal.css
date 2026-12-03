@@ -763,3 +763,7 @@ a { color: inherit; }
 .newsletter-preview-panel:fullscreen { background:#380712; padding:20px; overflow:auto; }
 .newsletter-preview-panel:fullscreen #newsletter-preview { height:calc(100vh - 180px); }
 @media(max-width:1050px){.newsletter-preview-panel {position:static;}}
+
+/* Keep the email viewport independent of the narrow editor column. */
+.newsletter-preview-scroll { overflow-x:auto; min-width:0; max-width:100%; }
+.newsletter-preview-scroll #newsletter-preview { max-width:none; width:640px; box-sizing:border-box; margin:12px auto; }
