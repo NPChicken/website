@@ -3,7 +3,7 @@ export function initNewsletter(db) {
  const $=id=>document.getElementById(id);
  const form=$("newsletter-form"), frame=$("newsletter-preview"), list=$("newsletter-drafts");
  const expanded = new WeakMap();
- let drag=null, uploadCount=0, library=[], blocks=[], current=null, revision=null, dirty=false, epoch=0, busy=false, template="", templatePromise=null;
+ let previewMode="desktop", drag=null, uploadCount=0, library=[], blocks=[], current=null, revision=null, dirty=false, epoch=0, busy=false, template="", templatePromise=null;
  const fields=["name","subject","preheader","edition"];
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function url(s,image=false){try{const u=new URL(s);if(u.protocol!=="https:"||u.username||u.password)return "";if(image && !(u.hostname==="spinroll.se"||u.hostname==="www.spinroll.se"||u.hostname==="bevemgjmcdkcbtsxezsa.supabase.co"&&u.pathname.startsWith("/storage/v1/object/public/news-images/")))return "";return u.href;}catch{return "";}}
@@ -42,6 +42,7 @@ export function initNewsletter(db) {
   html=html.replace("Följ med bakom kulisserna hos SpinRoll UF.",()=>esc($("newsletter-preheader").value));
   html=html.replace("</head>","<style>@media only screen and (max-width:480px){.newsletter-column{display:block!important;width:100%!important;padding:0!important}}</style></head>");
   frame.srcdoc=html;
+  frame.style.width=previewMode==="mobile"?"375px":"640px";
  }
  function num(v,d,min,max){return v===undefined||v===null||v===""||!Number.isFinite(Number(v))?d:Math.max(min,Math.min(max,Math.round(Number(v))));}
  function palette(s){return ["#580a17","#f2c99e","#171717","#ffffff"].includes(s.bg)?s.bg:"#f2c99e";}
@@ -111,7 +112,7 @@ export function initNewsletter(db) {
  $("newsletter-fullscreen").addEventListener("click",()=>{const panel=frame.closest(".newsletter-preview-panel");if(document.fullscreenElement)void document.exitFullscreen();else if(panel.requestFullscreen)void panel.requestFullscreen().catch(()=>note("Helskärm kunde inte öppnas."));});
  fields.forEach(k=>$("newsletter-"+k).addEventListener("input",change));
  $("newsletter-new").addEventListener("click",()=>{if(canSwitch())reset();});
- for(const mode of ["mobile","desktop"])$("newsletter-"+mode).addEventListener("click",()=>{frame.style.width=mode==="mobile"?"375px":"100%";for(const m of ["mobile","desktop"])$("newsletter-"+m).setAttribute("aria-pressed",String(m===mode));});
+ for(const mode of ["mobile","desktop"])$("newsletter-"+mode).addEventListener("click",()=>{previewMode=mode;frame.style.width=mode==="mobile"?"375px":"640px";preview();for(const m of ["mobile","desktop"])$("newsletter-"+m).setAttribute("aria-pressed",String(m===mode));});
  form.addEventListener("submit",async e=>{e.preventDefault();if(busy||uploadCount){note("Vänta tills pågående arbete är klart.");return;}const payload=Object.fromEntries(fields.map(k=>[k,$("newsletter-"+k).value.trim()]));if(!payload.name){note("Ange ett internt namn.");return;}payload.blocks=structuredClone(blocks);if(blocks.some(s=>s.items.some(b=>b.url&&!url(b.url,b.type==="image")))){note("Kontrollera bild- och länkadresserna.");return;}const t=epoch;busy=true;const save=$("newsletter-save");save.disabled=true;const snapshot=JSON.stringify(payload);try{const q=current?db.from("newsletter_drafts").update(payload).eq("id",current).eq("updated_at",revision):db.from("newsletter_drafts").insert(payload);const {data,error}=await q.select("id,updated_at");if(t!==epoch)return;if(error||!data?.length){note("Kunde inte spara. Kontrollera behörigheten eller öppna senaste versionen av utkastet.");return;}current=data[0].id;revision=data[0].updated_at;dirty=snapshot!==JSON.stringify({...Object.fromEntries(fields.map(k=>[k,$("newsletter-"+k).value.trim()])),blocks});await load();note("Utkast sparat.");}catch{if(t===epoch)note("Nätverksfel vid sparande.");}finally{if(t===epoch){busy=false;save.disabled=false;}}});
  window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
  return {open(){if(!templatePromise)templatePromise=fetch("newsletter/template.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.text();}).then(s=>{template=s;preview();}).catch(()=>{templatePromise=null;note("Mejlmallen kunde inte laddas.");});void load().catch(actionError);void articles().catch(actionError);},clear(){epoch++;busy=false;uploadCount=0;dirty=false;library=[];reset();list.replaceChildren();$("newsletter-article").replaceChildren(new Option("Välj nyhet",""));$("newsletter-count").textContent="–";$("newsletter-save").disabled=false;note("");frame.srcdoc="";}};
