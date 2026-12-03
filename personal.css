@@ -738,3 +738,15 @@ a { color: inherit; }
     .staff-sidebar-eyebrow, .staff-sidebar-bottom { display: none; }
     .staff-workspace-main .dashboard-grid { grid-template-columns: 1fr; }
 }
+
+/* Newsletter workspace */
+.newsletter-library { margin: 24px 0; }
+.newsletter-workbench { align-items: start; }
+.newsletter-toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.newsletter-toolbar .outline-button { padding:8px 12px; font-size:13px; }
+.newsletter-block { border:1px solid var(--line); border-radius:10px; padding:14px; margin:12px 0; background:rgba(0,0,0,.12); overflow-wrap:anywhere; }
+.newsletter-block label input:not([type="checkbox"]), .newsletter-block textarea { display:block; width:100%; margin-top:7px; }
+.newsletter-block input[type="checkbox"] { width:auto; margin:0 6px 0 0; }
+#newsletter-article { display:block; width:100%; padding:10px; background:#401019; color:#fff; border:1px solid var(--line); border-radius:6px; margin:8px 0; }
+#newsletter-preview { display:block; width:100%; max-width:100%; height:780px; margin:12px auto; border:1px solid var(--line); border-radius:8px; background:#eee7e2; }
+.newsletter-toolbar [aria-pressed="true"] { background:#f2c99e; color:#580a17; }
