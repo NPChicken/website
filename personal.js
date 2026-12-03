@@ -1948,6 +1948,7 @@ const staffSections = {
     stock: "Lager & leveranser",
     analytics: "Försäljning & analys",
     news: "Nyheter",
+    newsletter: "Nyhetsbrev",
     calendar: "Kalendarium"
 };
 function selectStaffSection(section, updateHistory = true) {
@@ -1962,6 +1963,10 @@ function selectStaffSection(section, updateHistory = true) {
         else button.removeAttribute("aria-current");
     });
     $("staff-active-section-heading").textContent = staffSections[target];
+    const preview = document.querySelector("[data-newsletter-preview]");
+    if (target === "newsletter" && preview && !preview.hasAttribute("src")) {
+        preview.src = preview.dataset.newsletterPreview;
+    }
     if (updateHistory) {
         const url = new URL(window.location.href);
         url.hash = "panel-" + target;
