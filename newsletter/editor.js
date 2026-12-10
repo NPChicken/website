@@ -1,9 +1,9 @@
-// Newsletter drafts only: no campaign or send operations.
+// Newsletter drafts and authenticated campaign requests.
 export function initNewsletter(db) {
  const $=id=>document.getElementById(id);
  const form=$("newsletter-form"), frame=$("newsletter-preview"), list=$("newsletter-drafts");
  const expanded = new WeakMap();
- let previewMode="desktop", drag=null, uploadCount=0, library=[], blocks=[], current=null, revision=null, dirty=false, epoch=0, busy=false, template="", templatePromise=null;
+ let renderedHtml="", previewMode="desktop", drag=null, uploadCount=0, library=[], blocks=[], current=null, revision=null, dirty=false, epoch=0, busy=false, template="", templatePromise=null;
  const fields=["name","subject","preheader","edition"];
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function url(s,image=false){try{const u=new URL(s);if(u.protocol!=="https:"||u.username||u.password)return "";if(image && !(u.hostname==="spinroll.se"||u.hostname==="www.spinroll.se"||u.hostname==="bevemgjmcdkcbtsxezsa.supabase.co"&&u.pathname.startsWith("/storage/v1/object/public/news-images/")))return "";return u.href;}catch{return "";}}
@@ -41,6 +41,7 @@ export function initNewsletter(db) {
   html=html.replace(/NYHETSBREV &nbsp; \/ &nbsp; DECEMBER 2026/,()=> "NYHETSBREV &nbsp; / &nbsp; "+esc($("newsletter-edition").value.toLocaleUpperCase("sv")));
   html=html.replace("Följ med bakom kulisserna hos SpinRoll UF.",()=>esc($("newsletter-preheader").value));
   html=html.replace("</head>","<style>@media only screen and (max-width:480px){.newsletter-column{display:block!important;width:100%!important;padding:0!important}}</style></head>");
+  renderedHtml=html;
   frame.srcdoc=html;
   frame.style.width=previewMode==="mobile"?"375px":"640px";
  }
@@ -114,6 +115,40 @@ export function initNewsletter(db) {
  $("newsletter-new").addEventListener("click",()=>{if(canSwitch())reset();});
  for(const mode of ["mobile","desktop"])$("newsletter-"+mode).addEventListener("click",()=>{previewMode=mode;frame.style.width=mode==="mobile"?"375px":"640px";preview();for(const m of ["mobile","desktop"])$("newsletter-"+m).setAttribute("aria-pressed",String(m===mode));});
  form.addEventListener("submit",async e=>{e.preventDefault();if(busy||uploadCount){note("Vänta tills pågående arbete är klart.");return;}const payload=Object.fromEntries(fields.map(k=>[k,$("newsletter-"+k).value.trim()]));if(!payload.name){note("Ange ett internt namn.");return;}payload.blocks=structuredClone(blocks);if(blocks.some(s=>s.items.some(b=>b.url&&!url(b.url,b.type==="image")))){note("Kontrollera bild- och länkadresserna.");return;}const t=epoch;busy=true;const save=$("newsletter-save");save.disabled=true;const snapshot=JSON.stringify(payload);try{const q=current?db.from("newsletter_drafts").update(payload).eq("id",current).eq("updated_at",revision):db.from("newsletter_drafts").insert(payload);const {data,error}=await q.select("id,updated_at");if(t!==epoch)return;if(error||!data?.length){note("Kunde inte spara. Kontrollera behörigheten eller öppna senaste versionen av utkastet.");return;}current=data[0].id;revision=data[0].updated_at;dirty=snapshot!==JSON.stringify({...Object.fromEntries(fields.map(k=>[k,$("newsletter-"+k).value.trim()])),blocks});await load();note("Utkast sparat.");}catch{if(t===epoch)note("Nätverksfel vid sparande.");}finally{if(t===epoch){busy=false;save.disabled=false;}}});
+
+ const apiBase="https://spinroll-newsletter-api.john-svartstrom.workers.dev";
+ async function api(route,body){
+  const {data,error}=await db.auth.getSession();if(error||!data.session)throw Error("Logga in igen.");
+  const res=await fetch(apiBase+"/staff/"+route,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+data.session.access_token,...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const result=await res.json();
+  if(!res.ok)throw Error(({configuration:"Kontrollera workerns variabler och spårningsinställningar.",duplicate:"Den här versionen har redan ett utskicksförsök. Kontrollera historiken.",review:"Kontrollera kampanjen i Brevo innan du försöker igen.",draft:"Spara utkastet med en ämnesrad först.",rate:"För många försök.",email:"Ditt konto behöver en verifierad e-postadress."})[result.code]||"Serverfel ("+res.status+").");
+  return result;
+ }
+ async function refreshDispatch(){
+  const t=epoch;
+  const results=await Promise.allSettled([api("stats"),api("history")]);if(t!==epoch)return;
+  $("newsletter-subscribers").textContent=results[0].status==="fulfilled"?String(results[0].value.subscribers??"–"):"–";
+  const history=$("newsletter-history");history.replaceChildren();
+  if(results[1].status!=="fulfilled"){history.textContent="Historiken kunde inte hämtas.";return;}
+  const rows=results[1].value.history;
+  $("newsletter-sent-count").textContent=String(rows.filter(x=>x.kind==="campaign"&&x.status==="accepted").length);
+  $("newsletter-history").textContent=rows.length?"":"Inga utskick ännu.";
+  for(const row of rows){const line=document.createElement("div");line.className="newsletter-block";line.textContent=(row.kind==="test"?"Test":"Kampanj")+" · "+row.subject+" · "+({pending:"Påbörjat",accepted:"Accepterat av Brevo",review:"Kontrollera i Brevo"}[row.status]||row.status)+" · "+new Date(row.created_at).toLocaleString("sv-SE")+(row.campaign_id?" · Brevo #"+row.campaign_id:"");history.append(line);}
+ }
+ async function dispatch(kind){
+  if(busy||uploadCount||dirty||!current||!revision||!renderedHtml||!$("newsletter-subject").value.trim()||!blocks.some(s=>s.items.length)){note("Spara ett färdigt utkast med ämnesrad innan utskick.");return;}
+  let confirmation="";
+  if(kind==="send"){confirmation=prompt("Detta skickar till hela den konfigurerade nyhetsbrevslistan. Skriv SKICKA för att bekräfta.");if(confirmation!=="SKICKA")return;}
+  else if(!confirm("Skicka ett testmejl till din verifierade inloggningsadress?"))return;
+  const t=epoch;busy=true;$("newsletter-test").disabled=true;$("newsletter-send").disabled=true;
+  try{await api(kind,{draftId:current,revision,html:renderedHtml,confirmation});if(t===epoch)note("Utskicket accepterades av Brevo. Kontrollera leveransen i Brevo.");}
+  catch(error){if(t===epoch)actionError(error);}
+  finally{if(t===epoch){busy=false;$("newsletter-test").disabled=false;$("newsletter-send").disabled=false;void refreshDispatch();}}
+ }
+ $("newsletter-test").addEventListener("click",()=>void dispatch("test"));
+ $("newsletter-send").addEventListener("click",()=>void dispatch("send"));
+ $("newsletter-refresh-dispatch").addEventListener("click",()=>void refreshDispatch());
+
  window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
- return {open(){if(!templatePromise)templatePromise=fetch("newsletter/template.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.text();}).then(s=>{template=s;preview();}).catch(()=>{templatePromise=null;note("Mejlmallen kunde inte laddas.");});void load().catch(actionError);void articles().catch(actionError);},clear(){epoch++;busy=false;uploadCount=0;dirty=false;library=[];reset();list.replaceChildren();$("newsletter-article").replaceChildren(new Option("Välj nyhet",""));$("newsletter-count").textContent="–";$("newsletter-save").disabled=false;note("");frame.srcdoc="";}};
+ return {open(){if(!templatePromise)templatePromise=fetch("newsletter/template.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.text();}).then(s=>{template=s;preview();}).catch(()=>{templatePromise=null;note("Mejlmallen kunde inte laddas.");});void load().catch(actionError);void articles().catch(actionError);void refreshDispatch();},clear(){epoch++;$("newsletter-history").replaceChildren();$("newsletter-subscribers").textContent="–";$("newsletter-sent-count").textContent="–";$("newsletter-test").disabled=false;$("newsletter-send").disabled=false;renderedHtml="";busy=false;uploadCount=0;dirty=false;library=[];reset();list.replaceChildren();$("newsletter-article").replaceChildren(new Option("Välj nyhet",""));$("newsletter-count").textContent="–";$("newsletter-save").disabled=false;note("");frame.srcdoc="";}};
 }
