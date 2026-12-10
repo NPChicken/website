@@ -17,6 +17,7 @@ export function initNewsletter(db) {
   if(!template)return;
   const rows=blocks.map(section=>{
    const bg=palette(section), fg=["#580a17","#171717"].includes(bg)?"#f2c99e":"#580a17";
+   const tone=c=>({"#580a17":"wine","#f2c99e":"peach","#171717":"black","#ffffff":"white"})[c];
    const padding=num(section.padding,18,0,48), gap=num(section.gap,12,0,40);
    const layout=section.layout==="columns"?"columns":"stack";
    function content(b,width){
@@ -24,18 +25,18 @@ export function initNewsletter(db) {
     const t=esc(b.text).replace(/\r?\n/g,"<br>"), size=num(b.size,b.type==="heading"?30:16,12,48);
     const font=(b.bold?"font-weight:bold;":"")+(b.italic?"font-style:italic;":"");
     let inner="";
-    if(b.type==="heading")inner='<h2 style="margin:0;font-size:'+size+'px;line-height:1.15;'+font+'">'+t+'</h2>';
-    if(b.type==="text")inner=b.list?'<ul style="display:inline-block;text-align:left;margin:0;padding-left:22px;font-size:'+size+'px;'+font+'">'+String(b.text||"").split(/\r?\n/).filter(Boolean).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p style="margin:0;font-size:'+size+'px;line-height:1.65;'+font+'">'+t+'</p>';
+    if(b.type==="heading")inner='<h2 class="sr-fg-'+tone(fg)+'" style="color:'+fg+';margin:0;font-size:'+size+'px;line-height:1.15;'+font+'">'+t+'</h2>';
+    if(b.type==="text")inner=b.list?'<ul class="sr-fg-'+tone(fg)+'" style="color:'+fg+';display:inline-block;text-align:left;margin:0;padding-left:22px;font-size:'+size+'px;'+font+'">'+String(b.text||"").split(/\r?\n/).filter(Boolean).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'<p class="sr-fg-'+tone(fg)+'" style="color:'+fg+';margin:0;font-size:'+size+'px;line-height:1.65;'+font+'">'+t+'</p>';
     if(b.type==="image"&&url(b.url,true)){const w=Math.round(width*num(b.width,100,20,100)/100);inner='<img width="'+w+'" style="display:inline-block;vertical-align:middle;width:'+w+'px;max-width:100%;height:auto;border-radius:'+num(b.radius,8,0,24)+'px;" src="'+esc(url(b.url,true))+'" alt="'+esc(b.alt)+'">';}
-    if(b.type==="button"&&url(b.url))inner='<table role="presentation" align="'+align+'" cellspacing="0" cellpadding="0"><tr><td bgcolor="'+fg+'" style="border-radius:'+num(b.radius,6,0,24)+'px;"><a href="'+esc(url(b.url))+'" style="display:inline-block;padding:15px 24px;color:'+bg+';font-weight:bold;text-decoration:none;">'+t+' &rarr;</a></td></tr></table>';
+    if(b.type==="button"&&url(b.url))inner='<table role="presentation" align="'+align+'" cellspacing="0" cellpadding="0"><tr><td class="sr-bg-'+tone(fg)+'" bgcolor="'+fg+'" style="background-color:'+fg+';border-radius:'+num(b.radius,6,0,24)+'px;"><a class="sr-fg-'+tone(bg)+'" href="'+esc(url(b.url))+'" style="display:inline-block;padding:15px 24px;color:'+bg+';font-weight:bold;text-decoration:none;">'+t+' &rarr;</a></td></tr></table>';
     if(b.type==="divider")inner='<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td style="border-top:1px solid '+fg+';font-size:0;line-height:0;">&nbsp;</td></tr></table>';
     if(b.type==="space")inner='<div style="height:'+num(b.size,20,0,48)+'px;line-height:'+num(b.size,20,0,48)+'px;">&nbsp;</div>';
-    return inner?'<tr><td align="'+align+'" style="text-align:'+align+';color:'+fg+';padding:0 0 '+gap+'px;">'+inner+'</td></tr>':"";
+    return inner?'<tr><td class="sr-fg-'+tone(fg)+'" align="'+align+'" style="text-align:'+align+';color:'+fg+';padding:0 0 '+gap+'px;">'+inner+'</td></tr>':"";
    }
    const width=600-padding*2;
    const cols=layout==="columns"?[section.items.filter(b=>String(b.col)!=="1"),section.items.filter(b=>String(b.col)==="1")]:[section.items];
    const cells=cols.map((items,i)=>'<td '+(layout==="columns"?'class="newsletter-column" width="50%" ':'')+'valign="top" style="'+(layout==="columns"?(i?'padding-left:8px;':'padding-right:8px;'):'')+'"><table role="presentation" width="100%" cellspacing="0" cellpadding="0">'+items.map(b=>content(b,layout==="columns"?Math.floor(width/2)-8:width)).join("")+'</table></td>').join("");
-   return '<tr><td bgcolor="'+bg+'" style="padding:'+padding+'px;color:'+fg+';"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>'+cells+'</tr></table></td></tr>';
+   return '<tr><td class="sr-bg-'+tone(bg)+' sr-fg-'+tone(fg)+'" bgcolor="'+bg+'" style="background-color:'+bg+';padding:'+padding+'px;color:'+fg+';"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>'+cells+'</tr></table></td></tr>';
   }).join("");
   let html=template.replace(/<!-- Editable hero block -->[\s\S]*?(?=<tr><td align="center" bgcolor="#171717" style="padding:30px 24px;color:)/,()=>rows||'<tr><td bgcolor="#f2c99e" style="padding:36px;">Lägg till innehåll i redigeraren.</td></tr>');
   html=html.replace(/NYHETSBREV &nbsp; \/ &nbsp; DECEMBER 2026/,()=> "NYHETSBREV &nbsp; / &nbsp; "+esc($("newsletter-edition").value.toLocaleUpperCase("sv")));
@@ -150,5 +151,5 @@ export function initNewsletter(db) {
  $("newsletter-refresh-dispatch").addEventListener("click",()=>void refreshDispatch());
 
  window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
- return {open(){if(!templatePromise)templatePromise=fetch("newsletter/template.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.text();}).then(s=>{template=s;preview();}).catch(()=>{templatePromise=null;note("Mejlmallen kunde inte laddas.");});void load().catch(actionError);void articles().catch(actionError);void refreshDispatch();},clear(){epoch++;$("newsletter-history").replaceChildren();$("newsletter-subscribers").textContent="–";$("newsletter-sent-count").textContent="–";$("newsletter-test").disabled=false;$("newsletter-send").disabled=false;renderedHtml="";busy=false;uploadCount=0;dirty=false;library=[];reset();list.replaceChildren();$("newsletter-article").replaceChildren(new Option("Välj nyhet",""));$("newsletter-count").textContent="–";$("newsletter-save").disabled=false;note("");frame.srcdoc="";}};
+ return {open(){if(!templatePromise)templatePromise=fetch("newsletter/template.html?v=20261210-dark",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.text();}).then(s=>{template=s;preview();}).catch(()=>{templatePromise=null;note("Mejlmallen kunde inte laddas.");});void load().catch(actionError);void articles().catch(actionError);void refreshDispatch();},clear(){epoch++;$("newsletter-history").replaceChildren();$("newsletter-subscribers").textContent="–";$("newsletter-sent-count").textContent="–";$("newsletter-test").disabled=false;$("newsletter-send").disabled=false;renderedHtml="";busy=false;uploadCount=0;dirty=false;library=[];reset();list.replaceChildren();$("newsletter-article").replaceChildren(new Option("Välj nyhet",""));$("newsletter-count").textContent="–";$("newsletter-save").disabled=false;note("");frame.srcdoc="";}};
 }
