@@ -7,8 +7,8 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="Inloggning för SpinRoll UF:s personal.">
     <title>Personal | SpinRoll UF</title>
-    <link rel="stylesheet" href="personal.css?v=20261203-newsletter-v5">
-    <script type="module" src="personal.js?v=20261203-newsletter-v5"></script>
+    <link rel="stylesheet" href="personal.css?v=20261210-newsletter-send">
+    <script type="module" src="personal.js?v=20261210-newsletter-send"></script>
 </head>
 <body>
     <header class="personal-header">
@@ -394,11 +394,11 @@
                     </div>
                 </div>
                 <div class="analytics-metrics">
-                    <article class="analytics-metric"><span>Prenumeranter</span><strong>–</strong><small>Inväntar Brevo</small></article>
+                    <article class="analytics-metric"><span>Prenumeranter</span><strong id="newsletter-subscribers">–</strong><small>Enligt Brevo-listan</small></article>
                     <article class="analytics-metric"><span>Utkast</span><strong id="newsletter-count">–</strong><small>Sparade nyhetsbrev</small></article>
-                    <article class="analytics-metric"><span>Skickade</span><strong>–</strong><small>Utskick aktiveras senare</small></article>
+                    <article class="analytics-metric"><span>Kampanjer</span><strong id="newsletter-sent-count">–</strong><small>Accepterade bland senaste 50 försök</small></article>
                 </div>
-                <p id="newsletter-status" class="stock-note" role="status" aria-live="polite"></p>
+                <div class="stock-panel newsletter-library"><h3>Utskick</h3><div class="newsletter-toolbar"><button type="button" class="outline-button" id="newsletter-test">Testa till min adress</button><button type="button" class="outline-button" id="newsletter-send">Skicka till prenumeranter</button><button type="button" class="outline-button" id="newsletter-refresh-dispatch">Uppdatera historik</button></div><p class="stock-muted">Riktiga utskick kräver uttrycklig bekräftelse. Test går endast till din verifierade inloggningsadress.</p><div id="newsletter-history"></div></div><p id="newsletter-status" class="stock-note" role="status" aria-live="polite"></p>
                 <div class="stock-panel newsletter-library">
                     <h3>Sparade utkast</h3>
                     <button class="outline-button" type="button" id="newsletter-new">Nytt nyhetsbrev +</button>
@@ -429,7 +429,7 @@
                         <div class="newsletter-toolbar"><button type="button" class="outline-button" id="newsletter-desktop" aria-pressed="true">Dator</button><button type="button" class="outline-button" id="newsletter-mobile" aria-pressed="false">Mobil</button><button type="button" class="outline-button" id="newsletter-fullscreen">Helskärm</button><a href="newsletter/template.html" target="_blank" rel="noopener noreferrer" class="outline-button">Originalmall ↗</a></div>
                         <p id="newsletter-preview-subject" class="stock-muted"></p>
                         <div class="newsletter-preview-scroll"><iframe title="Förhandsvisning av nyhetsbrev" id="newsletter-preview" sandbox="" referrerpolicy="no-referrer"></iframe></div>
-                        <p class="stock-muted">Förhandsvisning i webbläsaren. Inga mejl skickas ännu.</p>
+                        <p class="stock-muted">Förhandsvisning i webbläsaren. Spara utkastet innan utskick.</p>
                     </div>
                 </div>
             </section>
