@@ -2,7 +2,7 @@
 // Riktig åtkomstkontroll för framtida data måste ske med RLS/serverkontroller.
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import "./news-richtext.js";
-import { initNewsletter } from "./newsletter/editor.js?v=20261203-v5";
+import { initNewsletter } from "./newsletter/editor.js?v=20261210-send";
 
 const SUPABASE_URL = "https://bevemgjmcdkcbtsxezsa.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA";
