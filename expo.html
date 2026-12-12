@@ -32,7 +32,7 @@ form{display:grid;gap:clamp(12px,2vh,23px);margin-top:clamp(8px,2vh,22px)}
 .email-wrap input::placeholder{color:var(--wine);opacity:.7}
 .consent{display:flex;align-items:center;justify-content:center;gap:13px;font-size:clamp(15px,1.3vw,24px);text-align:left;line-height:1.4;cursor:pointer}
 .consent input{appearance:auto;accent-color:var(--peach);width:clamp(23px,2vw,35px);height:clamp(23px,2vw,35px);flex:none;margin:0;cursor:pointer}
-.submit{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;border:2px solid var(--peach);border-radius:12px;padding:clamp(13px,2vh,25px);background:var(--peach);color:var(--wine);font-weight:900;font-size:clamp(24px,2.7vw,50px);letter-spacing:-.03em;transition:background .15s,transform .15s}
+.submit{display:flex;align-items:center;justify-content:center;gap:18px;width:fit-content;max-width:100%;justify-self:center;border:2px solid var(--peach);border-radius:10px;padding:clamp(10px,1.3vh,16px) clamp(24px,3vw,54px);background:var(--peach);color:var(--wine);font-weight:900;font-size:clamp(18px,1.55vw,30px);letter-spacing:-.03em;transition:background .15s,transform .15s}
 .submit:hover:not(:disabled){background:#ffe0bb;transform:translateY(-2px)}
 .submit:disabled{opacity:.6;cursor:wait}
 .note{font-size:clamp(12px,1vw,18px);line-height:1.45;margin:0;opacity:.9;text-wrap:balance}
@@ -48,14 +48,14 @@ footer{display:flex;align-items:center;justify-content:center;width:100%;positio
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 .sr-only,.trap{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(min-width:900px) and (min-height:650px){.stage{height:100vh;height:100dvh;min-height:0}}
-@media(max-height:800px) and (min-width:900px){.stage{padding-top:12px;padding-bottom:15px}.brand img{height:12vh}h1{font-size:min(5.2vw,9vh)}main,form{gap:10px}.email-wrap{min-height:9vh}.submit{padding:10px;font-size:min(2.7vw,5vh)}.intro{font-size:min(1.65vw,3vh)}}
+@media(max-height:800px) and (min-width:900px){.stage{padding-top:12px;padding-bottom:15px}.brand img{height:12vh}h1{font-size:min(5.2vw,9vh)}main,form{gap:10px}.email-wrap{min-height:9vh}.submit{padding:10px 28px;font-size:clamp(18px,1.55vw,26px)}.intro{font-size:min(1.65vw,3vh)}}
 @media(max-width:700px){.stage{padding:18px 9vw 22px;gap:20px}.brand img{height:100px}main{gap:16px}.consent{justify-content:flex-start}.fullscreen{position:static;margin-left:12px}footer{letter-spacing:.16em}.decor{opacity:.8}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="stage">
-<svg class="decor" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+<svg class="decor" hidden viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
 <circle cx="320" cy="180" r="155" stroke="#f2c99e" stroke-opacity=".08" stroke-width=".5" fill="none"/>
 <circle cx="320" cy="180" r="170" stroke="#f2c99e" stroke-opacity=".08" stroke-width=".5" fill="none"/>
 <path class="wave" d="M-25 0 H75 Q140 90 55 180 T90 360 H-25Z"/>
@@ -67,7 +67,7 @@ footer{display:flex;align-items:center;justify-content:center;width:100%;positio
 <h1 id="headline">Spelkvällen börjar här.</h1>
 <p class="intro" style="margin-top:clamp(10px,2vh,24px)">Nyheter, spelsläpp och allt som händer bakom kulisserna.</p>
 <form id="signup-form" action="https://spinroll-newsletter-api.john-svartstrom.workers.dev/subscribe" method="post" autocomplete="off">
-<label class="email-wrap" for="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="sr-only">Din e-postadress</span><input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Din e-postadress" required></label>
+<label class="email-wrap" for="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="sr-only">Din e-postadress</span><input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="exempel@mail.com" required></label>
 <label class="consent"><input id="consent" type="checkbox" required><span>Jag samtycker till att SpinRoll UF skickar nyhetsbrev till min e-postadress.</span></label>
 <div class="trap" aria-hidden="true"><label>Lämna tomt<input name="email_address_check" tabindex="-1" autocomplete="off"></label></div>
 <button class="submit" type="submit">Håll mig uppdaterad <span aria-hidden="true">→</span></button>
