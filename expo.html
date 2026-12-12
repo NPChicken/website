@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#580a17">
+<title>Spelkvällen börjar här | SpinRoll UF</title>
+<style>
+:root{color-scheme:light;--wine:#580a17;--peach:#f2c99e;font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wine);color:var(--peach)}
+[hidden]{display:none!important}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.stage{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;padding:clamp(16px,3.8vh,42px) 12vw clamp(14px,3vh,34px);overflow:hidden}
+.decor{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wave{fill:var(--peach);animation:sway 12s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.wave.right{animation-delay:-6s}
+@keyframes sway{to{transform:translateX(12px)}}
+.brand{display:grid;place-items:center;min-height:0}
+.brand img{display:block;width:clamp(190px,23vw,410px);height:clamp(85px,17vh,180px);object-fit:contain;filter:brightness(0) saturate(100%) invert(83%) sepia(24%) saturate(635%) hue-rotate(339deg) brightness(102%) contrast(89%)}
+main{width:min(100%,1086px);text-align:center;align-self:center;display:grid;gap:clamp(12px,2.1vh,25px)}
+h1{font-size:clamp(36px,5.6vw,108px);line-height:1.04;letter-spacing:-.055em;margin:0;font-weight:900;text-wrap:balance}
+.intro{font-size:clamp(17px,1.65vw,31px);line-height:1.4;margin:0;text-wrap:balance}
+form{display:grid;gap:clamp(12px,2vh,23px);margin-top:clamp(8px,2vh,22px)}
+.email-wrap{display:flex;align-items:center;gap:clamp(12px,2vw,28px);background:var(--peach);color:var(--wine);border-radius:15px;min-height:clamp(66px,11vh,116px);padding:0 clamp(16px,2.3vw,40px);box-shadow:0 12px 0 rgba(0,0,0,.12)}
+.email-wrap:focus-within{outline:4px solid #fff;outline-offset:5px}
+.email-wrap svg{width:clamp(25px,3vw,50px);flex:none}
+.email-wrap input{min-width:0;width:100%;padding:18px 0;background:transparent;color:var(--wine);border:0;outline:none!important;font-size:clamp(22px,3vw,56px);font-weight:600;letter-spacing:-.025em}
+.email-wrap input::placeholder{color:var(--wine);opacity:.7}
+.consent{display:flex;align-items:center;justify-content:center;gap:13px;font-size:clamp(15px,1.3vw,24px);text-align:left;line-height:1.4;cursor:pointer}
+.consent input{appearance:auto;accent-color:var(--peach);width:clamp(23px,2vw,35px);height:clamp(23px,2vw,35px);flex:none;margin:0;cursor:pointer}
+.submit{display:flex;align-items:center;justify-content:center;gap:18px;width:fit-content;max-width:100%;justify-self:center;border:2px solid var(--peach);border-radius:10px;padding:clamp(10px,1.3vh,16px) clamp(24px,3vw,54px);background:var(--peach);color:var(--wine);font-weight:900;font-size:clamp(18px,1.55vw,30px);letter-spacing:-.03em;transition:background .15s,transform .15s}
+.submit:hover:not(:disabled){background:#ffe0bb;transform:translateY(-2px)}
+.submit:disabled{opacity:.6;cursor:wait}
+.note{font-size:clamp(12px,1vw,18px);line-height:1.45;margin:0;opacity:.9;text-wrap:balance}
+.status{font-size:clamp(14px,1.2vw,22px);line-height:1.3;margin:0;min-height:1.3em;font-weight:700}
+footer{display:flex;align-items:center;justify-content:center;width:100%;position:relative;font-size:clamp(12px,1vw,19px);font-weight:800;letter-spacing:.24em}
+.fullscreen{position:fixed;right:24px;bottom:24px;z-index:5;background:var(--peach);border:1px solid var(--wine);color:var(--wine);border-radius:8px;width:44px;height:44px;display:grid;place-items:center}
+.fullscreen svg{width:23px}
+:fullscreen .fullscreen{display:none!important}
+.fullscreen:focus-visible{outline-color:var(--wine)}
+.success{display:grid;justify-items:center;align-content:center;gap:22px;min-height:clamp(320px,55vh,600px)}
+.success svg{width:clamp(75px,9vw,150px);animation:pop .4s ease-out}
+.success h2{font-size:clamp(36px,5vw,90px);line-height:1.05;letter-spacing:-.05em;margin:0}
+.success p{font-size:clamp(18px,2vw,34px);margin:0}
+.next{background:var(--peach);color:var(--wine);border:0;border-radius:10px;padding:14px 28px;font-weight:bold}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.sr-only,.trap{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:900px) and (min-height:650px){.stage{height:100vh;height:100dvh;min-height:0}}
+@media(max-height:800px) and (min-width:900px){.stage{padding-top:12px;padding-bottom:15px}.brand img{height:12vh}h1{font-size:min(5.2vw,9vh)}main,form{gap:10px}.email-wrap{min-height:9vh}.submit{padding:10px 28px;font-size:clamp(18px,1.55vw,26px)}.intro{font-size:min(1.65vw,3vh)}}
+@media(max-width:700px){.stage{padding:18px 9vw 22px;gap:20px}.brand img{height:100px}main{gap:16px}.consent{justify-content:flex-start}.fullscreen{right:12px;bottom:12px}footer{letter-spacing:.16em}.decor{opacity:.8}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.expo-login{width:min(100%,480px);margin:auto;text-align:left;background:#410812;border:1px solid #f2c99e55;padding:clamp(22px,3vw,42px);border-radius:18px}
+.expo-login h2{font-size:clamp(26px,3vw,40px);margin:0 0 12px}.expo-login p{line-height:1.5}.expo-login label{display:grid;gap:8px;font-weight:bold}.expo-login input{width:100%;padding:14px;border:1px solid var(--peach);border-radius:8px;background:var(--peach);color:var(--wine)}.expo-login .submit{font-size:20px}.lock{position:fixed;left:24px;bottom:24px;z-index:5;background:var(--peach);color:var(--wine);border:1px solid var(--wine);border-radius:8px;padding:12px;font-weight:bold}:fullscreen .lock{display:none!important}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg class="decor" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+<path class="wave" d="M-25 0 H75 Q140 90 55 180 T90 360 H-25Z"/>
+<path class="wave right" d="M665 0 H565 Q500 90 585 180 T550 360 H665Z"/>
+</svg>
+<header class="brand"><img src="pictures/logo.png" alt="SpinRoll UF"></header>
+<main>
+<section class="expo-login" id="gate" aria-labelledby="gate-title">
+<h2 id="gate-title">Personalinloggning</h2><p>Logga in för att öppna mässidan.</p>
+<p id="gate-status" role="status" aria-live="polite">Kontrollerar inloggning…</p>
+<form id="gate-form" hidden><label>E-postadress<input id="staff-email" type="email" autocomplete="username" required></label><label>Lösenord<input id="staff-password" type="password" autocomplete="current-password" required></label><button class="submit" type="submit">Logga in →</button></form>
+</section>
+<section id="signup" hidden aria-labelledby="headline">
+<h1 id="headline">Spelkvällen börjar här.</h1>
+<p class="intro" style="margin-top:clamp(10px,2vh,24px)">Missa inte att prenumerera på vårt nyhetsbrev.</p>
+<form id="signup-form" action="https://spinroll-newsletter-api.john-svartstrom.workers.dev/expo/subscribe" method="post" autocomplete="off">
+<label class="email-wrap" for="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="sr-only">Din e-postadress</span><input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="exempel@mail.com" required></label>
+<label class="consent"><input id="consent" type="checkbox" required><span>Jag samtycker till att SpinRoll UF skickar nyhetsbrev till min e-postadress.</span></label>
+<div class="trap" aria-hidden="true"><label>Lämna tomt<input name="email_address_check" tabindex="-1" autocomplete="off"></label></div>
+<button class="submit" type="submit">Prenumerera <span aria-hidden="true">→</span></button>
+<p class="note">Gratis att prenumerera. Vi använder Brevo för att hantera nyhetsbrevet.<br>Du kan avregistrera dig via länken i varje utskick.</p>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="success" id="success" hidden tabindex="-1" aria-labelledby="thanks">
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="44"/><path d="m28 50 15 15 30-32"/></svg>
+<h2 id="thanks">Vi ses vid spelbordet!</h2><p>Tack för att du prenumererar på vårt nyhetsbrev.</p>
+<button class="next" type="button" id="next">Nästa besökare →</button>
+</section>
+</main>
+<footer><button type="button" class="lock" id="lock" hidden>Lås mässidan</button><span>SPINROLL.SE</span><button class="fullscreen" id="fullscreen" hidden type="button" aria-label="Helskärm" title="Helskärm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></footer>
+</div>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const auth=createClient("https://bevemgjmcdkcbtsxezsa.supabase.co","sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA",{auth:{storageKey:"spinroll-expo-session",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:sessionStorage}});
+const gate=document.getElementById("gate"),gateForm=document.getElementById("gate-form"),gateStatus=document.getElementById("gate-status"),lock=document.getElementById("lock");
+let authorized=false, generation=0, signingIn=false;
+const sessionEndpoint="https://spinroll-newsletter-api.john-svartstrom.workers.dev/expo/session";
+
+const form=document.getElementById("signup-form"),signup=document.getElementById("signup"),success=document.getElementById("success"),status=document.getElementById("status"),submit=form.querySelector("button"),email=document.getElementById("email"),full=document.getElementById("fullscreen");
+let busy=false,resetTimer,idleTimer;
+function reset(){clearTimeout(resetTimer);clearTimeout(idleTimer);form.reset();status.textContent="";success.hidden=true;signup.hidden=false;submit.disabled=false;signup.hidden=!authorized;}
+function idle(){clearTimeout(idleTimer);if(!busy&&!signup.hidden)idleTimer=setTimeout(()=>{if(!busy)reset();},90000);}
+form.addEventListener("input",idle);
+form.addEventListener("submit",async e=>{
+ e.preventDefault();if(!authorized||busy||!form.reportValidity())return;
+ busy=true;clearTimeout(idleTimer);submit.disabled=true;status.textContent="Registrerar…";
+ const payload={email:email.value.trim(),consent:document.getElementById("consent").checked,honeypot:form.elements.email_address_check.value};
+ try{
+  const ticket=generation;const {data,error}=await auth.auth.getSession();if(error||!data.session){showGate("Logga in igen.");return;}
+  const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+data.session.access_token},credentials:"omit",body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
+  if(ticket!==generation||!authorized)return;
+  if(response.status===401||response.status===403){showGate("Din session är inte längre behörig. Logga in igen.");return;}
+  if(!response.ok)throw Error(response.status===429?"För många försök just nu. Vänta en stund och försök igen.":"Registreringen kunde inte bekräftas. Försök igen.");
+  const result=await response.json();if(result.code!=="accepted")throw Error("Registreringen kunde inte bekräftas.");
+  form.reset();status.textContent="";signup.hidden=true;success.hidden=false;success.focus();resetTimer=setTimeout(reset,5000);
+ }catch(error){status.textContent=error.message||"Något gick fel. Försök igen.";}
+ finally{busy=false;submit.disabled=false;if(!signup.hidden)idle();}
+});
+document.getElementById("next").addEventListener("click",reset);
+
+full.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{full.title="Helskärm är inte tillgängligt i denna webbläsare";}});
+document.addEventListener("fullscreenchange",()=>{full.hidden=!authorized||Boolean(document.fullscreenElement)||!document.documentElement.requestFullscreen;});
+function showGate(message="Logga in för att fortsätta."){
+ generation++;authorized=false;reset();gate.hidden=false;gateForm.hidden=false;gateStatus.textContent=message;lock.hidden=true;full.hidden=true;
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+async function verify(session){
+ const ticket=++generation;
+ if(!session){showGate();return;}
+ try{
+ const res=await fetch(sessionEndpoint,{headers:{Authorization:"Bearer "+session.access_token},credentials:"omit",signal:AbortSignal.timeout(15000)});
+ if(ticket!==generation)return;
+ if(!res.ok){showGate(res.status===403?"Kontot saknar aktiv personalbehörighet.":"Kunde inte verifiera personalbehörigheten.");return;}
+ authorized=true;gate.hidden=true;gateForm.reset();reset();lock.hidden=false;full.hidden=Boolean(document.fullscreenElement)||!document.documentElement.requestFullscreen;
+ }catch{if(ticket===generation)showGate("Kunde inte nå servern. Försök igen.");}
+}
+gateForm.addEventListener("submit",async e=>{
+ e.preventDefault();if(signingIn)return;signingIn=true;const button=gateForm.querySelector("button");button.disabled=true;gateStatus.textContent="Loggar in…";
+ try{const {data,error}=await auth.auth.signInWithPassword({email:document.getElementById("staff-email").value.trim(),password:document.getElementById("staff-password").value});document.getElementById("staff-password").value="";if(error){showGate("Inloggningen misslyckades. Kontrollera dina uppgifter.");return;}await verify(data.session);}
+ catch{showGate("Inloggningen misslyckades.");}finally{signingIn=false;button.disabled=false;}
+});
+lock.addEventListener("click",async()=>{showGate("Mässidan är låst.");await auth.auth.signOut({scope:"local"}).catch(()=>{});});
+auth.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event!=="INITIAL_SESSION"))showGate("Logga in igen.");});
+auth.auth.getSession().then(({data,error})=>error?showGate():verify(data.session)).catch(()=>showGate());
+window.addEventListener("pageshow",e=>{if(e.persisted){showGate("Kontrollerar inloggning…");auth.auth.getSession().then(({data})=>verify(data.session)).catch(()=>showGate());}});
+</script>
+</body>
+</html>
