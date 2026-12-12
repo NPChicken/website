@@ -71,7 +71,23 @@ export default {
   const route=new URL(request.url).pathname;
   if (request.method==="OPTIONS") return new Response(null,{status:204,headers});
   if(route.startsWith("/staff/")){try{return await staffApi(request,env,(status,value)=>new Response(JSON.stringify(typeof value==="string"?{code:value}:value),{status,headers}),route);}catch{return reply(503,"unavailable");}}
-  if(route!=="/subscribe")return reply(404,"not_found");
+  const expo=route==="/expo/subscribe"||route==="/expo/session";
+  if(!expo&&route!=="/subscribe")return reply(404,"not_found");
+  if(expo){
+   if(request.method!==(route==="/expo/session"?"GET":"POST"))return reply(405,"method");
+   try{
+    const token=request.headers.get("Authorization");
+    if(!token?.startsWith("Bearer "))return reply(401,"auth");
+    const authHeaders={apikey:PUBLIC_KEY,Authorization:token};
+    const verified=await fetch(SUPABASE+"/auth/v1/user",{headers:authHeaders});
+    if(!verified.ok)return reply(401,"auth");
+    const user=await verified.json();
+    if(!user.id)return reply(401,"auth");
+    const membership=await fetch(SUPABASE+"/rest/v1/staff_members?select=active&user_id=eq."+encodeURIComponent(user.id)+"&active=eq.true",{headers:authHeaders});
+    if(!membership.ok||!(await membership.json()).length)return reply(403,"staff");
+    if(route==="/expo/session")return reply(200,"authorized");
+   }catch{return reply(503,"unavailable");}
+  }
   if (request.method!=="POST") return reply(405,"method");
   if (!request.headers.get("Content-Type")?.startsWith("application/json")) return reply(415,"type");
   if (!env.BREVO_API_KEY || !env.RATE_SECRET || !env.IP_LIMIT || !env.EMAIL_LIMIT || !env.GLOBAL_LIMIT ||
