@@ -53,6 +53,8 @@ footer{display:flex;align-items:center;justify-content:center;width:100%;positio
 @media(max-height:800px) and (min-width:900px){.stage{padding-top:12px;padding-bottom:15px}.brand img{height:12vh}h1{font-size:min(5.2vw,9vh)}main,form{gap:10px}.email-wrap{min-height:9vh}.submit{padding:10px 28px;font-size:clamp(18px,1.55vw,26px)}.intro{font-size:min(1.65vw,3vh)}}
 @media(max-width:700px){.stage{padding:18px 9vw 22px;gap:20px}.brand img{height:100px}main{gap:16px}.consent{justify-content:flex-start}.fullscreen{right:12px;bottom:12px}footer{letter-spacing:.16em}.decor{opacity:.8}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.expo-login{width:min(100%,480px);margin:auto;text-align:left;background:#410812;border:1px solid #f2c99e55;padding:clamp(22px,3vw,42px);border-radius:18px}
+.expo-login h2{font-size:clamp(26px,3vw,40px);margin:0 0 12px}.expo-login p{line-height:1.5}.expo-login label{display:grid;gap:8px;font-weight:bold}.expo-login input{width:100%;padding:14px;border:1px solid var(--peach);border-radius:8px;background:var(--peach);color:var(--wine)}.expo-login .submit{font-size:20px}.lock{position:fixed;left:24px;bottom:24px;z-index:5;background:var(--peach);color:var(--wine);border:1px solid var(--wine);border-radius:8px;padding:12px;font-weight:bold}:fullscreen .lock{display:none!important}
 </style>
 </head>
 <body>
@@ -63,10 +65,15 @@ footer{display:flex;align-items:center;justify-content:center;width:100%;positio
 </svg>
 <header class="brand"><img src="pictures/logo.png" alt="SpinRoll UF"></header>
 <main>
-<section id="signup" aria-labelledby="headline">
+<section class="expo-login" id="gate" aria-labelledby="gate-title">
+<h2 id="gate-title">Personalinloggning</h2><p>Logga in för att öppna mässidan.</p>
+<p id="gate-status" role="status" aria-live="polite">Kontrollerar inloggning…</p>
+<form id="gate-form" hidden><label>E-postadress<input id="staff-email" type="email" autocomplete="username" required></label><label>Lösenord<input id="staff-password" type="password" autocomplete="current-password" required></label><button class="submit" type="submit">Logga in →</button></form>
+</section>
+<section id="signup" hidden aria-labelledby="headline">
 <h1 id="headline">Spelkvällen börjar här.</h1>
 <p class="intro" style="margin-top:clamp(10px,2vh,24px)">Missa inte att prenumerera på vårt nyhetsbrev.</p>
-<form id="signup-form" action="https://spinroll-newsletter-api.john-svartstrom.workers.dev/subscribe" method="post" autocomplete="off">
+<form id="signup-form" action="https://spinroll-newsletter-api.john-svartstrom.workers.dev/expo/subscribe" method="post" autocomplete="off">
 <label class="email-wrap" for="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="sr-only">Din e-postadress</span><input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="exempel@mail.com" required></label>
 <label class="consent"><input id="consent" type="checkbox" required><span>Jag samtycker till att SpinRoll UF skickar nyhetsbrev till min e-postadress.</span></label>
 <div class="trap" aria-hidden="true"><label>Lämna tomt<input name="email_address_check" tabindex="-1" autocomplete="off"></label></div>
@@ -81,21 +88,29 @@ footer{display:flex;align-items:center;justify-content:center;width:100%;positio
 <button class="next" type="button" id="next">Nästa besökare →</button>
 </section>
 </main>
-<footer><span>SPINROLL.SE</span><button class="fullscreen" id="fullscreen" type="button" aria-label="Helskärm" title="Helskärm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></footer>
+<footer><button type="button" class="lock" id="lock" hidden>Lås mässidan</button><span>SPINROLL.SE</span><button class="fullscreen" id="fullscreen" hidden type="button" aria-label="Helskärm" title="Helskärm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></footer>
 </div>
-<script>
-"use strict";
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const auth=createClient("https://bevemgjmcdkcbtsxezsa.supabase.co","sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA",{auth:{storageKey:"spinroll-expo-session",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:sessionStorage}});
+const gate=document.getElementById("gate"),gateForm=document.getElementById("gate-form"),gateStatus=document.getElementById("gate-status"),lock=document.getElementById("lock");
+let authorized=false, generation=0, signingIn=false;
+const sessionEndpoint="https://spinroll-newsletter-api.john-svartstrom.workers.dev/expo/session";
+
 const form=document.getElementById("signup-form"),signup=document.getElementById("signup"),success=document.getElementById("success"),status=document.getElementById("status"),submit=form.querySelector("button"),email=document.getElementById("email"),full=document.getElementById("fullscreen");
 let busy=false,resetTimer,idleTimer;
-function reset(){clearTimeout(resetTimer);clearTimeout(idleTimer);form.reset();status.textContent="";success.hidden=true;signup.hidden=false;submit.disabled=false;}
+function reset(){clearTimeout(resetTimer);clearTimeout(idleTimer);form.reset();status.textContent="";success.hidden=true;signup.hidden=false;submit.disabled=false;signup.hidden=!authorized;}
 function idle(){clearTimeout(idleTimer);if(!busy&&!signup.hidden)idleTimer=setTimeout(()=>{if(!busy)reset();},90000);}
 form.addEventListener("input",idle);
 form.addEventListener("submit",async e=>{
- e.preventDefault();if(busy||!form.reportValidity())return;
+ e.preventDefault();if(!authorized||busy||!form.reportValidity())return;
  busy=true;clearTimeout(idleTimer);submit.disabled=true;status.textContent="Registrerar…";
  const payload={email:email.value.trim(),consent:document.getElementById("consent").checked,honeypot:form.elements.email_address_check.value};
  try{
-  const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
+  const ticket=generation;const {data,error}=await auth.auth.getSession();if(error||!data.session){showGate("Logga in igen.");return;}
+  const response=await fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+data.session.access_token},credentials:"omit",body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
+  if(ticket!==generation||!authorized)return;
+  if(response.status===401||response.status===403){showGate("Din session är inte längre behörig. Logga in igen.");return;}
   if(!response.ok)throw Error(response.status===429?"För många försök just nu. Vänta en stund och försök igen.":"Registreringen kunde inte bekräftas. Försök igen.");
   const result=await response.json();if(result.code!=="accepted")throw Error("Registreringen kunde inte bekräftas.");
   form.reset();status.textContent="";signup.hidden=true;success.hidden=false;success.focus();resetTimer=setTimeout(reset,5000);
@@ -103,10 +118,32 @@ form.addEventListener("submit",async e=>{
  finally{busy=false;submit.disabled=false;if(!signup.hidden)idle();}
 });
 document.getElementById("next").addEventListener("click",reset);
-if(!document.documentElement.requestFullscreen)full.hidden=true;
+
 full.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{full.title="Helskärm är inte tillgängligt i denna webbläsare";}});
-document.addEventListener("fullscreenchange",()=>{full.hidden=Boolean(document.fullscreenElement)||!document.documentElement.requestFullscreen;});
-window.addEventListener("pageshow",()=>{if(!busy)reset();});
+document.addEventListener("fullscreenchange",()=>{full.hidden=!authorized||Boolean(document.fullscreenElement)||!document.documentElement.requestFullscreen;});
+function showGate(message="Logga in för att fortsätta."){
+ generation++;authorized=false;reset();gate.hidden=false;gateForm.hidden=false;gateStatus.textContent=message;lock.hidden=true;full.hidden=true;
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+async function verify(session){
+ const ticket=++generation;
+ if(!session){showGate();return;}
+ try{
+ const res=await fetch(sessionEndpoint,{headers:{Authorization:"Bearer "+session.access_token},credentials:"omit",signal:AbortSignal.timeout(15000)});
+ if(ticket!==generation)return;
+ if(!res.ok){showGate(res.status===403?"Kontot saknar aktiv personalbehörighet.":"Kunde inte verifiera personalbehörigheten.");return;}
+ authorized=true;gate.hidden=true;gateForm.reset();reset();lock.hidden=false;full.hidden=Boolean(document.fullscreenElement)||!document.documentElement.requestFullscreen;
+ }catch{if(ticket===generation)showGate("Kunde inte nå servern. Försök igen.");}
+}
+gateForm.addEventListener("submit",async e=>{
+ e.preventDefault();if(signingIn)return;signingIn=true;const button=gateForm.querySelector("button");button.disabled=true;gateStatus.textContent="Loggar in…";
+ try{const {data,error}=await auth.auth.signInWithPassword({email:document.getElementById("staff-email").value.trim(),password:document.getElementById("staff-password").value});document.getElementById("staff-password").value="";if(error){showGate("Inloggningen misslyckades. Kontrollera dina uppgifter.");return;}await verify(data.session);}
+ catch{showGate("Inloggningen misslyckades.");}finally{signingIn=false;button.disabled=false;}
+});
+lock.addEventListener("click",async()=>{showGate("Mässidan är låst.");await auth.auth.signOut({scope:"local"}).catch(()=>{});});
+auth.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event!=="INITIAL_SESSION"))showGate("Logga in igen.");});
+auth.auth.getSession().then(({data,error})=>error?showGate():verify(data.session)).catch(()=>showGate());
+window.addEventListener("pageshow",e=>{if(e.persisted){showGate("Kontrollerar inloggning…");auth.auth.getSession().then(({data})=>verify(data.session)).catch(()=>showGate());}});
 </script>
 </body>
 </html>
