@@ -10,25 +10,12 @@ const PRODUKTER = {
 // när den är publicerad.
 const CHECKOUT_API = "";
 
-let kundvagn = {};
-
-try {
-    kundvagn = JSON.parse(
-        localStorage.getItem("spinroll-kundvagn") || "{}"
-    );
-} catch {
-    kundvagn = {};
-}
-
+let kundvagn = window.spinrollCartStorage.read();
 function sparaKundvagn() {
-    localStorage.setItem(
-        "spinroll-kundvagn",
-        JSON.stringify(kundvagn)
-    );
-
+    kundvagn = window.spinrollCartStorage.write(kundvagn);
     visaKundvagn();
 }
-
+window.addEventListener("storage", event => {if(event.key==="spinroll-kundvagn"||event.key===null){kundvagn=window.spinrollCartStorage.read();visaKundvagn();}});
 function laggIKundvagn(id) {
     if (!PRODUKTER[id]) return;
     const available = window.spinrollStock?.[id === "exile" ? "website" : id];
