@@ -1,6 +1,6 @@
 // SpinRoll UF – publik Supabase-nyckel. Inga hemliga nycklar får användas här.
 // Riktig åtkomstkontroll för framtida data måste ske med RLS/serverkontroller.
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "./vendor/supabase-2.120.0.js";
 import "./news-richtext.js";
 import { initNewsletter } from "./newsletter/editor.js?v=20261212-button";
 
