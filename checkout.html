@@ -11,7 +11,7 @@
     <title>Kassan | SpinRoll UF</title>
 
     <!-- Stripe -->
-    <script src="https://js.stripe.com/v3/"></script>
+    <script src="cart-storage.js?v=20261213"></script>
     <script src="butikspriser.js?v=20261127-stock"></script>
     <script src="butikslager.js?v=20261127-stock"></script>
 
@@ -241,9 +241,10 @@
             <h2>Betalning</h2>
 
             <div id="checkout-meddelande">
-                Laddar säker betalning...
+                Kontrollera beställningen och fortsätt till säker betalning.
             </div>
 
+            <button type="button" id="start-payment" disabled style="background:#f2c99e;color:#580a17;border:0;border-radius:8px;padding:14px 22px;font:inherit;font-weight:bold;cursor:pointer;margin:12px 0">Fortsätt till betalning</button>
             <div id="checkout"></div>
             <button type="button" id="avbryt-kop" class="avbryt-kop">Avbryt köp</button>
 
@@ -285,16 +286,7 @@
         // HÄMTA KUNDVAGN
         // ========================================
 
-        let kundvagn = {};
-
-        try {
-            kundvagn = JSON.parse(
-                localStorage.getItem("spinroll-kundvagn") || "{}"
-            );
-        } catch (error) {
-            kundvagn = {};
-        }
-
+        let kundvagn = window.spinrollCartStorage.read();
         const money = ore => new Intl.NumberFormat("sv-SE", {
             style: "currency", currency: "SEK"
         }).format(ore / 100);
@@ -398,6 +390,27 @@
             }
         });
 
+        let stripeLoader;
+        function loadStripe() {
+            if (typeof window.Stripe === "function") return Promise.resolve(window.Stripe);
+            if (!stripeLoader) stripeLoader = new Promise((resolve,reject)=>{
+                const script=document.createElement("script");script.src="https://js.stripe.com/v3/";
+                script.onload=()=>typeof window.Stripe==="function"?resolve(window.Stripe):reject(new Error("Stripe kunde inte laddas."));
+                script.onerror=()=>{script.remove();reject(new Error("Stripe kunde inte laddas."));};
+                document.head.append(script);
+            }).catch(error=>{stripeLoader=null;throw error;});
+            return stripeLoader;
+        }
+        let starting=false;
+        const payButton=document.getElementById("start-payment");
+        payButton.addEventListener("click",async()=>{
+            if(starting||activeCheckout)return;
+            starting=true;payButton.disabled=true;
+            const message=document.getElementById("checkout-meddelande");
+            message.style.display="block";message.textContent="Laddar säker betalning...";
+            try{await startaCheckout();}catch(error){message.textContent=error.message||"Betalningen kunde inte startas.";}
+            finally{starting=false;if(!activeCheckout){payButton.disabled=false;}}
+        });
         async function startaCheckout() {
             const meddelande = document.getElementById(
                 "checkout-meddelande"
@@ -428,7 +441,8 @@
             }
 
             try {
-                const stripe = Stripe(STRIPE_PUBLIC_KEY);
+                const StripeClient = await loadStripe();
+                const stripe = StripeClient(STRIPE_PUBLIC_KEY);
 
                 const checkout = await stripe.initEmbeddedCheckout({
                     fetchClientSecret: async () => {
@@ -472,6 +486,7 @@
                 meddelande.style.display = "none";
 
                 checkout.mount("#checkout");
+                payButton.hidden=true;
                 cancelButton.style.display = "inline-block";
 
             } catch (error) {
@@ -490,7 +505,7 @@
             const message = document.getElementById("checkout-meddelande");
             await Promise.all([window.spinrollPricesReady, window.spinrollStockReady]);
             if (visaOrder()) {
-                await startaCheckout();
+                payButton.disabled=false;
             } else if (Object.keys(kundvagn).length > 0) {
                 message.textContent = "Kunde inte hämta aktuellt produktpris. Försök ladda om sidan.";
                 document.getElementById("order-total").textContent = "Pris ej tillgängligt";
