@@ -10,10 +10,10 @@ const require=createRequire(path.join(project,'package.json'));
 const {build}=require('esbuild');
 const vendor=path.join(root,'vendor');
 await fs.mkdir(vendor,{recursive:true});
-const modelDir=path.join(project,'node_modules/@google/model-viewer');
-const model=await fs.readFile(path.join(modelDir,'dist/model-viewer-module.min.js'),'utf8');
-if(model.length<100000)throw Error('Unexpected Model Viewer distribution');
-await fs.writeFile(path.join(vendor,'model-viewer-4.1.0.js'),model.replace(/\/\/# sourceMappingURL=.*$/gm,''));
+const model=await build({absWorkingDir:project,entryPoints:[path.join(project,'node_modules/@google/model-viewer/dist/model-viewer-module.min.js')],bundle:true,format:'esm',platform:'browser',minify:true,legalComments:'inline',write:false,metafile:true});
+if(model.outputFiles.length!==1||model.outputFiles[0].contents.length<100000)throw Error('Unexpected Model Viewer bundle');
+if(Object.values(model.metafile.outputs).some(o=>o.imports.some(i=>i.external)))throw Error('External Model Viewer imports remain');
+await fs.writeFile(path.join(vendor,'model-viewer-4.1.0.js'),model.outputFiles[0].contents);
 const sb=await build({absWorkingDir:project,stdin:{contents:"export {createClient} from '@supabase/supabase-js';",resolveDir:project},bundle:true,format:'esm',platform:'browser',minify:true,legalComments:'inline',write:false,metafile:true});
 if(sb.outputFiles.length!==1||sb.outputFiles[0].contents.length<10000)throw Error('Unexpected Supabase bundle');
 if(Object.values(sb.metafile.outputs).some(o=>o.imports.some(i=>i.external)))throw Error('External imports remain');
@@ -41,7 +41,8 @@ for(const name of ['index.html','exile.html','personal.js','expo.html']){
  let next=old;
  if(name==='index.html'||name==='exile.html')next=next.replace('https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js','./vendor/model-viewer-4.1.0.js');
  else next=next.replace('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm','./vendor/supabase-2.120.0.js');
- if(next===old)throw Error('Expected CDN import missing: '+name);
+ if(next===old&&!old.includes(name==='index.html'||name==='exile.html'?'./vendor/model-viewer-4.1.0.js':'./vendor/supabase-2.120.0.js'))throw Error('Expected library import missing: '+name);
+ if(name==='index.html'||name==='exile.html')next=next.replace(/\.\/vendor\/model-viewer-4\.1\.0\.js(?:\?v=[^"']*)?/g,'./vendor/model-viewer-4.1.0.js?v=20261213-three');
  changes.push([file,next]);
 }
 const personal=path.join(root,'personal.html');
