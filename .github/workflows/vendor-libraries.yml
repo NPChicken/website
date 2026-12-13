@@ -28,7 +28,8 @@ jobs:
           npm install --ignore-scripts --save-exact @google/model-viewer@4.1.0 @supabase/supabase-js@2.120.0 esbuild@0.25.12
           node "$GITHUB_WORKSPACE/scripts/vendor-libraries.mjs" "$GITHUB_WORKSPACE" "$temp"
           cd "$GITHUB_WORKSPACE"
-          git diff --check
+          # Generated third-party bundles contain intentional shader/template whitespace.
+          git diff --check -- index.html exile.html personal.js personal.html expo.html scripts .github
           node --check --input-type=module < personal.js
           node --check --input-type=module < vendor/supabase-2.120.0.js
           node --check --input-type=module < vendor/model-viewer-4.1.0.js
