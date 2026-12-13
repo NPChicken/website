@@ -91,7 +91,7 @@ footer{display:flex;align-items:center;justify-content:center;width:100%;positio
 <footer><button type="button" class="lock" id="lock" hidden>Lås mässidan</button><span>SPINROLL.SE</span><button class="fullscreen" id="fullscreen" hidden type="button" aria-label="Helskärm" title="Helskärm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></footer>
 </div>
 <script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "./vendor/supabase-2.120.0.js";
 const auth=createClient("https://bevemgjmcdkcbtsxezsa.supabase.co","sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA",{auth:{storageKey:"spinroll-expo-session",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:sessionStorage}});
 const gate=document.getElementById("gate"),gateForm=document.getElementById("gate-form"),gateStatus=document.getElementById("gate-status"),lock=document.getElementById("lock");
 let authorized=false, generation=0, signingIn=false;
