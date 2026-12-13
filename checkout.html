@@ -241,10 +241,9 @@
             <h2>Betalning</h2>
 
             <div id="checkout-meddelande">
-                Kontrollera beställningen och fortsätt till säker betalning.
+                Laddar säker betalning...
             </div>
 
-            <button type="button" id="start-payment" disabled style="background:#f2c99e;color:#580a17;border:0;border-radius:8px;padding:14px 22px;font:inherit;font-weight:bold;cursor:pointer;margin:12px 0">Fortsätt till betalning</button>
             <div id="checkout"></div>
             <button type="button" id="avbryt-kop" class="avbryt-kop">Avbryt köp</button>
 
@@ -401,16 +400,6 @@
             }).catch(error=>{stripeLoader=null;throw error;});
             return stripeLoader;
         }
-        let starting=false;
-        const payButton=document.getElementById("start-payment");
-        payButton.addEventListener("click",async()=>{
-            if(starting||activeCheckout)return;
-            starting=true;payButton.disabled=true;
-            const message=document.getElementById("checkout-meddelande");
-            message.style.display="block";message.textContent="Laddar säker betalning...";
-            try{await startaCheckout();}catch(error){message.textContent=error.message||"Betalningen kunde inte startas.";}
-            finally{starting=false;if(!activeCheckout){payButton.disabled=false;}}
-        });
         async function startaCheckout() {
             const meddelande = document.getElementById(
                 "checkout-meddelande"
@@ -486,7 +475,6 @@
                 meddelande.style.display = "none";
 
                 checkout.mount("#checkout");
-                payButton.hidden=true;
                 cancelButton.style.display = "inline-block";
 
             } catch (error) {
@@ -505,7 +493,7 @@
             const message = document.getElementById("checkout-meddelande");
             await Promise.all([window.spinrollPricesReady, window.spinrollStockReady]);
             if (visaOrder()) {
-                payButton.disabled=false;
+                await startaCheckout();
             } else if (Object.keys(kundvagn).length > 0) {
                 message.textContent = "Kunde inte hämta aktuellt produktpris. Försök ladda om sidan.";
                 document.getElementById("order-total").textContent = "Pris ej tillgängligt";
