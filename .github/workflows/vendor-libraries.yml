@@ -1,0 +1,40 @@
+name: Prepare local browser libraries
+on:
+  push:
+    branches: ['ai/john']
+    paths: ['.github/workflows/vendor-libraries.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vendor:
+    if: github.ref == 'refs/heads/ai/john'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ai/john
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned packages and prepare local distributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp="$(mktemp -d)"
+          cd "$temp"
+          npm init -y
+          npm install --ignore-scripts --save-exact @google/model-viewer@4.1.0 @supabase/supabase-js@2.120.0 esbuild@0.25.12
+          node "$GITHUB_WORKSPACE/scripts/vendor-libraries.mjs" "$GITHUB_WORKSPACE" "$temp"
+          cd "$GITHUB_WORKSPACE"
+          git diff --check
+          node --check --input-type=module < personal.js
+          node --check --input-type=module < vendor/supabase-2.120.0.js
+          node --check --input-type=module < vendor/model-viewer-4.1.0.js
+      - name: Commit only on ai/john
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor index.html exile.html personal.js personal.html expo.html
+          git commit -m "Vendor pinned browser libraries and third-party notices"
+          git push origin HEAD:refs/heads/ai/john
