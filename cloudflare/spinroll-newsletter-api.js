@@ -49,7 +49,7 @@ async function staffApi(request, env, reply, route) {
  const job=(await entry.json())[0];
  const update=async patch=>{const r=await db("newsletter_dispatches?id=eq."+job.id,{method:"PATCH",body:JSON.stringify(patch)});if(!r.ok)throw Error("ledger");};
  try{
-  const created=await brevo("emailCampaigns",{method:"POST",body:JSON.stringify({name:"SpinRoll "+kind+" "+job.id,subject:draft.subject,previewText:draft.preheader,sender:{email:env.BREVO_SENDER_EMAIL,name:"SpinRoll UF"},htmlContent:data.html,recipients:{listIds:[Number(env.BREVO_LIST_ID)]},mirrorActive:false,utmCampaign:"SpinRoll Newsletter"})});
+  const created=await brevo("emailCampaigns",{method:"POST",body:JSON.stringify({name:"SpinRoll "+kind+" "+job.id,subject:draft.subject,previewText:draft.preheader,sender:{email:env.BREVO_SENDER_EMAIL,name:"SpinRoll UF"},htmlContent:data.html,recipients:{listIds:[Number(env.BREVO_LIST_ID)]},mirrorActive:false})});
   if(!created.ok)throw Error("create");
   const campaign=await created.json();
   if(!Number.isSafeInteger(campaign.id))throw Error("campaign");
