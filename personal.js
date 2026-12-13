@@ -6,9 +6,56 @@ import { initNewsletter } from "./newsletter/editor.js?v=20261212-button";
 
 const SUPABASE_URL = "https://bevemgjmcdkcbtsxezsa.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA";
-// Keep staff credentials only in this browser tab; remove legacy persistent session.
-try { localStorage.removeItem("sb-bevemgjmcdkcbtsxezsa-auth-token"); } catch {}
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{storage:sessionStorage,storageKey:"spinroll-staff-session",persistSession:true,autoRefreshToken:true}});
+// Default to tab storage; persistent login requires an explicit choice.
+const staffSessionKey = "spinroll-staff-session";
+const rememberUntilKey = "spinroll-staff-remember-until";
+const rememberDuration = 7 * 24 * 60 * 60 * 1000;
+const recoveryEntry = new URLSearchParams(location.search).get("recovery") === "1" || new URLSearchParams(location.hash.slice(1)).get("type") === "recovery";
+let rememberUntil = 0;
+try {
+    localStorage.removeItem("sb-bevemgjmcdkcbtsxezsa-auth-token");
+    const saved = Number(localStorage.getItem(rememberUntilKey));
+    if (!recoveryEntry && saved > Date.now() && saved <= Date.now() + rememberDuration && localStorage.getItem(staffSessionKey)) rememberUntil = saved;
+    else { localStorage.removeItem(staffSessionKey); localStorage.removeItem(rememberUntilKey); }
+} catch {}
+function clearPersistentStaffSession() {
+    rememberUntil = 0;
+    try { localStorage.removeItem(staffSessionKey); localStorage.removeItem(rememberUntilKey); } catch {}
+}
+const staffStorage = {
+    getItem(key) {
+        try {
+            if (rememberUntil > Date.now() && key === staffSessionKey) return localStorage.getItem(key);
+            if (key === staffSessionKey && rememberUntil) { clearPersistentStaffSession(); return null; }
+            return sessionStorage.getItem(key);
+        } catch { return null; }
+    },
+    setItem(key, value) {
+        if (key === staffSessionKey && rememberUntil > Date.now()) {
+            try {
+                localStorage.setItem(rememberUntilKey, String(rememberUntil));
+                localStorage.setItem(key, value);
+                sessionStorage.removeItem(key);
+                return;
+            } catch { clearPersistentStaffSession(); }
+        }
+        if (key === staffSessionKey && rememberUntil) { clearPersistentStaffSession(); return; }
+        try { sessionStorage.setItem(key,value); } catch {}
+    },
+    removeItem(key) {
+        if (key === staffSessionKey) clearPersistentStaffSession();
+        try { sessionStorage.removeItem(key); } catch {}
+    }
+};
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{storage:staffStorage,storageKey:staffSessionKey,persistSession:true,autoRefreshToken:true}});
+// Expiry is fixed from the explicit login, not renewed on token refresh.
+setInterval(() => {
+    if (rememberUntil && rememberUntil <= Date.now()) {
+        clearPersistentStaffSession();
+        void supabase.auth.signOut({scope:"local"}).catch(()=>{});
+        location.reload();
+    }
+}, 15000);
 
 // Supabase Auth identifierar användaren, men medlemskap och orderåtkomst
 // kontrolleras av RLS i databasen. Ingen lista med mejladresser i klientkoden.
@@ -2050,6 +2097,8 @@ $("login-form").addEventListener("submit", async event => {
     showMessage();
     setWorking(button, true, "Logga in ↗");
     try {
+        clearPersistentStaffSession();
+        if ($("login-remember").checked) rememberUntil = Date.now() + rememberDuration;
         const { data, error } = await supabase.auth.signInWithPassword({
             email: $("login-email").value.trim(),
             password: $("login-password").value
@@ -2058,6 +2107,7 @@ $("login-form").addEventListener("submit", async event => {
         if (error) throw error;
         await renderSession(data.session);
     } catch (error) {
+        clearPersistentStaffSession();
         showMessage("Kunde inte logga in. Kontrollera e-postadress och lösenord och försök igen.");
         console.error("Supabase login failed:", error.message);
     } finally {
