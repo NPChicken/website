@@ -6,7 +6,53 @@ import { initNewsletter } from "./newsletter/editor.js?v=20261212-button";
 
 const SUPABASE_URL = "https://bevemgjmcdkcbtsxezsa.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oOX7KHJwEIGkdiy9ZwMsgw_UlMpW6fA";
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+// Default to tab storage; persistent login requires an explicit choice.
+const staffSessionKey = "spinroll-staff-session";
+const rememberKey = "spinroll-staff-remember";
+const legacyRememberKey = "spinroll-staff-remember-until";
+const recoveryEntry = new URLSearchParams(location.search).get("recovery") === "1" || new URLSearchParams(location.hash.slice(1)).get("type") === "recovery";
+let rememberStaff = false;
+try {
+    localStorage.removeItem("sb-bevemgjmcdkcbtsxezsa-auth-token");
+    const legacyValid = Number(localStorage.getItem(legacyRememberKey)) > Date.now();
+    rememberStaff = !recoveryEntry && !!localStorage.getItem(staffSessionKey) && (localStorage.getItem(rememberKey) === "1" || legacyValid);
+    if (rememberStaff) {
+        localStorage.setItem(rememberKey,"1");
+        sessionStorage.removeItem(staffSessionKey);
+    } else {
+        localStorage.removeItem(staffSessionKey);
+        localStorage.removeItem(rememberKey);
+    }
+    localStorage.removeItem(legacyRememberKey);
+} catch {}
+function clearPersistentStaffSession() {
+    rememberStaff = false;
+    try { localStorage.removeItem(staffSessionKey); localStorage.removeItem(rememberKey); localStorage.removeItem(legacyRememberKey); } catch {}
+}
+const staffStorage = {
+    getItem(key) {
+        try {
+            if (rememberStaff && key === staffSessionKey) return localStorage.getItem(key);
+            return sessionStorage.getItem(key);
+        } catch { return null; }
+    },
+    setItem(key, value) {
+        if (key === staffSessionKey && rememberStaff) {
+            try {
+                localStorage.setItem(rememberKey,"1");
+                localStorage.setItem(key,value);
+                sessionStorage.removeItem(key);
+                return;
+            } catch { clearPersistentStaffSession(); }
+        }
+        try { sessionStorage.setItem(key,value); } catch {}
+    },
+    removeItem(key) {
+        if (key === staffSessionKey) clearPersistentStaffSession();
+        try { sessionStorage.removeItem(key); } catch {}
+    }
+};
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{storage:staffStorage,storageKey:staffSessionKey,persistSession:true,autoRefreshToken:true}});
 
 // Supabase Auth identifierar användaren, men medlemskap och orderåtkomst
 // kontrolleras av RLS i databasen. Ingen lista med mejladresser i klientkoden.
@@ -2048,6 +2094,8 @@ $("login-form").addEventListener("submit", async event => {
     showMessage();
     setWorking(button, true, "Logga in ↗");
     try {
+        clearPersistentStaffSession();
+        rememberStaff = $("login-remember").checked;
         const { data, error } = await supabase.auth.signInWithPassword({
             email: $("login-email").value.trim(),
             password: $("login-password").value
@@ -2056,6 +2104,7 @@ $("login-form").addEventListener("submit", async event => {
         if (error) throw error;
         await renderSession(data.session);
     } catch (error) {
+        clearPersistentStaffSession();
         showMessage("Kunde inte logga in. Kontrollera e-postadress och lösenord och försök igen.");
         console.error("Supabase login failed:", error.message);
     } finally {

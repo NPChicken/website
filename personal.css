@@ -767,3 +767,5 @@ a { color: inherit; }
 /* Keep the email viewport independent of the narrow editor column. */
 .newsletter-preview-scroll { overflow-x:auto; min-width:0; max-width:100%; }
 .newsletter-preview-scroll #newsletter-preview { max-width:none; width:640px; box-sizing:border-box; margin:12px auto; }
+
+.auth-card .remember-login{display:flex;align-items:flex-start;gap:10px;margin:0 0 20px;cursor:pointer}.auth-card .remember-login input{width:18px;height:18px;flex:0 0 18px;padding:0;margin:1px 0 0;accent-color:#f2c99e}.remember-login small{display:block;font-weight:400;color:#d9b8b7;margin-top:5px;line-height:1.4}
