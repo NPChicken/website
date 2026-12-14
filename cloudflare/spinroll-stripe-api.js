@@ -121,7 +121,7 @@ async function cleanupExpiredReservations(env) {
             if (await expireAndRelease(row.stripe_checkout_session_id, row.id, env) === "expired") released++;
         } catch (error) {
             failed++;
-            console.error("Reservation cleanup failed", row.id, error.message);
+            console.error("Reservation cleanup failed");
         }
     }
     console.log("Reservation cleanup summary", { checked: rows.length, released, failed });
@@ -152,7 +152,7 @@ export default {
                 const result = await cancelCheckout(body, env);
                 return Response.json(result.data, { status: result.status, headers });
             } catch (error) {
-                console.error("Checkout cancellation failed", error.message);
+                console.error("Checkout cancellation failed");
                 return Response.json({ error: "Det gick inte att avbryta köpet." }, { status: 500, headers });
             }
         }
@@ -215,11 +215,7 @@ export default {
             const session = await stripeResponse.json();
             if (!stripeResponse.ok || !session.id || !session.client_secret) {
                 console.error("Stripe Checkout Session creation failed", {
-                    status: stripeResponse.status,
-                    code: session?.error?.code || null,
-                    type: session?.error?.type || null,
-                    param: session?.error?.param || null,
-                    message: session?.error?.message || "Stripe returned an invalid session"
+                    status: stripeResponse.status
                 });
                 throw new Error("Stripe Checkout Session kunde inte skapas");
             }
@@ -256,7 +252,7 @@ export default {
                 cancelToken: await cancellationToken(stripeSessionId, env.STRIPE_SECRET_KEY)
             }, { headers });
         } catch (error) {
-            console.error("Checkout creation failed:", error.message);
+            console.error("Checkout creation failed");
             // Endast reservationer UTAN aktiv Stripe-session kan frigöras direkt.
             if (reservationId && !stripeSessionId) {
                 try {
@@ -264,7 +260,7 @@ export default {
                         p_reservation_id: reservationId
                     }, env.SUPABASE_SERVICE_ROLE_KEY);
                 } catch (releaseError) {
-                    console.error("Could not release failed checkout reservation:", releaseError.message);
+                    console.error("Could not release failed checkout reservation");
                 }
             }
             return Response.json({
@@ -275,6 +271,9 @@ export default {
         }
     },
     async scheduled(controller, env, ctx) {
-        ctx.waitUntil(cleanupExpiredReservations(env));
+        ctx.waitUntil(cleanupExpiredReservations(env).catch(() => {
+            console.error("Scheduled reservation cleanup failed");
+            throw new Error("Scheduled reservation cleanup failed");
+        }));
     }
 };
