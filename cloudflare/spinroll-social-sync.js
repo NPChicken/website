@@ -4,7 +4,22 @@
 const SUPABASE_BASE = "https://bevemgjmcdkcbtsxezsa.supabase.co";
 const LOOKBACK_MS = 30 * 86400000;
 const safeText = value => String(value ?? "").trim().slice(0, 140);
-const shortError = err => String(err?.message ?? err).slice(0, 360);
+// Only explicitly approved messages and HTTP status codes may be persisted.
+const safeErrors = new Set([
+    "Instagram has not been connected",
+    "Instagram token belongs to a different account",
+    "Invalid Instagram pagination host",
+    "TikTok OAuth credentials or SOCIAL_TOKENS KV missing",
+    "TikTok account has not been authorized",
+    "TikTok token refresh did not return credentials",
+    "TikTok token belongs to a different account",
+    "Supabase secret missing"
+]);
+const shortError = err => {
+    const message = typeof err?.message === "string" ? err.message : "";
+    if (safeErrors.has(message) || /^(?:Social provider error, HTTP |Supabase sync HTTP )[1-5][0-9]{2}$/.test(message)) return message;
+    return "Social sync failed (unexpected error)";
+};
 const cutoffTime = () => Date.now() - LOOKBACK_MS;
 
 async function apiJson(url, options = {}) {
@@ -12,8 +27,7 @@ async function apiJson(url, options = {}) {
     const data = await response.json().catch(() => ({}));
     if (!response.ok || (data.error && data.error.code && data.error.code !== "ok") ||
         (data.error && !data.error.code && data.error.message)) {
-        throw new Error("Social provider error, HTTP " + response.status +
-            ": " + JSON.stringify(data.error || {}).slice(0, 220));
+        throw new Error("Social provider error, HTTP " + response.status);
     }
     return data;
 }
@@ -31,8 +45,7 @@ async function supabaseRequest(path, env, method = "GET", data) {
         body: data === undefined ? undefined : JSON.stringify(data)
     });
     if (!response.ok) {
-        throw new Error("Supabase sync HTTP " + response.status +
-            ": " + (await response.text()).slice(0, 200));
+        throw new Error("Supabase sync HTTP " + response.status);
     }
 }
 
@@ -190,5 +203,9 @@ async function runSync(env) {
 export default {
     // No publicly accessible synchronization or secret inspection endpoint.
     fetch() { return new Response("Not found", { status: 404 }); },
-    async scheduled(event, env, ctx) { ctx.waitUntil(runSync(env)); }
+    async scheduled(event, env, ctx) { ctx.waitUntil(runSync(env).catch(err => {
+        const message = shortError(err);
+        console.error("Scheduled social sync failed:", message);
+        throw new Error(message);
+    })); }
 };
