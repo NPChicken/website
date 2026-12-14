@@ -55,6 +55,16 @@ footer{display:flex;align-items:center;justify-content:center;width:100%;positio
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .expo-login{width:min(100%,480px);margin:auto;text-align:left;background:#410812;border:1px solid #f2c99e55;padding:clamp(22px,3vw,42px);border-radius:18px}
 .expo-login h2{font-size:clamp(26px,3vw,40px);margin:0 0 12px}.expo-login p{line-height:1.5}.expo-login label{display:grid;gap:8px;font-weight:bold}.expo-login input{width:100%;padding:14px;border:1px solid var(--peach);border-radius:8px;background:var(--peach);color:var(--wine)}.expo-login .submit{font-size:20px}.lock{position:fixed;left:24px;bottom:24px;z-index:5;background:var(--peach);color:var(--wine);border:1px solid var(--wine);border-radius:8px;padding:12px;font-weight:bold}:fullscreen .lock{display:none!important}
+
+/* Decorative Exile cards remain outside the interactive form. */
+.expo-cards{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.expo-cards img{position:absolute;width:clamp(92px,12vw,230px);height:auto;filter:drop-shadow(0 10px 12px #28050b66);transform-origin:center}
+.expo-card-l1{left:-2vw;top:17%;transform:rotate(-23deg)}
+.expo-card-l2{left:2vw;top:48%;transform:rotate(15deg)}
+.expo-card-r1{right:-2vw;top:15%;transform:rotate(24deg)}
+.expo-card-r2{right:2vw;top:49%;transform:rotate(-16deg)}
+@media(max-width:1100px){.expo-cards img{width:10vw}.expo-card-l2{left:0}.expo-card-r2{right:0}}
+@media(max-width:700px){.expo-cards{display:none}}
 </style>
 </head>
 <body>
@@ -63,6 +73,12 @@ footer{display:flex;align-items:center;justify-content:center;width:100%;positio
 <path class="wave" d="M-25 0 H75 Q140 90 55 180 T90 360 H-25Z"/>
 <path class="wave right" d="M665 0 H565 Q500 90 585 180 T550 360 H665Z"/>
 </svg>
+<div class="expo-cards" aria-hidden="true">
+<img class="expo-card-l1" src="pictures/Fireball!.png" alt="" decoding="async">
+<img class="expo-card-l2" src="pictures/Jester!! blue.png" alt="" decoding="async">
+<img class="expo-card-r1" src="pictures/The hat!.png" alt="" decoding="async">
+<img class="expo-card-r2" src="pictures/Magic hand!.png" alt="" decoding="async">
+</div>
 <header class="brand"><img src="pictures/logo.png" alt="SpinRoll UF"></header>
 <main>
 <section class="expo-login" id="gate" aria-labelledby="gate-title">
