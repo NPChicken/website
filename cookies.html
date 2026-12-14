@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies | SpinRoll UF</title>
+<link rel="icon" type="image/png" href="pictures/d20.png">
+<link rel="stylesheet" href="style-om-oss.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="menu-contrast.css?v=20261128-peach">
+<style>
+.cookie-page{max-width:950px;margin:auto;padding:85px 20px 60px;color:#580a17}
+.cookie-hero{background:#580a17;color:#fff;border-radius:18px;padding:clamp(25px,5vw,55px);margin-bottom:25px}
+.cookie-hero h1{font-size:clamp(36px,7vw,68px);line-height:1.05;margin:0 0 18px;color:#f2c99e}
+.cookie-hero p{line-height:1.7;max-width:65ch}
+.cookie-content{background:#fffaf4;border-radius:18px;padding:clamp(20px,4vw,42px);line-height:1.7;overflow-wrap:anywhere}
+.cookie-content h2{margin:32px 0 10px;font-size:clamp(22px,3vw,30px)}
+.cookie-content h2:first-child{margin-top:0}
+.cookie-content h3{margin:22px 0 6px}
+.cookie-content a{color:#580a17;text-decoration:underline}
+.cookie-content dl{margin:12px 0}
+.cookie-content dt{font-weight:bold;margin-top:18px}
+.cookie-content dd{margin:4px 0 0}
+.cookie-content .cookie-entry{border-bottom:1px solid #e4cbb8;padding:0 0 16px}
+.cookie-content code{font-size:.9em}
+.cookie-page a:focus-visible{outline:2px solid #a91e3d;outline-offset:3px}
+</style>
+</head>
+<body>
+    <!-- MENY -->
+    <button class="menyknapp" id="menyknapp"
+        aria-label="Öppna meny"
+        aria-expanded="false"
+        aria-controls="sidomeny">
+        ☰
+    </button>
+
+    <nav class="sidomeny" id="sidomeny" aria-label="Huvudmeny">
+        <a href="index.html">Hem</a>
+        <a href="exile.html">Exile</a>
+        <a href="om-oss.html">Om oss</a>
+        <a href="nyheter.html">Nyheter</a>
+    </nav>
+
+
+<main class="cookie-page">
+<header class="cookie-hero">
+<div class="overrubrik">SPINROLL UF · INTEGRITET</div>
+<h1>Cookies och lokal lagring</h1>
+<p>Här förklarar vi hur information sparas i din webbläsare när du besöker spinroll.se, handlar eller använder våra interna tjänster.</p>
+<small>Uppdaterad 14 december 2026</small>
+</header>
+<article class="cookie-content">
+<h2>Vad är cookies?</h2>
+<p>Cookies (kakor) är små uppgifter som en webbplats kan spara i webbläsaren. Lokal lagring (localStorage) och sessionslagring (sessionStorage) är andra tekniker för att spara information på din enhet. Lokal lagring kan finnas kvar mellan besök, medan sessionslagring normalt försvinner när fliken stängs.</p>
+<p>Vi använder lagring för funktioner som du begär, exempelvis varukorgen och inloggningen. Lagring som inte är strikt nödvändig kräver normalt ditt samtycke innan den används. Du ska kunna återkalla ett sådant samtycke lika enkelt som du lämnar det.</p>
+<h2>SpinRolls egen lagring</h2>
+<dl>
+<div class="cookie-entry"><dt><code>spinroll-kundvagn</code></dt><dd>Lokal lagring på spinroll.se. Sparar produkt och antal så att varukorgen finns kvar mellan besök. Giltig i sju dagar efter senaste ändring; utgångna uppgifter tas bort nästa gång varukorgen läses. Tas även bort när varukorgen töms. Uppgifterna används av SpinRoll; de skickas till vår kassatjänst när du går vidare till betalning.</dd></div>
+<div class="cookie-entry"><dt><code>spinroll-staff-session</code></dt><dd>För behörig personal. Sparar autentiseringssessionen i sessionslagring, normalt tills fliken stängs eller användaren loggar ut. Om personalen väljer ”Kom ihåg mig” används i stället lokal lagring utan en egen fast tidsgräns, tills utloggning, rensning eller sessionens upphörande. Supabase hanterar autentiseringen och förnyar giltiga sessioner.</dd></div>
+<div class="cookie-entry"><dt><code>spinroll-staff-remember</code></dt><dd>Lokal lagring som minns personalens uttryckliga val att förbli inloggad. Ingen fast tidsgräns i vår kod; tas bort när den sparade inloggningen rensas eller valet inte längre gäller.</dd></div>
+<div class="cookie-entry"><dt><code>spinroll-expo-session</code></dt><dd>Sessionslagring för personalens inloggning på mässidan. Normalt tills fliken stängs, sessionen upphör eller mässidan låses genom utloggning. Supabase hanterar autentiseringen.</dd></div>
+</dl>
+<p>Supabase Auth kan även använda tillfälliga kompletterande nycklar för autentisering och återställning av lösenord. På personalsidan används sessionslagring för dessa. Äldre inloggningsnycklar rensas när personalsidan öppnas. Uppgifterna är inte avsedda för annonsering eller besöksstatistik.</p>
+<h2>Betalning med Stripe</h2>
+<p>När du går vidare till en giltig kassa laddas Stripe.js för att genomföra betalningen och motverka bedrägerier. Stripe kan då lagra eller läsa information på vår webbplats och sina egna domäner. Stripe får tillgång till uppgifter som används för betalning, autentisering och riskbedömning.</p>
+<p>Exempel på lagring som Stripe dokumenterar:</p>
+<dl>
+<div class="cookie-entry"><dt><code>__stripe_mid</code></dt><dd>Identifierare för bedrägeribedömning. Enligt Stripe: ett år.</dd></div>
+<div class="cookie-entry"><dt><code>__stripe_sid</code></dt><dd>Identifierare för bedrägeribedömning under en kort session. Enligt Stripe: 30 minuter.</dd></div>
+<div class="cookie-entry"><dt><code>m</code></dt><dd>Riskbedömning och bedrägeriskydd på Stripe-domän. Enligt Stripe: två år.</dd></div>
+</dl>
+<p>Vilka uppgifter som faktiskt lagras beror på betalningsflödet, webbläsaren och Stripes funktioner. Ytterligare lagring kan förekomma, exempelvis vid betalningsautentisering eller användning av Link. Se <a href="https://stripe.com/legal/cookies-policy">Stripes cookiepolicy</a>, <a href="https://stripe.com/cookie-settings">Stripes förteckning över lagringstider</a> och <a href="https://stripe.com/legal/privacy-center">Stripes integritetscenter</a> för detaljer.</p>
+<h2>Nyhetsbrev, statistik och externa tjänster</h2>
+<p>Vårt nyhetsbrevsformulär skickar uppgifter till vår server när du väljer att prenumerera. Brevo används för utskick; själva formuläret använder inte Brevos externa spårningsskript. Samtycke till nyhetsbrev är inte ett samtycke till spårningscookies. Du kan avregistrera dig via länken i utskicken.</p>
+<p>Vår egen webbplatskod innehåller inga avsedda annonserings- eller besöksanalysskript. Model Viewer och Supabase JS levereras från vår egen webbplats. Supabase används för bland annat produktinformation och inloggning. Cloudflare Workers hanterar serveranrop; serverloggar är inte samma sak som cookies på din enhet. Länkar till sociala medier öppnar externa tjänster med egna integritetsregler.</p>
+<h2>Hantera och radera lagring</h2>
+<p>Du kan tömma varukorgen, logga ut från personalsidan eller radera webbplatsdata i webbläsarens integritetsinställningar. Där kan du också blockera cookies och annan lagring. Om du blockerar nödvändig lagring kan varukorg, inloggning eller betalning fungera sämre. Tänk på att borttagning av lokal lagring inte automatiskt raderar uppgifter som redan finns hos en tjänsteleverantör.</p>
+<h2>Kontakt och mer information</h2>
+<p>SpinRoll UF, Hydrovägen 3, Västerås. Frågor om integritet och lagring: <a href="mailto:john.svartstrom@hitachigymnasiet.se">john.svartstrom@hitachigymnasiet.se</a>. Läs mer om reglerna hos <a href="https://www.pts.se/internet-och-telefoni/kakor-cookies">Post- och telestyrelsen (PTS)</a>.</p>
+<!-- Link to the forthcoming privacy policy once its actual page exists. -->
+</article>
+</main>
+<footer class="spinroll-footer">
+        <div class="spinroll-footer-grid">
+            <div>
+                <a href="index.html"><img class="footer-logo" src="pictures/logo.png" alt="SpinRoll UF"></a>
+            </div>
+            <section>
+                <h2>Nyhetsbrev</h2>
+                <p>Få nyheter om Exile och SpinRoll UF.</p>
+                <div id="sib-form-container" class="sib-form-container">
+                    <div id="success-message" hidden class="sib-form-message-panel" aria-live="polite">
+                        <span class="sib-form-message-panel__inner-text">Din prenumeration har registrerats.</span>
+                    </div>
+                    <div id="error-message" hidden class="sib-form-message-panel" aria-live="polite">
+                        <span class="sib-form-message-panel__inner-text">Det gick inte att registrera din e-postadress. Försök igen.</span>
+                    </div>
+                    <div id="sib-container">
+                        <form id="sib-form" class="footer-newsletter" method="post" action="https://spinroll-newsletter-api.john-svartstrom.workers.dev/subscribe">
+                            <div class="sib-input sib-form-block">
+                                <div class="form__entry entry_block">
+                                    <div class="form__label-row">
+                                        <label for="footer-email">E-postadress</label>
+                                        <div class="entry__field">
+                                            <input class="input" id="footer-email" name="EMAIL" type="email" autocomplete="email" placeholder="din@epost.se" data-required="true" required>
+                                        </div>
+                                    </div>
+                                    <label class="entry__error entry__error--primary" aria-live="polite"></label>
+                                </div>
+                            </div>
+                            <div class="sib-optin sib-form-block" data-required="true">
+                                <div class="form__entry entry_mcq">
+                                    <div class="form__label-row">
+                                        <label class="footer-consent">
+                                            <input type="checkbox" name="OPT_IN" value="1" class="input_replaced" required>
+                                            <span>Jag samtycker till att SpinRoll UF skickar nyhetsbrev till min e-postadress.</span>
+                                        </label>
+                                    </div>
+                                    <label class="entry__error entry__error--primary" aria-live="polite"></label>
+                                </div>
+                            </div>
+                            <div class="sib-form-block">
+                                <button class="sib-form-block__button sib-form-block__button-with-loader" type="submit" disabled>
+                                    
+                                    Prenumerera
+                                </button>
+                            </div>
+                            <div class="footer-honeypot" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+                            <input type="hidden" name="locale" value="en">
+                            <p class="footer-note">Vi använder Brevo för att hantera nyhetsbrev. Du kan avregistrera dig via länken i varje utskick.</p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h2>Kontakt &amp; information</h2>
+                <address class="footer-contact">
+                    <strong>SpinRoll UF</strong>
+                    <span>Hydrovägen 3, Västerås, Sverige</span>
+                    <a href="mailto:john.svartstrom@hitachigymnasiet.se">John Svartström: john.svartstrom@hitachigymnasiet.se</a>
+                    <a href="mailto:Julius.saers@hitachigymnasiet.se">Julius Saers: Julius.saers@hitachigymnasiet.se</a>
+                    <a href="mailto:wictor.fredriksson@hitachigymnasiet.se">Wictor Fredriksson: wictor.fredriksson@hitachigymnasiet.se</a>
+                    <a href="mailto:ida.tengner@hitachigymnasiet.se">Ida Tengnér: ida.tengner@hitachigymnasiet.se</a>
+                </address>
+                <a class="footer-about-link" href="om-oss.html">Om oss</a>
+            </section>
+        </div>
+        <div class="spinroll-footer-bottom">© 2026 SpinRoll UF · <a href="cookies.html" aria-current="page">Cookies</a></div>
+    </footer>
+    <!-- MENYNS JAVASCRIPT -->
+    <script>
+        const menyknapp = document.querySelector("#menyknapp");
+        const sidomeny = document.querySelector("#sidomeny");
+
+        menyknapp.addEventListener("click", () => {
+            const oppen = sidomeny.classList.toggle("oppen");
+
+            menyknapp.textContent = oppen ? "×" : "☰";
+            menyknapp.setAttribute("aria-expanded", String(oppen));
+            menyknapp.setAttribute(
+                "aria-label",
+                oppen ? "Stäng meny" : "Öppna meny"
+            );
+        });
+    </script>
+
+    <!-- Brevos formulärhantering och SpinRoll-popup -->
+    
+    <script defer src="footer.js?v=20261130-single-opt-in"></script>
+    <script src="menu-contrast.js?v=20261128-peach" defer></script>
+</body>
+</html>
