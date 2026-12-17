@@ -177,7 +177,9 @@ main,.brand,footer{position:relative;z-index:1}
 .auto-toolbar button{font:inherit;border:1px solid var(--peach);background:#580a17;color:var(--peach);border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer}
 .auto-toolbar button:hover{background:var(--peach);color:var(--wine)}
 .auto-toolbar button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-:fullscreen .expo-controls{display:none!important}
+:fullscreen .expo-controls,.stage.is-browser-fullscreen .expo-controls{display:none!important}
+@media(display-mode:fullscreen){.expo-controls{display:none!important}}
+@media(max-width:700px){.stage.is-browser-fullscreen[data-mode]{grid-template-rows:auto minmax(0,1fr) auto}}
 .stage[data-mode="gallery"] .expo-cards,.stage[data-mode="auto"] .expo-cards{display:none}
 .stage[data-mode="gallery"] .brand img{height:clamp(44px,9vh,100px)}
 .stage[data-mode="gallery"]{padding:12px 3vw 15px}
@@ -485,12 +487,23 @@ form.addEventListener("submit",e=>{
  if(autoRunning&&!autoPaused)scheduleAuto(Math.max(5000,autoDeadline-Date.now()));
 });
 document.getElementById("next").addEventListener("click",reset);
+// F11 does not set document.fullscreenElement in every desktop browser.
+const fullscreenMedia=window.matchMedia?.("(display-mode: fullscreen)");
+function syncBrowserFullscreen(){
+ const screen=window.screen;
+ const coversScreen=Boolean(screen&&screen.width>0&&screen.height>0&&
+  Math.abs(window.innerWidth-screen.width)<=5&&Math.abs(window.innerHeight-screen.height)<=5);
+ const fullscreen=Boolean(document.fullscreenElement||fullscreenMedia?.matches||window.fullScreen===true||coversScreen);
+ stage.classList.toggle("is-browser-fullscreen",fullscreen);
+}
+fullscreenMedia?.addEventListener?.("change",syncBrowserFullscreen);
 full.hidden=!document.documentElement.requestFullscreen;
 full.addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{full.title="Helskärm är inte tillgängligt i denna webbläsare";}});
-document.addEventListener("fullscreenchange",()=>{full.hidden=Boolean(document.fullscreenElement)||!document.documentElement.requestFullscreen;});
-window.addEventListener("resize",()=>{if(mode==="gallery"){measureGallery();renderGallery();}});
+document.addEventListener("fullscreenchange",()=>{full.hidden=Boolean(document.fullscreenElement)||!document.documentElement.requestFullscreen;syncBrowserFullscreen();});
+window.addEventListener("resize",()=>{syncBrowserFullscreen();if(mode==="gallery"){measureGallery();renderGallery();}});
 window.addEventListener("pagehide",()=>{stopAuto();stopGallery();clearVideos();});
 setMode("newsletter");
+syncBrowserFullscreen();
 }
 </script>
 </body>
