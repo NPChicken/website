@@ -1,0 +1,1278 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SpinRoll – TESTDATA</title><style>:root {
+    --wine: #580a17;
+    --wine-dark: #30030c;
+    --cream: #f2c99e;
+    --muted: #d7acaf;
+    --panel: #6b1423;
+    --line: rgba(242,201,158,.22);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: var(--wine); color: var(--cream); font-family: Arial, Helvetica, sans-serif; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+a { color: inherit; }
+.personal-header { max-width: 1360px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 25px clamp(22px, 5vw, 76px); }
+.personal-logo img { display: block; width: clamp(120px, 16vw, 177px); height: auto; }
+.personal-header-tag { display: inline-flex; gap: 10px; align-items: center; letter-spacing: .11em; text-transform: uppercase; font-size: 11px; font-weight: 700; }
+.status-dot { width: 7px; height: 7px; background: var(--cream); border-radius: 50%; box-shadow: 0 0 0 4px rgba(242,201,158,.12); }
+.personal-main { max-width: 1360px; min-height: calc(100vh - 174px); margin: auto; padding: clamp(35px, 6vw, 92px) clamp(22px, 5vw, 76px) 90px; }
+.auth-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(340px, 470px); gap: clamp(44px,8vw,135px); align-items: center; }
+.auth-intro { max-width: 630px; }
+.eyebrow { display: flex; align-items: center; gap: 16px; margin: 0 0 27px; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+.eyebrow-line { width: 35px; height: 1px; background: currentColor; opacity: .7; }
+.auth-intro h1 { margin: 0; color: #fff; font-size: clamp(55px, 7vw, 105px); line-height: 1.02; font-weight: 800; letter-spacing: -.055em; }
+.auth-intro h1 em { display: block; color: var(--cream); font-family: Georgia, serif; font-weight: 400; letter-spacing: -.06em; }
+.auth-intro > p:not(.eyebrow) { max-width: 430px; margin: 35px 0 0; font-size: clamp(17px,1.65vw,21px); line-height: 1.6; color: #f1cfd1; }
+.auth-intro-foot { display: flex; align-items: center; gap: 10px; margin-top: 68px; color: #dcaeaf; font-size: 13px; }
+.auth-intro-foot span { font-size: 25px; }
+.auth-card { border: 1px solid var(--line); background: linear-gradient(155deg, #751928, #490813 85%); border-radius: 22px; padding: clamp(27px,3.5vw,48px); box-shadow: 0 24px 65px rgba(28,0,7,.24); }
+.card-topline { display: flex; justify-content: space-between; align-items: center; color: var(--cream); font-weight: 700; font-size: 11px; letter-spacing: .18em; }
+.card-ornament { font-size: 29px; font-weight: 400; line-height: 1; }
+.auth-card h2 { margin: 25px 0 12px; color: #fff; font-size: clamp(27px,3vw,38px); letter-spacing: -.035em; line-height: 1.15; }
+.card-copy { color: #e7c1c3; font-size: 14px; line-height: 1.6; margin: 0 0 32px; }
+.auth-card form { display: flex; flex-direction: column; }
+.auth-card label { margin: 0 0 10px; color: #f8e5d3; font-size: 13px; font-weight: 700; }
+.auth-card input { width: 100%; margin: 0 0 22px; padding: 15px 16px; border: 1px solid rgba(242,201,158,.3); border-radius: 9px; outline: none; background: rgba(30,0,8,.32); color: #fff; }
+.auth-card input::placeholder { color: #c8999f; }
+.auth-card input:focus { border-color: var(--cream); box-shadow: 0 0 0 3px rgba(242,201,158,.14); }
+.primary-button { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; margin-top: 5px; padding: 17px 19px; border: 0; border-radius: 9px; background: var(--cream); color: var(--wine); font-weight: 800; transition: background-color .2s ease, transform .2s ease; }
+.primary-button span { font-size: 20px; }
+.primary-button:not(:disabled):hover { background: #ffe0ba; transform: translateY(-2px); }
+.text-button { display: block; margin: 21px auto 0; border: 0; padding: 6px; background: transparent; color: var(--cream); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.auth-note { margin: 26px 0 0; padding-top: 21px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.55; color: #d9b8b7; }
+.auth-loading { padding: 50px 0; text-align: center; }
+.form-message { padding: 13px 16px; border-radius: 8px; border: 1px solid rgba(242,201,158,.4); line-height: 1.5; font-size: 13px; }
+.form-message.is-error { color: #ffdbd6; border-color: #e99b9b; background: #6d2025; }
+.form-message.is-success { background: #31513b; color: #efffef; border-color: #9dcaab; }
+.staff-dashboard { max-width: 1190px; margin: 0 auto; }
+.dashboard-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+.dashboard-heading h1 { margin: 0; font-size: clamp(47px,6vw,81px); letter-spacing: -.055em; line-height: 1.1; color: #fff; }
+.dashboard-heading .accent { color: var(--cream); }
+.dashboard-subtitle { color: #e8c2c5; font-size: 17px; line-height: 1.6; }
+.outline-button { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 18px; border: 1px solid var(--cream); border-radius: 8px; color: var(--cream); background: transparent; white-space: nowrap; }
+.outline-button:hover { background: rgba(242,201,158,.12); }
+.dashboard-banner { display: flex; align-items: flex-start; gap: 22px; padding: 25px 28px; margin: 55px 0 25px; border: 1px solid rgba(242,201,158,.55); border-radius: 14px; background: rgba(242,201,158,.09); }
+.banner-icon { font-size: 29px; }
+.dashboard-banner strong { display: block; font-size: 19px; margin-bottom: 7px; }
+.dashboard-banner p { margin: 0; line-height: 1.65; color: #ead0cc; }
+.dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px; }
+.dashboard-tile { min-height: 290px; display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border: 1px solid var(--line); border-radius: 15px; background: #681322; }
+.tile-icon { font-size: 35px; line-height: 1; }
+.tile-meta { margin-top: 25px; color: #e7b6b6; font-size: 10px; letter-spacing: .17em; font-weight: 700; }
+.dashboard-tile h2 { margin: 10px 0 8px; color: #fff; font-size: 27px; }
+.dashboard-tile p { margin: 0 0 22px; color: #edc7ca; font-size: 14px; line-height: 1.6; }
+.tile-status { margin-top: auto; padding: 7px 10px; border: 1px solid var(--line); border-radius: 20px; font-size: 11px; }
+.signed-in-note { margin-top: 32px; font-size: 12px; color: #e2b8ba; overflow-wrap: anywhere; }
+.personal-footer { display: flex; justify-content: space-between; gap: 16px; max-width: 1210px; margin: auto; padding: 22px 28px 29px; border-top: 1px solid var(--line); color: #edc3c5; font-size: 12px; }
+.personal-footer a { color: var(--cream); text-decoration: none; }
+.personal-footer a:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+    .auth-layout { grid-template-columns: 1fr; gap: 43px; }
+    .auth-intro h1 { font-size: clamp(55px,10vw,86px); }
+    .auth-intro-foot { margin-top: 28px; }
+    .auth-card { max-width: 540px; }
+    .dashboard-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 590px) {
+    .personal-header { padding-top: 19px; }
+    .personal-header-tag { font-size: 9px; }
+    .personal-main { padding-top: 33px; padding-bottom: 55px; }
+    .auth-intro h1 { font-size: clamp(49px,12vw,68px); }
+    .auth-intro > p:not(.eyebrow) { margin-top: 23px; }
+    .auth-card { padding: 24px; }
+    .dashboard-heading { align-items: flex-start; flex-direction: column; }
+    .dashboard-banner { margin-top: 35px; padding: 22px; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .dashboard-tile { min-height: 240px; }
+    .personal-footer { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* Orderöversikt – bara RLS-godkända testordrar hämtas av JavaScript. */
+.staff-orders { margin-top: 62px; }
+.orders-heading { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 22px; margin-bottom: 24px; }
+.orders-heading .eyebrow { margin-bottom: 12px; }
+.orders-heading h2 { margin: 0; color: #fff; font-size: clamp(26px, 4vw, 37px); }
+.orders-message { margin: 0; background: rgba(242,201,158,.08); border: 1px solid var(--line); border-radius: 10px; padding: 24px; color: #f6ddcf; line-height: 1.6; }
+.orders-list { display: grid; gap: 12px; }
+.order-card { padding: 20px 23px; border-radius: 13px; border: 1px solid var(--line); background: #681322; }
+.order-card-top { display: flex; flex-direction: column; gap: 14px; }
+.order-summary, .order-meta { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
+.order-reference { color: var(--cream); font-size: 13px; }
+.order-date { color: #d9b1b5; font-size: 12px; }
+.order-meta strong { color: #fff; font-size: 19px; }
+.order-meta .order-amount { color: var(--cream); font-size: 21px; }
+.order-details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 15px; }
+.order-details > summary { color: var(--cream); cursor: pointer; font-weight: bold; font-size: 13px; width: fit-content; }
+.order-details > summary:hover { color: #fff; }
+.order-detail-content { margin-top: 17px; padding-top: 4px; color: #f1cbce; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.order-detail-content p { margin: 6px 0 12px; }
+.order-detail-content a { color: var(--cream); }
+.order-products { margin: 18px 0 0; padding-left: 20px; }
+.order-products li { margin-bottom: 8px; }
+.orders-caption { margin-top: 18px; color: #d9b1b5; font-size: 12px; line-height: 1.5; }
+@media (max-width: 590px) {
+    .staff-orders { margin-top: 44px; }
+    .order-card { padding: 17px; }
+    .orders-heading .outline-button { width: 100%; }
+}
+
+/* Orderfilter och säkert hanterad leveransstatus */
+.order-filters { display: flex; gap: 9px; flex-wrap: wrap; margin: 0 0 20px; }
+.order-filter {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 10px 16px; background: transparent; color: var(--cream);
+    border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 700;
+}
+.order-filter:hover, .order-filter:focus-visible { border-color: var(--cream); background: rgba(242,201,158,.1); }
+.order-filter.is-active { color: var(--wine); border-color: var(--cream); background: var(--cream); }
+.order-filter span { font-size: 12px; opacity: .8; }
+.order-action-message {
+    margin: 0 0 16px; padding: 14px 17px; border: 1px solid #99ba9c;
+    border-radius: 10px; color: #f0fff0; background: #34523b; font-size: 13px; line-height: 1.5;
+}
+.order-action-message.is-error { border-color: #e99b9b; color: #ffdbd6; background: #6d2025; }
+.fulfillment-badge {
+    padding: 7px 12px; border-radius: 999px; font-size: 12px;
+    font-weight: 700; white-space: nowrap; border: 1px solid var(--line);
+}
+.fulfillment-badge.status-new { color: #ffe0b7; background: #783e1d; }
+.fulfillment-badge.status-packing { color: #fcf1b7; background: #726018; }
+.fulfillment-badge.status-shipped { color: #d5f7dc; background: #2b5538; }
+.fulfillment-badge.status-cancelled { color: #f1c7cb; background: #61303b; }
+.order-status-controls {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 11px;
+    margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line);
+}
+.order-status-controls label { width: 100%; font-size: 13px; font-weight: 700; color: #fff; }
+.order-status-select {
+    flex: 1 1 160px; min-width: 0; padding: 11px 14px; border: 1px solid #c79b8c;
+    border-radius: 8px; background: #380713; color: #fff; font: inherit; font-size: 14px;
+}
+.save-order-status {
+    padding: 12px 17px; border: 0; border-radius: 8px;
+    background: var(--cream); color: var(--wine); font: inherit; font-size: 14px; font-weight: 800;
+}
+.save-order-status:hover:not(:disabled) { background: #ffe0ba; }
+.save-order-status:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 590px) {
+    .order-filter { padding: 9px 12px; }
+    .order-status-select, .save-order-status { flex: 1 1 100%; }
+}
+
+/* Lagerpanel – samma färger som resten av personalportalen. */
+.stock-section { margin-top: 72px; }
+.stock-section .orders-heading h2 { color: #fff; font-size: clamp(27px,4vw,38px); }
+.stock-note { margin: 0 0 18px; border: 1px solid var(--line); border-radius: 10px; background: rgba(242,201,158,.08); padding: 13px 16px; line-height: 1.5; }
+.stock-note.is-error { background: #6d2025; border-color: #e99b9b; color: #ffdbd6; }
+.stock-summary { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 20px; }
+.stock-stat { display: flex; flex-direction: column; gap: 7px; padding: 20px; border: 1px solid var(--line); background: #681322; border-radius: 12px; }
+.stock-stat span { color: #e7b6b6; font-size: 12px; }
+.stock-stat strong { color: #fff; font-size: 27px; }
+.stock-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.stock-panel { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: 14px; background: #681322; }
+.stock-panel h3 { color: #fff; font-size: 21px; margin: 0 0 10px; }
+.stock-muted { color: #e1bdc0; font-size: 13px; line-height: 1.55; margin: 4px 0 15px; overflow-wrap: anywhere; }
+.stock-list,.incoming-list { display: grid; gap: 12px; margin-top: 20px; }
+.stock-entry { border: 1px solid var(--line); border-radius: 10px; background: rgba(33,0,8,.2); padding: 17px; }
+.stock-entry > strong { color: #fff; }
+.stock-entry-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.stock-entry-line strong { color: #fff; }
+.stock-sku { font-size: 12px; color: #d9b1b5; font-weight: 400; }
+.stock-total { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; font-size: 13px; font-weight: 700; }
+.stock-receive { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--cream); background: transparent; color: var(--cream); font: inherit; font-size: 13px; font-weight: 700; }
+.stock-receive:hover:not(:disabled) { background: rgba(242,201,158,.12); }
+.stock-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-top: 18px; }
+.stock-form { display: flex; flex-direction: column; align-items: stretch; }
+.stock-form h3 { margin-bottom: 22px; }
+.stock-form label { color: #ffe5d2; font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+.stock-form input,.stock-form select,.stock-form textarea {
+    width: 100%; padding: 12px 14px; margin-bottom: 16px; border: 1px solid rgba(242,201,158,.3);
+    border-radius: 8px; color: #fff; background: #380713; outline: none; font: inherit; font-size: 14px;
+}
+.stock-form textarea { resize: vertical; }
+.stock-form select option { background: #380713; color: #fff; }
+.stock-form input:focus,.stock-form select:focus,.stock-form textarea:focus { border-color: var(--cream); box-shadow: 0 0 0 3px rgba(242,201,158,.14); }
+.stock-form input::placeholder,.stock-form textarea::placeholder { color: #cf9da5; }
+.stock-submit { margin-top: auto; padding: 13px 15px; border: 0; border-radius: 8px; background: var(--cream); color: var(--wine); font: inherit; font-size: 14px; font-weight: 800; }
+.stock-submit:hover:not(:disabled) { background: #ffe0ba; }
+.stock-section button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 850px) {
+    .stock-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .stock-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 590px) {
+    .stock-section { margin-top: 48px; }
+    .stock-form-grid { grid-template-columns: 1fr; }
+    .stock-panel { padding: 19px; }
+}
+
+/* Inköpskostnader och mottagna leveranser */
+.stock-summary { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.stock-history-title { color: #fff; font-size: 17px; margin: 30px 0 8px; padding-top: 21px; border-top: 1px solid var(--line); }
+.stock-cost { color: var(--cream); font-weight: 700; font-size: 13px; margin: 10px 0; }
+@media (max-width: 850px) { .stock-summary { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 430px) { .stock-summary { grid-template-columns: 1fr; } }
+
+/* Lagerplatser och arkiveringsknappar */
+.stock-locations-panel { margin-top: 18px; }
+.stock-locations-panel .stock-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stock-archive-button {
+    display: inline-flex; justify-content: center; align-items: center;
+    margin-top: 15px; padding: 10px 14px; border: 1px solid #e9a6a6;
+    border-radius: 8px; background: transparent; color: #ffd4d4;
+    font: inherit; font-size: 13px; font-weight: 700;
+}
+.stock-archive-button:hover:not(:disabled), .stock-archive-button:focus-visible {
+    background: rgba(236, 99, 109, .16); border-color: #ffd4d4;
+}
+.stock-archive-button:disabled { opacity: .48; cursor: not-allowed; }
+@media (max-width: 650px) {
+    .stock-locations-panel .stock-list { grid-template-columns: 1fr; }
+}
+
+/* Personalpanelens ordinarie priser och tidsstyrda kampanjpriser */
+.stock-prices-panel { margin-top: 18px; }
+.stock-prices-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 20px; }
+.stock-price-form { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: rgba(33,0,8,.2); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.stock-price-form h4 { margin: 0; color: #fff; font-size: 18px; }
+.stock-price-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.stock-price-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.stock-price-field label { color: #ffe5d2; font-size: 13px; font-weight: 700; }
+.stock-price-field input, .stock-price-field select { box-sizing: border-box; width: 100%; min-width: 0; padding: 12px 11px; border: 1px solid rgba(242,201,158,.3); border-radius: 8px; color: #fff; background: #380713; font: inherit; font-size: 14px; }
+.stock-price-field input:focus, .stock-price-field select:focus { outline: 2px solid var(--cream); outline-offset: 1px; }
+.stock-price-field input::placeholder { color: #d5a8ae; }
+.stock-price-form .stock-submit { margin-top: 8px; }
+@media (max-width: 880px) { .stock-prices-list { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .stock-price-fields { grid-template-columns: 1fr; } }
+
+.stock-price-field select { appearance: auto; }
+.stock-price-field select option { background: #380713; color: #fff; }
+
+/* Kort lageröversikt direkt i dashboardens lagerkort */
+.tile-stock-overview {
+    width: 100%;
+    display: grid;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: #f7e7e1;
+    font-size: 13px;
+}
+.tile-stock-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.tile-stock-metric {
+    border: 1px solid rgba(242,201,158,.26);
+    border-radius: 9px;
+    padding: 11px 12px;
+    background: rgba(42,4,12,.22);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.tile-stock-metric strong { font-size: 24px; color: #f2c99e; line-height: 1.15; }
+.tile-stock-metric span { font-size: 11px; color: #e9bfc3; }
+.tile-stock-rows { display: grid; gap: 8px; }
+.tile-stock-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; padding-bottom: 7px;
+    border-bottom: 1px solid rgba(242,201,158,.16);
+}
+.tile-stock-row strong { flex-shrink: 0; font-size: 13px; color: #fff; }
+.tile-stock-item-name { min-width: 0; overflow-wrap: anywhere; }
+.tile-stock-incoming { margin-top: -7px; color: #f2c99e; font-size: 11px; text-align: right; }
+.tile-stock-placeholder, .tile-stock-more { color: #e9bfc3; font-size: 12px; line-height: 1.5; }
+
+/* Snabböversikt för nya Stripe-testbeställningar */
+.tile-order-overview {
+    width: 100%;
+    display: grid;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: #f7e7e1;
+    font-size: 13px;
+}
+.tile-order-entry {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+.tile-order-entry .tile-stock-row {
+    padding-bottom: 4px;
+}
+.tile-order-meta {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #e9bfc3;
+    overflow-wrap: anywhere;
+}
+
+/* Tydlig, frivillig testmärkning av planerade och mottagna leveranser. */
+.stock-test-checkbox {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    color: #ffe5d2;
+    font-weight: 700;
+    margin: 3px 0 9px !important;
+}
+.stock-form .stock-test-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: var(--cream);
+}
+.stock-test-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 5px 8px;
+    margin-bottom: 10px;
+    border: 1px solid #f2c99e;
+    border-radius: 5px;
+    color: #f2c99e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+/* Paid-order warehouse selection. Mirrors the existing order status controls. */
+.order-location-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+.order-location-controls > strong,
+.order-location-controls > label,
+.order-location-controls > .order-location-current {
+    width: 100%;
+}
+.order-location-controls > strong { color: #fff; font-size: 15px; }
+.order-location-controls > label { color: #fff; font-size: 13px; font-weight: 700; }
+.order-location-controls .order-location-current { color: var(--cream); margin: 0 0 5px; }
+.order-location-select {
+    flex: 1 1 260px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #380713;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+}
+.order-location-controls .save-order-status { flex: 0 0 auto; }
+@media (max-width: 650px) {
+    .order-location-controls .save-order-status { flex: 1 1 100%; }
+}
+
+/* SALES + SOCIAL ANALYTICS — private staff dashboard */
+.analytics-section { margin: 55px 0 58px; }
+.analytics-section .orders-heading h2 { color: #fff; }
+.analytics-disclaimer {
+    margin: 0 0 19px; padding: 14px 18px;
+    color: #efd4ce; line-height: 1.6; font-size: 13px;
+    border: 1px solid var(--line); border-radius: 11px;
+    background: rgba(242, 201, 158, .07);
+}
+.analytics-disclaimer strong { color: #fff; }
+.analytics-metrics {
+    display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 14px; margin-bottom: 18px;
+}
+.analytics-metric {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 11px;
+    padding: 23px 22px; min-width: 0;
+    border: 1px solid var(--line); border-radius: 13px;
+    background: linear-gradient(150deg,#771b2b,#5c101e);
+}
+.analytics-metric > span {
+    color: #efc5c4; font-size: 12px; font-weight: 700;
+    letter-spacing: .065em; text-transform: uppercase;
+}
+.analytics-metric > strong {
+    color: #fff; font-size: clamp(20px,2.25vw,31px);
+    overflow-wrap: anywhere; line-height: 1.2;
+}
+.analytics-metric > small { color: #e4b8bb; line-height: 1.5; }
+.analytics-layout {
+    display: grid; grid-template-columns: minmax(260px,.8fr) minmax(0,1.7fr);
+    gap: 17px; align-items: start;
+}
+.analytics-panel {
+    min-width: 0; padding: clamp(19px,2.6vw,28px);
+    border: 1px solid var(--line); border-radius: 14px;
+    background: #681322;
+}
+.analytics-panel h3 { color: #fff; font-size: 21px; margin: 0 0 10px; }
+.analytics-panel .stock-muted { color: #dfb9bc; line-height: 1.6; margin: 0 0 17px; }
+.analytics-products { display: grid; gap: 12px; }
+.analytics-product {
+    padding: 15px; border: 1px solid rgba(242,201,158,.18);
+    background: rgba(27,0,8,.16); border-radius: 10px;
+}
+.analytics-product-head {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; color: #fff; margin-bottom: 14px;
+}
+.analytics-product-head > span { color: #e9bfc0; font-size: 12px; }
+.analytics-product-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.analytics-product-stats > div { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.analytics-product-stats small { color: #d9acb1; }
+.analytics-product-stats strong { color: #fff; font-size: 16px; overflow-wrap: anywhere; }
+.analytics-warning {
+    color: #ffe0b7; border-top: 1px solid var(--line);
+    padding-top: 12px; font-size: 12px; line-height: 1.5;
+}
+.analytics-trend-top {
+    display: flex; gap: 18px; align-items: flex-start;
+    justify-content: space-between;
+}
+.analytics-trend-top > div { min-width: 0; }
+.analytics-trend-top > label {
+    display: flex; flex-direction: column; gap: 7px;
+    color: #eac4c2; font-size: 12px; font-weight: 700; flex: 0 0 auto;
+}
+.analytics-section select,.analytics-section input {
+    color: #fff; background: #380713;
+    border: 1px solid rgba(242,201,158,.35); border-radius: 8px;
+    padding: 11px 12px; min-width: 0; font: inherit;
+}
+.analytics-section input:focus,.analytics-section select:focus {
+    border-color: var(--cream); outline: 2px solid rgba(242,201,158,.22);
+}
+.analytics-chart-legend { display: flex; gap: 19px; flex-wrap: wrap; font-size: 12px; color: #f2d4d0; }
+.analytics-chart-legend span::before {
+    content:""; display:inline-block; width: 11px; height: 11px;
+    border-radius: 3px; margin-right: 7px; vertical-align: -1px;
+}
+.analytics-legend-sales::before { background: #f2c99e; }
+.analytics-legend-posts::before { background: #85decf; }
+.analytics-chart-scroll { width:100%; overflow-x:auto; }
+.analytics-chart { min-height: 280px; margin: 8px 0; }
+.analytics-chart svg { display:block; max-width:none; }
+.analytics-posts-list {
+    display: grid; gap: 8px; max-height: 250px; overflow-y: auto;
+    margin-bottom: 22px;
+}
+.analytics-post-row {
+    display: flex; align-items:center; justify-content:space-between;
+    gap: 12px; border: 1px solid rgba(242,201,158,.19);
+    border-radius: 9px; padding: 12px 14px; background:rgba(33,0,8,.18);
+}
+.analytics-post-row > div { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.analytics-post-row strong { color:#fff; overflow-wrap:anywhere; font-size:13px; }
+.analytics-post-row small { color:#ddafb5; font-size:12px; }
+.analytics-post-row a { color:var(--cream); font-size:12px; }
+.analytics-post-delete {
+    border:1px solid rgba(242,201,158,.3);
+    background:transparent; color:var(--cream); border-radius:7px;
+    padding:8px 10px; font-size:12px; flex:0 0 auto;
+}
+.analytics-post-delete:hover { background:rgba(242,201,158,.11); }
+.analytics-post-form { border-top: 1px solid var(--line); padding-top: 19px; }
+.analytics-post-form h4 { color: #fff; font-size: 16px; margin: 0 0 15px; }
+.analytics-form-grid {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+.analytics-form-grid label {
+    display: flex; flex-direction: column; gap: 7px;
+    color: #f7e3db; font-size: 12px; font-weight: 700;
+}
+.analytics-form-grid input,.analytics-form-grid select { width:100%; }
+.analytics-post-form .stock-submit { margin-top: 16px; }
+@media (max-width: 1050px) {
+    .analytics-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+    .analytics-metrics { grid-template-columns: 1fr; }
+    .analytics-form-grid { grid-template-columns: 1fr; }
+    .analytics-trend-top { flex-direction: column; }
+    .analytics-metric { padding: 17px; gap: 7px; }
+}
+
+/* Explicit delivery-cost batch selection per order */
+.order-batch-picker {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px 0 0;
+    margin-top: 10px;
+    border-top: 1px dashed var(--line);
+}
+.order-batch-picker > strong {
+    color: #fff;
+    font-size: 14px;
+}
+.order-batch-picker > label {
+    color: #f8e3d8;
+    font-weight: 700;
+    font-size: 13px;
+}
+.order-batch-picker .stock-muted {
+    margin: 0;
+}
+.order-batch-picker .save-order-status { align-self: flex-start; }
+.analytics-post-delete:disabled { opacity: .75; cursor: default; }
+
+/* Batch picker uses a column flex layout. The shared order-location-select
+   has flex-basis: 260px for horizontal layout; that would become a 260px HEIGHT
+   in this vertical layout. Reset flex sizing for a compact native select. */
+.order-batch-picker select.order-location-select {
+    flex: 0 0 auto;
+    align-self: stretch;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+    max-height: 46px;
+    padding: 10px 14px;
+    line-height: 24px;
+    appearance: auto;
+}
+.order-batch-picker select.order-location-select option {
+    background: #380713;
+    color: #fff;
+}
+
+/* Three separate figures: revenue, per-unit average and total profit. */
+.analytics-product-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+}
+.analytics-product-stats > div:last-child {
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+/* Show unit margin first, with the accumulated revenue and margin beneath. */
+.analytics-product-stats .analytics-product-per-unit {
+    grid-column: 1 / -1;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+.analytics-product-stats .analytics-product-per-unit strong {
+    color: var(--cream);
+    font-size: 24px;
+}
+
+/* Kalendarium – personalredigering */
+.staff-calendar { margin-top: 60px; }
+.staff-calendar-layout { display: grid; grid-template-columns: minmax(290px,.9fr) minmax(0,1.1fr); gap: 22px; margin-top: 26px; align-items: start; }
+.staff-calendar .orders-heading { align-items: flex-start; }
+.staff-calendar-form, .staff-calendar-overview { min-width: 0; }
+.staff-calendar-form label { display: block; margin: 16px 0 7px; color: var(--cream); font-size: 13px; font-weight: 700; }
+.staff-calendar-form input:not([type="hidden"]), .staff-calendar-form textarea {
+    display: block; width: 100%; min-width: 0; border-radius: 8px;
+    border: 1px solid var(--line); padding: 12px 13px; color: #fff;
+    background: #380713; font: inherit;
+}
+.staff-calendar-form textarea { resize: vertical; }
+.staff-calendar-date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.staff-calendar-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.staff-calendar-form-actions button { width: auto; }
+.staff-calendar-list { display: grid; gap: 13px; margin-top: 20px; }
+.staff-calendar-item { border: 1px solid var(--line); background: rgba(0,0,0,.13); border-radius: 12px; padding: 18px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.staff-calendar-item-info { min-width: 0; overflow-wrap: anywhere; }
+.staff-calendar-item h4 { font-size: 19px; margin: 7px 0 12px; }
+.staff-calendar-item-date { margin: 0; color: #f2c99e; font-size: 13px; font-weight: 800; }
+.staff-calendar-item-meta, .staff-calendar-item-description { margin: 6px 0; font-size: 13px; line-height: 1.5; }
+.staff-calendar-item-description { color: #e6bfc1; }
+.staff-calendar-item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.staff-calendar-item-actions button { font-size: 12px; padding: 9px 11px; }
+.staff-calendar-delete { border-color: #e79ca2; }
+.staff-calendar-past { display: inline-block; font-size: 12px; margin-top: 8px; color: #f0abb2; }
+#staff-calendar-message.is-error { color: #ffd4d4; }
+@media (max-width: 900px) {
+    .staff-calendar-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+    .staff-calendar-date-row { grid-template-columns: 1fr; gap: 0; }
+    .staff-calendar-item { flex-direction: column; }
+}
+
+/* Nyhetsredaktör: rubrik, ingress, brödtext och två bildfält. */
+.staff-news { margin: 55px 0 20px; }
+.staff-news .orders-heading { align-items: flex-start; }
+.staff-news-layout {
+    display: grid;
+    grid-template-columns: minmax(310px, .95fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: 23px;
+    margin-top: 24px;
+}
+.staff-news-form, .staff-news-overview { min-width: 0; }
+.staff-news-form label:not(.stock-test-checkbox) {
+    display: block;
+    margin: 17px 0 7px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cream);
+}
+.staff-news-form input:not([type="hidden"]):not([type="checkbox"]),
+.staff-news-form textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    color: #fff;
+    background: #380713;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+}
+.staff-news-form input[type="file"] { font-size: 13px; }
+.staff-news-form input[type="file"]::file-selector-button {
+    border: 1px solid var(--cream);
+    background: var(--cream);
+    border-radius: 5px;
+    color: var(--wine);
+    padding: 8px 12px;
+    font: inherit;
+    font-weight: 800;
+    margin-right: 10px;
+    cursor: pointer;
+}
+.staff-news-form textarea { resize: vertical; line-height: 1.55; }
+.staff-news-form .stock-muted { margin: 5px 0 10px; font-size: 12px; }
+.staff-news-form .stock-test-checkbox { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; font-size: 13px; }
+.staff-news-image-preview { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+.staff-news-image-preview[hidden] { display: none; }
+.staff-news-image-preview img { display: block; max-width: 100%; max-height: 180px; width: auto; border-radius: 6px; object-fit: contain; }
+.staff-news-form-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+.staff-news-form-actions button { width: auto; }
+.staff-news-list { display: grid; gap: 12px; margin-top: 22px; }
+.staff-news-item { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.12); }
+.staff-news-item-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.staff-news-item-heading h4 { margin: 0; font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; }
+.staff-news-state { flex-shrink: 0; border: 1px solid var(--line); border-radius: 20px; padding: 6px 9px; color: #f0b6ba; font-size: 12px; }
+.staff-news-state.is-published { border-color: #f2c99e; color: #f2c99e; }
+.staff-news-item-date { color: #dfa9b3; font-size: 12px; margin: 8px 0; }
+.staff-news-item-summary { margin: 12px 0 20px; line-height: 1.55; overflow-wrap: anywhere; color: #f0d7cf; font-size: 14px; }
+.staff-news-item-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.staff-news-item-actions .outline-button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 12px; padding: 9px 12px; }
+.staff-news-delete { border-color: #eda3aa; }
+#staff-news-message.is-error { color: #ffd2d2; }
+@media (max-width: 950px) {
+    .staff-news-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+    .staff-news-item-heading { flex-wrap: wrap; }
+    .staff-news-form-actions { align-items: stretch; }
+}
+
+/* Word-like article text editor */
+.news-editor { border: 1px solid rgba(242,201,158,.4); border-radius: 11px; overflow: hidden; background: #f6dfc7; color: #580a17; }
+.news-editor-toolbar {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 11px; background: #eac2a3; border-bottom: 1px solid #c79d80;
+}
+.news-editor-toolbar button {
+    border: 1px solid rgba(88,10,23,.22);
+    background: #fff0df; color: #580a17;
+    padding: 8px 11px; min-height: 36px; border-radius: 6px;
+    font: 700 12px/1.2 Arial,sans-serif; cursor: pointer;
+}
+.news-editor-toolbar button:hover, .news-editor-toolbar button:focus-visible { background: #fff; outline-color: #ad3a57; }
+.news-editor-toolbar-divider { width: 1px; height: 26px; background: rgba(88,10,23,.28); margin: 0 2px; }
+.news-editor-surface {
+    min-height: 350px; max-height: 800px; overflow-y: auto;
+    padding: 22px 24px; outline: none; white-space: normal;
+    color: #580a17; font: 17px/1.8 Georgia,serif; overflow-wrap: anywhere;
+}
+.news-editor-surface:focus { box-shadow: inset 0 0 0 3px rgba(183,60,84,.4); }
+.news-editor-surface:empty::before { content: attr(data-placeholder); opacity: .55; pointer-events: none; }
+.news-editor-surface p, .news-editor-surface div { margin: 0 0 1em; }
+.news-editor-surface h2 { font-size: 1.6em; line-height: 1.3; margin: 1.2em 0 .45em; }
+.news-editor-surface h3 { font-size: 1.25em; line-height: 1.35; margin: 1.2em 0 .45em; }
+.news-editor-surface ul, .news-editor-surface ol { padding-left: 1.65em; margin-bottom: 1.15em; }
+.news-editor-surface a { color: #a82d49; text-decoration: underline; }
+.news-editor-surface figure { margin: 22px 0; }
+.news-editor-surface img { display: block; max-width: 100%; max-height: 470px; width: auto; height: auto; border-radius: 9px; margin: 14px auto; }
+.news-editor-surface blockquote { border-left: 3px solid #b73c54; padding-left: 18px; font-style: italic; }
+@media (max-width: 540px) {
+    .news-editor-toolbar { gap: 4px; padding: 8px; }
+    .news-editor-toolbar button { padding: 8px; font-size: 11px; }
+    .news-editor-surface { min-height: 280px; padding: 16px; }
+}
+
+/* Staff dashboard: sectional navigation instead of one long scrolling page. */
+.staff-workspace { display: grid; grid-template-columns: 232px minmax(0,1fr); gap: clamp(20px,3.3vw,44px); align-items: start; margin-top: 30px; }
+.staff-sidebar { position: sticky; top: 22px; z-index: 2; display: flex; flex-direction: column; gap: 5px; background: #380712; border: 1px solid var(--line); border-radius: 15px; padding: 20px 12px; }
+.staff-sidebar-eyebrow { margin: 0 10px 14px; color: #d59ba3; font-size: 10px; letter-spacing: .2em; font-weight: 900; }
+.staff-sidebar button { display: block; width: 100%; padding: 13px 15px; border: 1px solid transparent; border-radius: 9px; color: #f2c99e; background: transparent; font-size: 14px; font-weight: 750; text-align: left; line-height: 1.35; }
+.staff-sidebar button:hover { background: rgba(242,201,158,.10); }
+.staff-sidebar button.is-active { background: #f2c99e; color: #580a17; font-weight: 900; }
+.staff-sidebar button:focus-visible { outline: 3px solid #d25b75; outline-offset: 2px; }
+.staff-sidebar-bottom { margin: 17px 10px 0; padding-top: 17px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; color: #f2c99e; font-size: 12px; font-weight: 800; }
+.staff-sidebar-bottom small { color: #cc9caa; font-size: 11px; font-weight: 400; }
+.staff-workspace-main { min-width: 0; }
+.staff-active-section-heading { margin: 0 0 24px; color: #f2c99e; font-size: clamp(21px,2.6vw,27px); font-weight: 900; letter-spacing: -.02em; scroll-margin-top: 20px; }
+.staff-workspace-main [data-staff-panel][hidden] { display: none !important; }
+.staff-workspace-main .staff-news, .staff-workspace-main .staff-calendar,
+.staff-workspace-main .analytics-section, .staff-workspace-main .staff-orders,
+.staff-workspace-main .stock-section { margin-top: 0; }
+.staff-workspace-main .dashboard-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 1100px) {
+    .staff-workspace { grid-template-columns: 190px minmax(0,1fr); gap: 19px; }
+    .staff-sidebar button { font-size: 13px; padding: 12px 10px; }
+}
+@media (max-width: 850px) {
+    .staff-workspace { display: block; margin-top: 18px; }
+    .staff-sidebar { position: static; display: flex; flex-direction: row; overflow-x: auto; gap: 8px; padding: 9px; margin-bottom: 26px; scrollbar-width: thin; border-radius: 12px; }
+    .staff-sidebar button { flex: 0 0 auto; width: auto; white-space: nowrap; padding: 11px 14px; }
+    .staff-sidebar-eyebrow, .staff-sidebar-bottom { display: none; }
+    .staff-workspace-main .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+/* Newsletter workspace */
+.newsletter-library { margin: 24px 0; }
+.newsletter-workbench { align-items: start; }
+.newsletter-toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.newsletter-toolbar .outline-button { padding:8px 12px; font-size:13px; }
+.newsletter-block { border:1px solid var(--line); border-radius:10px; padding:14px; margin:12px 0; background:rgba(0,0,0,.12); overflow-wrap:anywhere; }
+.newsletter-block label input:not([type="checkbox"]), .newsletter-block textarea { display:block; width:100%; margin-top:7px; }
+.newsletter-block input[type="checkbox"] { width:auto; margin:0 6px 0 0; }
+#newsletter-article { display:block; width:100%; padding:10px; background:#401019; color:#fff; border:1px solid var(--line); border-radius:6px; margin:8px 0; }
+#newsletter-preview { display:block; width:100%; max-width:100%; height:780px; margin:12px auto; border:1px solid var(--line); border-radius:8px; background:#eee7e2; }
+.newsletter-toolbar [aria-pressed="true"] { background:#f2c99e; color:#580a17; }
+
+/* Newsletter designer v2 */
+.newsletter-section { background:rgba(0,0,0,.18); padding:16px; }
+.newsletter-item { background:rgba(0,0,0,.15); margin:10px 0; padding:12px; }
+.newsletter-drag { cursor:grab; color:#f2c99e; font-weight:800; align-self:center; padding:6px; margin-right:auto; }
+.newsletter-drag:active { cursor:grabbing; }
+.newsletter-section select { display:block; width:100%; padding:10px; background:#401019; color:#fff; border:1px solid var(--line); border-radius:6px; margin:7px 0; }
+.newsletter-section details { border:1px solid var(--line); padding:12px; border-radius:8px; }
+.newsletter-section summary { cursor:pointer; font-weight:bold; color:#f2c99e; }
+.newsletter-preview-panel { position:sticky; top:16px; min-width:0; }
+.newsletter-preview-panel:fullscreen { background:#380712; padding:20px; overflow:auto; }
+.newsletter-preview-panel:fullscreen #newsletter-preview { height:calc(100vh - 180px); }
+@media(max-width:1050px){.newsletter-preview-panel {position:static;}}
+
+/* Keep the email viewport independent of the narrow editor column. */
+.newsletter-preview-scroll { overflow-x:auto; min-width:0; max-width:100%; }
+.newsletter-preview-scroll #newsletter-preview { max-width:none; width:640px; box-sizing:border-box; margin:12px auto; }
+
+.auth-card .remember-login{display:flex;align-items:flex-start;gap:10px;margin:0 0 20px;cursor:pointer}.auth-card .remember-login input{width:18px;height:18px;flex:0 0 18px;padding:0;margin:1px 0 0;accent-color:#f2c99e}.remember-login small{display:block;font-weight:400;color:#d9b8b7;margin-top:5px;line-height:1.4}
+
+/* Filters and aligned metric tracks in the existing sales analytics chart. */
+.analytics-chart-filters {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+    margin: 0 0 12px; min-width: 0; color: #f2d4d0;
+}
+.analytics-chart-filters legend { padding: 0 6px; font-size: 13px; font-weight: 700; }
+.analytics-chart-filters label { display: flex; align-items: center; gap: 7px; font-size: 13px; cursor: pointer; }
+.analytics-chart-filters input[type="checkbox"] { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: #f2c99e; cursor: pointer; }
+.analytics-chart-filters select { max-width: 100%; }
+#analytics-views-note[hidden] { display: none; }
+.analytics-chart { min-height: 0; }
+.analytics-chart-empty { padding: 16px 0; color: #e4b8bb; }
+</style></head><body><main class="personal-main" id="staff-dashboard"><p style="border:2px solid #f2c99e;padding:12px;border-radius:8px;font-weight:bold">TESTDATA – offline-granskning. Alla siffror är påhittade. Ingen produktionsanslutning. Ändringar sparas endast i minnet.</p><section class="analytics-section" id="sales-analytics" data-staff-panel="analytics" aria-labelledby="analytics-title">
+                <div class="orders-heading">
+                    <div>
+                        <p class="eyebrow">EKONOMI / MARKNADSFÖRING</p>
+                        <h2 id="analytics-title">Försäljning &amp; köptrender</h2>
+                    </div>
+                    <button type="button" class="outline-button" id="analytics-refresh">Uppdatera <span aria-hidden="true">↻</span></button>
+                </div>
+                <p class="stock-note" id="analytics-message" role="status" aria-live="polite">Hämtar analysdata…</p>
+                <p class="analytics-disclaimer">Visar bekräftade <strong>Stripe-testköp</strong>. Bruttovinsten bygger på valt inköpsparti för varje packad order. Saknas partiet visas ingen uppskattad vinst. Frakt, moms, betalavgifter och övriga kostnader ingår inte i beräkningen.</p>
+                <div class="analytics-metrics">
+                    <article class="analytics-metric"><span>Försäljning</span><strong id="analytics-revenue">–</strong><small>Sålda produkter totalt</small></article>
+                    <article class="analytics-metric"><span>Beräknad bruttovinst</span><strong id="analytics-profit">–</strong><small id="analytics-profit-note">Kräver valt inköpsparti vid packning</small></article>
+                    <article class="analytics-metric"><span>Antal sålda</span><strong id="analytics-units">–</strong><small>Exemplar</small></article>
+                </div>
+                <div class="analytics-layout">
+                    <section class="analytics-panel" aria-labelledby="profit-title">
+                        <h3 id="profit-title">Vinst per exemplar och produkt</h3>
+                        <p class="stock-muted">Genomsnittlig vinst per sålt exemplar utifrån de verkliga inköpspartier som valts till respektive order. Total vinst för alla sålda exemplar visas separat. Ingen fast styckvinst antas.</p>
+                        <div id="analytics-products" class="analytics-products"></div>
+                    </section>
+                    <section class="analytics-panel" aria-labelledby="trend-title">
+                        <div class="analytics-trend-top">
+                            <div>
+                                <h3 id="trend-title">Köptrend &amp; inlägg</h3>
+                                <p class="stock-muted">Jämför försäljning och publicerade inlägg över tid. Samband behöver inte betyda orsak.</p>
+                            </div>
+                            <label for="analytics-period">Period
+                                <select id="analytics-period">
+                                    <option value="30" selected>30 dagar</option>
+                                    <option value="90">90 dagar</option>
+                                    <option value="365">365 dagar</option>
+                                </select>
+                            </label>
+                        </div>
+                        <fieldset class="analytics-chart-filters" id="analytics-chart-filters">
+                            <legend>Visa mätvärden</legend>
+                            <label><input type="checkbox" value="orders" checked> Betalda ordrar</label>
+                            <label><input type="checkbox" value="units"> Sålda exemplar</label>
+                            <label><input type="checkbox" value="sales"> Försäljning (kr)</label>
+                            <label><input type="checkbox" value="posts" checked> Publicerade inlägg</label>
+                            <label><input type="checkbox" value="views"> Visningar</label>
+                            <label>Social kanal
+                                <select id="analytics-channel">
+                                    <option value="all">Alla kanaler</option>
+                                    <option value="instagram">Instagram</option>
+                                    <option value="tiktok">TikTok</option>
+                                    <option value="facebook">Facebook</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="other">Annat</option>
+                                </select>
+                            </label>
+                        </fieldset>
+                        <p id="analytics-views-note" class="stock-muted" hidden>Visningar är inläggens senast hämtade ackumulerade antal, placerade på publiceringsdatum (inte visningar per dag). Saknade värden räknas inte som noll. Plattformarna kan mäta visningar olika.</p>
+                        <div class="analytics-chart-scroll">
+                            <div id="analytics-chart" class="analytics-chart" role="img" aria-label="Diagram över betalda ordrar och publicerade inlägg"></div>
+                        </div>
+                        <p id="analytics-social-status" class="stock-muted" aria-live="polite">Sociala konton: kontrollerar synkronisering…</p>
+                        <div id="analytics-posts-list" class="analytics-posts-list"></div>
+                        <form id="analytics-post-form" class="analytics-post-form">
+                            <h4>Lägg till inlägg manuellt</h4>
+                            <div class="analytics-form-grid">
+                                <label>Plattform
+                                    <select id="analytics-post-platform" required>
+                                        <option value="instagram">Instagram</option>
+                                        <option value="tiktok">TikTok</option>
+                                        <option value="facebook">Facebook</option>
+                                        <option value="youtube">YouTube</option>
+                                        <option value="other">Annat</option>
+                                    </select>
+                                </label>
+                                <label>Publicerat datum och tid
+                                    <input id="analytics-post-date" type="datetime-local" required>
+                                </label>
+                                <label>Rubrik/beskrivning
+                                    <input id="analytics-post-title" maxlength="140" placeholder="Till exempel: Trailer för Exile" required>
+                                </label>
+                                <label>Länk (valfri)
+                                    <input id="analytics-post-url" type="url" maxlength="1000" placeholder="https://…">
+                                </label>
+                            </div>
+                            <button class="stock-submit" type="submit" id="analytics-post-save">Spara inlägg</button>
+                        </form>
+                    </section>
+                </div>
+            </section>
+            </main><script>function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = String(text);
+    return node;
+}
+
+function kronor(ore, currency = "sek") {
+    try {
+        return new Intl.NumberFormat("sv-SE", {
+            style: "currency", currency: String(currency).toUpperCase(),
+            maximumFractionDigits: 2
+        }).format((Number(ore) || 0) / 100);
+    } catch {
+        return String(ore) + " öre";
+    }
+}
+
+function safeDate(date) {
+    if (!date) return "Okänt datum";
+    return new Intl.DateTimeFormat("sv-SE", {
+        dateStyle: "medium", timeStyle: "short"
+    }).format(new Date(date));
+}
+
+/* Sales & marketing: staff-only Supabase RPCs and manually registered posts.
+ * Order unit_amount is a SELLING price. Unit costs come from received stock
+ * deliveries and must never be silently assumed to be zero. */
+let analyticsSequence = 0;
+let analyticsProductRows = [];
+let analyticsDailyRows = [];
+let analyticsPosts = [];
+let analyticsSocialStatus = [];
+const marketingChannels = { instagram: "Instagram", tiktok: "TikTok",
+    facebook: "Facebook", youtube: "YouTube", other: "Annat" };
+
+function analyticsNotice(message = "", error = false) {
+    const node = $("analytics-message");
+    node.textContent = message;
+    node.classList.toggle("is-error", error);
+    node.hidden = !message;
+}
+
+function analyticsLocalDay(date) {
+    const d = new Date(date);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+        "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function analyticsDateFrom(days) {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - days + 1);
+    return start;
+}
+
+function analyticsMoney(ore) {
+    return kronor(Math.round(Number(ore) || 0));
+}
+
+function analyticsSvgEl(tag, attributes = {}, label) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
+    if (label) {
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        title.textContent = label;
+        node.appendChild(title);
+    }
+    return node;
+}
+
+function renderAnalyticsProducts() {
+    const list = $("analytics-products");
+    list.replaceChildren();
+    const rows = analyticsProductRows;
+    const sales = rows.reduce((sum, r) => sum + Number(r.sales_ore || 0), 0);
+    const units = rows.reduce((sum, r) => sum + Number(r.sold_quantity || 0), 0);
+    const missing = rows.reduce((sum, r) => sum + Number(r.missing_cost_quantity || 0), 0);
+    const knownCost = rows.reduce((sum, r) => sum + Number(r.known_cost_ore || 0), 0);
+    $("analytics-revenue").textContent = analyticsMoney(sales);
+    $("analytics-units").textContent = String(units);
+    $("analytics-profit").textContent = missing ? "Ej komplett" : analyticsMoney(sales - knownCost);
+    $("analytics-profit-note").textContent = missing
+        ? "Inköpskostnad saknas för " + missing + " sålda exemplar."
+        : "Uppskattad bruttovinst före avgifter, moms och övriga kostnader.";
+
+    if (!rows.length) {
+        list.appendChild(element("p", "stock-muted",
+            "Inga betalda testordrar att analysera ännu."));
+        return;
+    }
+    for (const r of rows) {
+        const missingQty = Number(r.missing_cost_quantity || 0);
+        const revenue = Number(r.sales_ore || 0);
+        const cost = Number(r.known_cost_ore || 0);
+        const card = element("article", "analytics-product");
+        const header = element("div", "analytics-product-head");
+        header.append(element("strong", "", r.product_name || "Okänd produkt"),
+            element("span", "", Number(r.sold_quantity || 0) + " sålda"));
+        const stats = element("div", "analytics-product-stats");
+        const totalProfit = revenue - cost;
+        const quantity = Number(r.sold_quantity || 0);
+        const profitStat = element("div", "analytics-product-per-unit");
+        profitStat.append(element("small", "", "Genomsnittlig bruttovinst / exemplar"),
+            element("strong", "", missingQty || !quantity
+                ? "Kostnad saknas" : analyticsMoney(totalProfit / quantity) + "/st"));
+        const revenueStat = element("div");
+        revenueStat.append(element("small", "", "Total försäljning · " + quantity + " st"),
+            element("strong", "", analyticsMoney(revenue)));
+        const totalStat = element("div");
+        totalStat.append(element("small", "", "Total bruttovinst · " + quantity + " st"),
+            element("strong", "", missingQty ? "Ej komplett" : analyticsMoney(totalProfit)));
+        stats.append(profitStat, revenueStat, totalStat);
+        card.append(header, stats);
+        if (missingQty) card.appendChild(element("p", "analytics-warning",
+            "Saknar verifierbar inköpskostnad för " + missingQty +
+            " exemplar. Vinsten visas först när alla kostnader är kända."));
+        list.appendChild(card);
+    }
+}
+
+const analyticsMetrics = [
+    { key: "orders", label: "Betalda ordrar", color: "#f2c99e" },
+    { key: "units", label: "Sålda exemplar", color: "#eaa3a3" },
+    { key: "sales", label: "Försäljning (kr)", color: "#e9c2f2" },
+    { key: "posts", label: "Publicerade inlägg", color: "#85decf" },
+    { key: "views", label: "Visningar (ackumulerade)", color: "#9bc8ff" }
+];
+
+function analyticsViewCount(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const count = Number(value);
+    return Number.isSafeInteger(count) && count >= 0 ? count : null;
+}
+
+function analyticsBuckets(days, start, dailyRows, posts) {
+    const grouped = days > 90 ? 7 : 1;
+    const byDay = new Map(dailyRows.map(r => [r.day, r]));
+    const dayIndex = new Map();
+    const buckets = [];
+    for (let i = 0; i < days; i += grouped) {
+        const date = new Date(start);
+        date.setDate(start.getDate() + i);
+        const bucket = { orders: 0, units: 0, sales: 0, posts: 0, views: 0,
+            knownViews: 0, items: [], label: date.toLocaleDateString("sv-SE", {
+                day: "numeric", month: "short" }) };
+        for (let j = i; j < Math.min(days, i + grouped); j++) {
+            const d = new Date(start);
+            d.setDate(start.getDate() + j);
+            const day = analyticsLocalDay(d);
+            dayIndex.set(day, bucket);
+            const r = byDay.get(day);
+            if (r) {
+                bucket.orders += Number(r.orders_count || 0);
+                bucket.units += Number(r.units_sold || 0);
+                bucket.sales += Number(r.sales_ore || 0) / 100;
+            }
+        }
+        buckets.push(bucket);
+    }
+    for (const post of posts) {
+        const date = new Date(post.published_at);
+        if (!Number.isFinite(date.getTime()) || date > new Date()) continue;
+        const bucket = dayIndex.get(analyticsLocalDay(date));
+        if (!bucket) continue;
+        bucket.posts++;
+        bucket.items.push(post);
+        const views = analyticsViewCount(post.view_count);
+        if (views !== null) {
+            bucket.views += views;
+            bucket.knownViews++;
+        }
+    }
+    return buckets;
+}
+
+function renderAnalyticsChart() {
+    const target = $("analytics-chart");
+    target.replaceChildren();
+    const days = Number($("analytics-period").value);
+    const start = analyticsDateFrom(days);
+    const channel = $("analytics-channel").value;
+    const posts = analyticsPosts.filter(p => (channel === "all" || p.channel === channel) &&
+        new Date(p.published_at) >= start && new Date(p.published_at) <= new Date());
+    const selected = new Set(Array.from($("analytics-chart-filters")
+        .querySelectorAll('input[type="checkbox"]:checked'), input => input.value));
+    const metrics = analyticsMetrics.filter(m => selected.has(m.key));
+    $("analytics-views-note").hidden = !selected.has("views");
+    const buckets = analyticsBuckets(days, start, analyticsDailyRows, posts);
+    const number = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 2 });
+    if (!metrics.length) {
+        target.appendChild(element("p", "analytics-chart-empty", "Välj minst ett mätvärde för att visa diagrammet."));
+    } else {
+        const w = Math.max(640, buckets.length * (days > 90 ? 19 : 12) + 115);
+        const rowHeight = 126, left = 95, right = 32, h = metrics.length * rowHeight + 34;
+        const colWidth = (w-left-right) / buckets.length;
+        const svg = analyticsSvgEl("svg", { viewBox: "0 0 " + w + " " + h,
+            width: w, height: h, role: "img", "aria-label": metrics.map(m => m.label).join(", ") });
+        const addText = (x, y, label, attrs = {}) => {
+            const node = analyticsSvgEl("text", { x, y, fill: "#efd2c8", "font-size": 11, ...attrs });
+            node.textContent = label;
+            svg.appendChild(node);
+        };
+        metrics.forEach((metric, row) => {
+            const key = metric.key, top = row*rowHeight+29, base = top+80;
+            const peak = Math.max(0, ...buckets.map(b => b[key]));
+            const max = key === "sales" ? Math.max(1, peak) : Math.max(2, Math.ceil(peak / 2) * 2);
+            addText(8, top-12, metric.label, { fill: metric.color, "font-weight": "bold", "font-size": 13 });
+            for (const fraction of [0, 0.5, 1]) {
+                const y = base-80*fraction;
+                svg.appendChild(analyticsSvgEl("line", { x1:left, x2:w-right, y1:y, y2:y,
+                    stroke:"#b7838b", "stroke-opacity":".35" }));
+                addText(left-7, y+4, number.format(max*fraction), { "text-anchor":"end" });
+            }
+            buckets.forEach((bucket, i) => {
+                const x = left + colWidth*(i+.5);
+                const value = bucket[key];
+                const partial = key === "views" && bucket.knownViews < bucket.posts;
+                const unknown = partial && !bucket.knownViews;
+                const details = key === "views" ? " · " + bucket.knownViews + "/" + bucket.posts + " inlägg med värde" :
+                    key === "posts" ? " · " + bucket.items.map(p => marketingChannels[p.channel] + ": " + p.title).join(" • ") : "";
+                const label = bucket.label + ": " + (unknown ? "saknas" : number.format(value)) + details;
+                const height = 80*value/max;
+                if (value > 0) svg.appendChild(analyticsSvgEl("rect", {
+                    "data-metric":key, x:x-colWidth*.33, y:base-height, width:colWidth*.66,
+                    height, rx:2, fill:metric.color, "fill-opacity":partial?".55":"1"
+                }, label));
+                if (partial) addText(x, base-3, "×", { "text-anchor":"middle", fill:metric.color });
+                if (partial || (key === "views" && bucket.knownViews && !value)) {
+                    svg.appendChild(analyticsSvgEl("circle", {"data-metric":key, cx:x, cy:base,
+                        r:3, fill:unknown?"none":metric.color, stroke:metric.color }, label));
+                }
+            });
+            if (key === "views") {
+                const known = buckets.reduce((n,b)=>n+b.knownViews,0);
+                const total = buckets.reduce((n,b)=>n+b.posts,0);
+                addText(left, top+95, known + "/" + total + " inlägg med visningsdata · × = data saknas helt/delvis");
+            }
+        });
+        buckets.forEach((bucket, i) => {
+            if ((i % Math.max(1, Math.ceil(buckets.length/9)) === 0 &&
+                buckets.length-1-i >= Math.ceil(buckets.length/9)/2) || i === buckets.length-1)
+                addText(left+colWidth*(i+.5), h-10, bucket.label, {"text-anchor":"middle"});
+        });
+        target.appendChild(svg);
+    }
+    target.setAttribute("aria-label", metrics.length ? metrics.map(m=>m.label).join(", ") : "Inga valda mätvärden");
+
+    const status = $("analytics-social-status");
+    const channels = ["instagram","tiktok"];
+    status.textContent = channels.map(channel => {
+        const state = analyticsSocialStatus.find(row => row.channel === channel);
+        const name = marketingChannels[channel];
+        if (!state?.last_success_at) return name + ": väntar på officiell kontoanslutning";
+        const stale = Date.now() - Date.parse(state.last_success_at) > 36 * 3600000;
+        return name + ": " + (stale ? "senaste synkronisering gammal (" : "senast hämtad ") +
+            safeDate(state.last_success_at) + (stale ? ")" : "") +
+            (state.error_message ? " · senaste hämtning misslyckades" : "");
+    }).join(" · ");
+
+    const postsList = $("analytics-posts-list");
+    postsList.replaceChildren();
+    if (!posts.length) {
+        postsList.appendChild(element("p", "stock-muted",
+            "Inga inlägg registrerade för denna period."));
+        return;
+    }
+    for (const post of posts) {
+        const row = element("div", "analytics-post-row");
+        const info = element("div");
+        info.append(element("strong", "", post.title),
+            element("small", "", (marketingChannels[post.channel] || post.channel) +
+                " · " + safeDate(post.published_at)));
+        if (selected.has("views")) {
+            const count = analyticsViewCount(post.view_count);
+            info.appendChild(element("small", "", count === null ? "Visningar: saknas" :
+                number.format(count) + " visningar · " + (post.views_fetched_at ? safeDate(post.views_fetched_at) : "mättid saknas")));
+        }
+        if (post.post_url) {
+            const anchor = element("a", "", "Öppna inlägg");
+            anchor.href = post.post_url;
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+            info.appendChild(anchor);
+        }
+        const official = post.source === "instagram" || post.source === "tiktok";
+        const del = element("button", "analytics-post-delete",
+            official ? "Automatiskt hämtad" : "Ta bort");
+        del.type = "button";
+        del.disabled = official;
+        if (!official) del.addEventListener("click", async () => {
+            if (!window.confirm('Ta bort inlägget "' + post.title + '" från tidslinjen?')) return;
+            del.disabled = true;
+            try {
+                const { error } = await supabase.rpc("delete_marketing_post", { p_post_id: post.id });
+                if (error) throw error;
+                await loadAnalytics();
+            } catch (error) {
+                analyticsNotice("Kunde inte ta bort inlägget: " + error.message, true);
+                del.disabled = false;
+            }
+        });
+        row.append(info, del);
+        postsList.appendChild(row);
+    }
+}
+
+async function loadAnalytics() {
+    const seq = ++analyticsSequence;
+    $("analytics-refresh").disabled = true;
+    $("analytics-chart-filters").disabled = true;
+    $("analytics-chart").replaceChildren();
+    $("analytics-posts-list").replaceChildren();
+    analyticsNotice("Hämtar försäljning och inlägg…");
+    const start = analyticsDateFrom(Number($("analytics-period").value));
+    try {
+        const [profit, trend, posts, syncStatus] = await Promise.all([
+            supabase.rpc("sales_profit_by_product"),
+            supabase.rpc("sales_trend_by_day", { p_from: analyticsLocalDay(start) }),
+            supabase.from("marketing_posts")
+                .select("*")
+                .gte("published_at", start.toISOString())
+                .order("published_at", { ascending: false })
+                .limit(500),
+            supabase.from("social_sync_status")
+                .select("channel,last_success_at,last_error_at,error_message,posts_seen")
+        ]);
+        if (profit.error || trend.error || posts.error || syncStatus.error)
+            throw profit.error || trend.error || posts.error || syncStatus.error;
+        if (seq !== analyticsSequence || $("staff-dashboard").hidden) return;
+        analyticsProductRows = profit.data || [];
+        analyticsDailyRows = trend.data || [];
+        analyticsPosts = posts.data || [];
+        analyticsSocialStatus = syncStatus.data || [];
+        renderAnalyticsProducts();
+        renderAnalyticsChart();
+        $("analytics-chart-filters").disabled = false;
+        analyticsNotice(analyticsPosts.length === 500 ? "Tidslinjen visar högst 500 inlägg; äldre kan saknas." : "");
+    } catch (error) {
+        if (seq !== analyticsSequence) return;
+        analyticsNotice("Kunde inte läsa analysen: " + (error.message || "Okänt fel") +
+            ". Kontrollera att SQL-migrationen för analys har körts.", true);
+        console.error("Analytics load failed:", error);
+    } finally {
+        if (seq === analyticsSequence) $("analytics-refresh").disabled = false;
+    }
+}
+
+$("analytics-refresh").addEventListener("click", () => { void loadAnalytics(); });
+$("analytics-period").addEventListener("change", () => { void loadAnalytics(); });
+$("analytics-chart-filters").addEventListener("change", () => { if (!$("staff-dashboard").hidden) renderAnalyticsChart(); });
+$("analytics-post-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("analytics-post-save");
+    button.disabled = true;
+    analyticsNotice("");
+    try {
+        const localDate = new Date($("analytics-post-date").value);
+        if (Number.isNaN(localDate.getTime()) || localDate > new Date()) {
+            throw new Error("Ange ett giltigt datum som inte ligger i framtiden.");
+        }
+        const { error } = await supabase.rpc("add_marketing_post", {
+            p_channel: $("analytics-post-platform").value,
+            p_title: $("analytics-post-title").value.trim(),
+            p_published_at: localDate.toISOString(),
+            p_post_url: $("analytics-post-url").value.trim() || null
+        });
+        if (error) throw error;
+        $("analytics-post-form").reset();
+        await loadAnalytics();
+        analyticsNotice("Inlägget har lagts till på tidslinjen.");
+    } catch (error) {
+        analyticsNotice("Inlägget kunde inte sparas: " + (error.message || "Okänt fel"), true);
+    } finally {
+        button.disabled = false;
+    }
+});
+
+
+const $ = id => document.getElementById(id);
+const fixtureDate = (offset, hour=12) => {
+  const d = new Date(); d.setDate(d.getDate()-offset); d.setHours(hour,0,0,0); return d;
+};
+const fixturePosts = [
+  {id:'TEST-1',channel:'instagram',source:'instagram',title:'TEST · Exile-trailer',published_at:fixtureDate(2).toISOString(),view_count:2400,views_fetched_at:fixtureDate(0).toISOString()},
+  {id:'TEST-2',channel:'tiktok',source:'tiktok',title:'TEST · Spelet bakom kulisserna',published_at:fixtureDate(2).toISOString(),view_count:5700,views_fetched_at:fixtureDate(0).toISOString()},
+  {id:'TEST-3',channel:'instagram',source:'instagram',title:'TEST · Nytt inlägg',published_at:fixtureDate(8).toISOString(),view_count:null},
+  {id:'TEST-4',channel:'tiktok',source:'tiktok',title:'TEST · Noll visningar',published_at:fixtureDate(12).toISOString(),view_count:0,views_fetched_at:fixtureDate(0).toISOString()},
+  {id:'TEST-5',channel:'instagram',source:'manual',title:'TEST · Äldre manuellt inlägg',published_at:fixtureDate(45).toISOString(),view_count:null}
+];
+const fixtureSales = [2,3,8,12,25,45,115].map((offset,i)=>({day:analyticsLocalDay(fixtureDate(offset)),orders_count:i+1,units_sold:i+2,sales_ore:(i+2)*24900}));
+const mockResult = data => ({data,error:null});
+const supabase = {
+ rpc:async(name,params)=>{
+   if(name==='sales_profit_by_product')return mockResult([{product_name:'TEST · Exile',sold_quantity:35,sales_ore:871500,known_cost_ore:350000,missing_cost_quantity:0}]);
+   if(name==='sales_trend_by_day')return mockResult(fixtureSales.filter(r=>r.day>=params.p_from));
+   if(name==='add_marketing_post'){fixturePosts.push({id:'TEST-'+Math.random(),channel:params.p_channel,title:'TEST · '+params.p_title,published_at:params.p_published_at,source:'manual'});return mockResult(null);}
+   if(name==='delete_marketing_post'){const i=fixturePosts.findIndex(p=>p.id===params.p_post_id && p.source==='manual');if(i>=0)fixturePosts.splice(i,1);return mockResult(null);}
+   throw Error('Unsupported mock RPC');
+ },
+ from:name=>({select:()=>name==='social_sync_status'?Promise.resolve(mockResult([])):{
+   gte:(field,start)=>({order:()=>({limit:async()=>mockResult(fixturePosts.filter(p=>p.published_at>=start))})})
+ }})
+};
+
+loadAnalytics();
+</script></body></html>
