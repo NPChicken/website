@@ -1310,95 +1310,132 @@ function renderAnalyticsProducts() {
     }
 }
 
+const analyticsMetrics = [
+    { key: "orders", label: "Betalda ordrar", color: "#f2c99e" },
+    { key: "units", label: "Sålda exemplar", color: "#eaa3a3" },
+    { key: "sales", label: "Försäljning (kr)", color: "#e9c2f2" },
+    { key: "posts", label: "Publicerade inlägg", color: "#85decf" },
+    { key: "views", label: "Visningar (ackumulerade)", color: "#9bc8ff" }
+];
+
+function analyticsViewCount(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const count = Number(value);
+    return Number.isSafeInteger(count) && count >= 0 ? count : null;
+}
+
+function analyticsBuckets(days, start, dailyRows, posts) {
+    const grouped = days > 90 ? 7 : 1;
+    const byDay = new Map(dailyRows.map(r => [r.day, r]));
+    const dayIndex = new Map();
+    const buckets = [];
+    for (let i = 0; i < days; i += grouped) {
+        const date = new Date(start);
+        date.setDate(start.getDate() + i);
+        const bucket = { orders: 0, units: 0, sales: 0, posts: 0, views: 0,
+            knownViews: 0, items: [], label: date.toLocaleDateString("sv-SE", {
+                day: "numeric", month: "short" }) };
+        for (let j = i; j < Math.min(days, i + grouped); j++) {
+            const d = new Date(start);
+            d.setDate(start.getDate() + j);
+            const day = analyticsLocalDay(d);
+            dayIndex.set(day, bucket);
+            const r = byDay.get(day);
+            if (r) {
+                bucket.orders += Number(r.orders_count || 0);
+                bucket.units += Number(r.units_sold || 0);
+                bucket.sales += Number(r.sales_ore || 0) / 100;
+            }
+        }
+        buckets.push(bucket);
+    }
+    for (const post of posts) {
+        const date = new Date(post.published_at);
+        if (!Number.isFinite(date.getTime()) || date > new Date()) continue;
+        const bucket = dayIndex.get(analyticsLocalDay(date));
+        if (!bucket) continue;
+        bucket.posts++;
+        bucket.items.push(post);
+        const views = analyticsViewCount(post.view_count);
+        if (views !== null) {
+            bucket.views += views;
+            bucket.knownViews++;
+        }
+    }
+    return buckets;
+}
+
 function renderAnalyticsChart() {
     const target = $("analytics-chart");
     target.replaceChildren();
     const days = Number($("analytics-period").value);
     const start = analyticsDateFrom(days);
-    const grouped = days > 90 ? 7 : 1;
-    const buckets = [];
-    const byDay = new Map(analyticsDailyRows.map(r => [r.day, Number(r.orders_count || 0)]));
-    const eventsByBucket = new Map();
-    const startMs = start.getTime();
-
-    for (let i = 0; i < days; i += grouped) {
-        let count = 0;
-        for (let j = i; j < Math.min(days, i + grouped); j++) {
-            const date = new Date(startMs);
-            date.setDate(start.getDate() + j);
-            count += byDay.get(analyticsLocalDay(date)) || 0;
-        }
-        const date = new Date(startMs);
-        date.setDate(start.getDate() + i);
-        buckets.push({ count, label: date.toLocaleDateString("sv-SE", {
-            day: "numeric", month: "short"
-        }), posts: [] });
-    }
-    for (const post of analyticsPosts) {
-        const d = new Date(post.published_at);
-        d.setHours(0, 0, 0, 0);
-        const offset = Math.round((d.getTime() - startMs) / 86400000);
-        if (offset < 0 || offset >= days) continue;
-        const idx = Math.floor(offset / grouped);
-        if (buckets[idx]) buckets[idx].posts.push(post);
-    }
-    const maxOrders = Math.max(1, ...buckets.map(b => b.count));
-    const w = Math.max(640, buckets.length * (grouped === 1 ? 12 : 19) + 65);
-    const h = 280, left = 45, right = 16, top = 28, base = 232;
-    const plotWidth = w - left - right;
-    const colWidth = plotWidth / Math.max(buckets.length, 1);
-    const svg = analyticsSvgEl("svg", {
-        viewBox: "0 0 " + w + " " + h,
-        width: w, height: h,
-        role: "img",
-        "aria-label": "Betalda ordrar per " + (grouped === 1 ? "dag" : "vecka") +
-            " med markörer för publicerade sociala inlägg"
-    });
-    for (let t = 0; t <= 4; t++) {
-        const count = Math.round(maxOrders * t / 4);
-        const y = base - (base - top) * (count / maxOrders);
-        svg.appendChild(analyticsSvgEl("line", {
-            x1: left, y1: y, x2: w-right, y2: y,
-            stroke: "#b7838b", "stroke-opacity": ".35"
-        }));
-        const txt = analyticsSvgEl("text", { x: left-9, y: y+4,
-            "text-anchor": "end", fill: "#efd2c8", "font-size": 11 });
-        txt.textContent = String(count);
-        svg.appendChild(txt);
-    }
-    buckets.forEach((bucket, i) => {
-        const x = left + i * colWidth + colWidth / 2;
-        const barHeight = (base - top) * bucket.count / maxOrders;
-        if (bucket.count) svg.appendChild(analyticsSvgEl("rect", {
-            x: x - Math.max(2, colWidth * .33), y: base - barHeight,
-            width: Math.max(4, colWidth * .66), height: barHeight,
-            rx: 2, fill: "#f2c99e"
-        }, bucket.label + ": " + bucket.count + " betalda ordrar"));
-        if (bucket.posts.length) {
-            svg.appendChild(analyticsSvgEl("line", {
-                x1: x, y1: top, x2: x, y2: base, stroke: "#85decf",
-                "stroke-width": 1.5, "stroke-dasharray": "4 4"
-            }));
-            svg.appendChild(analyticsSvgEl("circle", {
-                cx: x, cy: top + 4, r: 5, fill: "#85decf"
-            }, bucket.posts.map(p => (marketingChannels[p.channel] || p.channel) +
-                ": " + p.title).join(" • ")));
-        }
-        if (i % Math.max(1, Math.ceil(buckets.length / 9)) === 0 ||
-            i === buckets.length - 1) {
-            const textNode = analyticsSvgEl("text", {
-                x, y: base + 19, "text-anchor": "middle",
-                fill: "#eec8c6", "font-size": 11
+    const channel = $("analytics-channel").value;
+    const posts = analyticsPosts.filter(p => (channel === "all" || p.channel === channel) &&
+        new Date(p.published_at) >= start && new Date(p.published_at) <= new Date());
+    const selected = new Set(Array.from($("analytics-chart-filters")
+        .querySelectorAll('input[type="checkbox"]:checked'), input => input.value));
+    const metrics = analyticsMetrics.filter(m => selected.has(m.key));
+    $("analytics-views-note").hidden = !selected.has("views");
+    const buckets = analyticsBuckets(days, start, analyticsDailyRows, posts);
+    const number = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 2 });
+    if (!metrics.length) {
+        target.appendChild(element("p", "analytics-chart-empty", "Välj minst ett mätvärde för att visa diagrammet."));
+    } else {
+        const w = Math.max(640, buckets.length * (days > 90 ? 19 : 12) + 115);
+        const rowHeight = 126, left = 95, right = 32, h = metrics.length * rowHeight + 34;
+        const colWidth = (w-left-right) / buckets.length;
+        const svg = analyticsSvgEl("svg", { viewBox: "0 0 " + w + " " + h,
+            width: w, height: h, role: "img", "aria-label": metrics.map(m => m.label).join(", ") });
+        const addText = (x, y, label, attrs = {}) => {
+            const node = analyticsSvgEl("text", { x, y, fill: "#efd2c8", "font-size": 11, ...attrs });
+            node.textContent = label;
+            svg.appendChild(node);
+        };
+        metrics.forEach((metric, row) => {
+            const key = metric.key, top = row*rowHeight+29, base = top+80;
+            const peak = Math.max(0, ...buckets.map(b => b[key]));
+            const max = key === "sales" ? Math.max(1, peak) : Math.max(2, Math.ceil(peak / 2) * 2);
+            addText(8, top-12, metric.label, { fill: metric.color, "font-weight": "bold", "font-size": 13 });
+            for (const fraction of [0, 0.5, 1]) {
+                const y = base-80*fraction;
+                svg.appendChild(analyticsSvgEl("line", { x1:left, x2:w-right, y1:y, y2:y,
+                    stroke:"#b7838b", "stroke-opacity":".35" }));
+                addText(left-7, y+4, number.format(max*fraction), { "text-anchor":"end" });
+            }
+            buckets.forEach((bucket, i) => {
+                const x = left + colWidth*(i+.5);
+                const value = bucket[key];
+                const partial = key === "views" && bucket.knownViews < bucket.posts;
+                const unknown = partial && !bucket.knownViews;
+                const details = key === "views" ? " · " + bucket.knownViews + "/" + bucket.posts + " inlägg med värde" :
+                    key === "posts" ? " · " + bucket.items.map(p => marketingChannels[p.channel] + ": " + p.title).join(" • ") : "";
+                const label = bucket.label + ": " + (unknown ? "saknas" : number.format(value)) + details;
+                const height = 80*value/max;
+                if (value > 0) svg.appendChild(analyticsSvgEl("rect", {
+                    "data-metric":key, x:x-colWidth*.33, y:base-height, width:colWidth*.66,
+                    height, rx:2, fill:metric.color, "fill-opacity":partial?".55":"1"
+                }, label));
+                if (partial) addText(x, base-3, "×", { "text-anchor":"middle", fill:metric.color });
+                if (partial || (key === "views" && bucket.knownViews && !value)) {
+                    svg.appendChild(analyticsSvgEl("circle", {"data-metric":key, cx:x, cy:base,
+                        r:3, fill:unknown?"none":metric.color, stroke:metric.color }, label));
+                }
             });
-            textNode.textContent = bucket.label;
-            svg.appendChild(textNode);
-        }
-    });
-    target.appendChild(svg);
-    target.setAttribute("aria-label",
-        "Försäljningsdiagram: " + analyticsDailyRows.reduce((s, r) =>
-            s + Number(r.orders_count || 0), 0) +
-        " ordrar under perioden, " + analyticsPosts.length + " registrerade inlägg");
+            if (key === "views") {
+                const known = buckets.reduce((n,b)=>n+b.knownViews,0);
+                const total = buckets.reduce((n,b)=>n+b.posts,0);
+                addText(left, top+95, known + "/" + total + " inlägg med visningsdata · × = data saknas helt/delvis");
+            }
+        });
+        buckets.forEach((bucket, i) => {
+            if ((i % Math.max(1, Math.ceil(buckets.length/9)) === 0 &&
+                buckets.length-1-i >= Math.ceil(buckets.length/9)/2) || i === buckets.length-1)
+                addText(left+colWidth*(i+.5), h-10, bucket.label, {"text-anchor":"middle"});
+        });
+        target.appendChild(svg);
+    }
+    target.setAttribute("aria-label", metrics.length ? metrics.map(m=>m.label).join(", ") : "Inga valda mätvärden");
 
     const status = $("analytics-social-status");
     const channels = ["instagram","tiktok"];
@@ -1414,17 +1451,22 @@ function renderAnalyticsChart() {
 
     const postsList = $("analytics-posts-list");
     postsList.replaceChildren();
-    if (!analyticsPosts.length) {
+    if (!posts.length) {
         postsList.appendChild(element("p", "stock-muted",
             "Inga inlägg registrerade för denna period."));
         return;
     }
-    for (const post of analyticsPosts) {
+    for (const post of posts) {
         const row = element("div", "analytics-post-row");
         const info = element("div");
         info.append(element("strong", "", post.title),
             element("small", "", (marketingChannels[post.channel] || post.channel) +
                 " · " + safeDate(post.published_at)));
+        if (selected.has("views")) {
+            const count = analyticsViewCount(post.view_count);
+            info.appendChild(element("small", "", count === null ? "Visningar: saknas" :
+                number.format(count) + " visningar · " + (post.views_fetched_at ? safeDate(post.views_fetched_at) : "mättid saknas")));
+        }
         if (post.post_url) {
             const anchor = element("a", "", "Öppna inlägg");
             anchor.href = post.post_url;
@@ -1457,6 +1499,9 @@ function renderAnalyticsChart() {
 async function loadAnalytics() {
     const seq = ++analyticsSequence;
     $("analytics-refresh").disabled = true;
+    $("analytics-chart-filters").disabled = true;
+    $("analytics-chart").replaceChildren();
+    $("analytics-posts-list").replaceChildren();
     analyticsNotice("Hämtar försäljning och inlägg…");
     const start = analyticsDateFrom(Number($("analytics-period").value));
     try {
@@ -1464,7 +1509,7 @@ async function loadAnalytics() {
             supabase.rpc("sales_profit_by_product"),
             supabase.rpc("sales_trend_by_day", { p_from: analyticsLocalDay(start) }),
             supabase.from("marketing_posts")
-                .select("id,channel,title,published_at,post_url,source")
+                .select("*")
                 .gte("published_at", start.toISOString())
                 .order("published_at", { ascending: false })
                 .limit(500),
@@ -1480,7 +1525,8 @@ async function loadAnalytics() {
         analyticsSocialStatus = syncStatus.data || [];
         renderAnalyticsProducts();
         renderAnalyticsChart();
-        analyticsNotice("");
+        $("analytics-chart-filters").disabled = false;
+        analyticsNotice(analyticsPosts.length === 500 ? "Tidslinjen visar högst 500 inlägg; äldre kan saknas." : "");
     } catch (error) {
         if (seq !== analyticsSequence) return;
         analyticsNotice("Kunde inte läsa analysen: " + (error.message || "Okänt fel") +
@@ -1493,6 +1539,7 @@ async function loadAnalytics() {
 
 $("analytics-refresh").addEventListener("click", () => { void loadAnalytics(); });
 $("analytics-period").addEventListener("change", () => { void loadAnalytics(); });
+$("analytics-chart-filters").addEventListener("change", () => { if (!$("staff-dashboard").hidden) renderAnalyticsChart(); });
 $("analytics-post-form").addEventListener("submit", async event => {
     event.preventDefault();
     const button = $("analytics-post-save");

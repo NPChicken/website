@@ -769,3 +769,17 @@ a { color: inherit; }
 .newsletter-preview-scroll #newsletter-preview { max-width:none; width:640px; box-sizing:border-box; margin:12px auto; }
 
 .auth-card .remember-login{display:flex;align-items:flex-start;gap:10px;margin:0 0 20px;cursor:pointer}.auth-card .remember-login input{width:18px;height:18px;flex:0 0 18px;padding:0;margin:1px 0 0;accent-color:#f2c99e}.remember-login small{display:block;font-weight:400;color:#d9b8b7;margin-top:5px;line-height:1.4}
+
+/* Filters and aligned metric tracks in the existing sales analytics chart. */
+.analytics-chart-filters {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+    margin: 0 0 12px; min-width: 0; color: #f2d4d0;
+}
+.analytics-chart-filters legend { padding: 0 6px; font-size: 13px; font-weight: 700; }
+.analytics-chart-filters label { display: flex; align-items: center; gap: 7px; font-size: 13px; cursor: pointer; }
+.analytics-chart-filters input[type="checkbox"] { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: #f2c99e; cursor: pointer; }
+.analytics-chart-filters select { max-width: 100%; }
+#analytics-views-note[hidden] { display: none; }
+.analytics-chart { min-height: 0; }
+.analytics-chart-empty { padding: 16px 0; color: #e4b8bb; }

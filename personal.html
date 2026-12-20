@@ -153,7 +153,7 @@
                         <div class="analytics-trend-top">
                             <div>
                                 <h3 id="trend-title">Köptrend &amp; inlägg</h3>
-                                <p class="stock-muted">Antal betalda ordrar per dag och inlägg från @spinrolluf och @spinroll.uf. Samband behöver inte betyda orsak.</p>
+                                <p class="stock-muted">Jämför försäljning och publicerade inlägg över tid. Samband behöver inte betyda orsak.</p>
                             </div>
                             <label for="analytics-period">Period
                                 <select id="analytics-period">
@@ -163,7 +163,25 @@
                                 </select>
                             </label>
                         </div>
-                        <div class="analytics-chart-legend"><span class="analytics-legend-sales">Betalda ordrar</span><span class="analytics-legend-posts">Publicerade inlägg</span></div>
+                        <fieldset class="analytics-chart-filters" id="analytics-chart-filters">
+                            <legend>Visa mätvärden</legend>
+                            <label><input type="checkbox" value="orders" checked> Betalda ordrar</label>
+                            <label><input type="checkbox" value="units"> Sålda exemplar</label>
+                            <label><input type="checkbox" value="sales"> Försäljning (kr)</label>
+                            <label><input type="checkbox" value="posts" checked> Publicerade inlägg</label>
+                            <label><input type="checkbox" value="views"> Visningar</label>
+                            <label>Social kanal
+                                <select id="analytics-channel">
+                                    <option value="all">Alla kanaler</option>
+                                    <option value="instagram">Instagram</option>
+                                    <option value="tiktok">TikTok</option>
+                                    <option value="facebook">Facebook</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="other">Annat</option>
+                                </select>
+                            </label>
+                        </fieldset>
+                        <p id="analytics-views-note" class="stock-muted" hidden>Visningar är inläggens senast hämtade ackumulerade antal, placerade på publiceringsdatum (inte visningar per dag). Saknade värden räknas inte som noll. Plattformarna kan mäta visningar olika.</p>
                         <div class="analytics-chart-scroll">
                             <div id="analytics-chart" class="analytics-chart" role="img" aria-label="Diagram över betalda ordrar och publicerade inlägg"></div>
                         </div>
