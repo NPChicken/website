@@ -55,7 +55,7 @@ body {
     width: 100%;
     max-width: 1300px;
     margin: 0 auto;
-    padding: 60px 40px 36px;
+    padding: 60px 40px 20px;
 }
 
 /* Vänster sida – 3D-modellen */
@@ -148,7 +148,7 @@ body {
     .produkt-sektion {
         flex-direction: column;
         gap: 10px;
-        padding: 30px 20px 20px;
+        padding: 30px 20px 14px;
     }
 
     .modell-container {
@@ -448,7 +448,7 @@ button.kop-knapp {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px 30px 60px;
+    padding: 12px 30px 60px;
     font-family: Arial, sans-serif;
 }
 
@@ -525,7 +525,7 @@ button.kop-knapp {
 /* Mobil */
 @media (max-width: 500px) {
     .produktinformation {
-        padding: 14px 15px 36px;
+        padding: 10px 15px 36px;
     }
 
     .snabbfakta {
