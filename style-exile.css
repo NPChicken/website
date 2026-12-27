@@ -70,7 +70,7 @@ a { color: inherit; }
 .exile-eyebrow, .exile-kicker { display: block; font-weight: bold; letter-spacing: .19em; font-size: 12px; color: #f2c99e; }
 .exile-top h1 { margin: 6px 0 2px; font-size: clamp(60px, 11vw, 126px); line-height: 1; letter-spacing: .06em; color: #fff; }
 .exile-tagline { color: #f2c99e; font-size: clamp(17px, 3vw, 23px); margin: 8px 0 8px; }
-.exile-product { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: start; }
+.exile-product { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: start; margin-top: -105px; }
 .exile-model { min-height: 460px; background: transparent; border: none; border-radius: 0; overflow: visible; }
 .exile-model model-viewer { width: 100%; height: 500px; --poster-color: transparent; background: transparent; }
 .exile-description h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.13; color: #fff; margin: 13px 0 24px; }
@@ -263,6 +263,7 @@ button.kop-knapp {
 
 @media (max-width: 850px) {
  .exile-product, .exile-details { grid-template-columns: 1fr; }
+ .exile-product { margin-top: -25px; }
  .exile-model { min-height: 350px; }
  .exile-model model-viewer { height: 390px; }
  .exile-facts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 40px 0; }
@@ -271,8 +272,9 @@ button.kop-knapp {
  #innehall { padding: 32px 16px 55px; }
  .exile-brand { margin-bottom: 4px; }
  .exile-tagline { margin-bottom: 18px; }
- .exile-model { min-height: 290px; }
- .exile-model model-viewer { height: 320px; }
+ .exile-product { margin-top: -10px; }
+ .exile-model { min-height: 260px; }
+ .exile-model model-viewer { height: 280px; }
  .exile-facts > div { padding: 22px 10px; }
  .exile-detail-card { padding: 24px 20px; }
  .exile-purchase { gap: 16px; }
