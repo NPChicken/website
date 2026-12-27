@@ -69,8 +69,8 @@ a { color: inherit; }
 .exile-brand img { display: block; width: min(200px, 55vw); height: auto; }
 .exile-eyebrow, .exile-kicker { display: block; font-weight: bold; letter-spacing: .19em; font-size: 12px; color: #f2c99e; }
 .exile-top h1 { margin: 6px 0 2px; font-size: clamp(60px, 11vw, 126px); line-height: 1; letter-spacing: .06em; color: #fff; }
-.exile-tagline { color: #f2c99e; font-size: clamp(17px, 3vw, 23px); margin: 8px 0 24px; }
-.exile-product { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
+.exile-tagline { color: #f2c99e; font-size: clamp(17px, 3vw, 23px); margin: 8px 0 8px; }
+.exile-product { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 70px); align-items: start; }
 .exile-model { min-height: 460px; background: transparent; border: none; border-radius: 0; overflow: visible; }
 .exile-model model-viewer { width: 100%; height: 500px; --poster-color: transparent; background: transparent; }
 .exile-description h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.13; color: #fff; margin: 13px 0 24px; }
