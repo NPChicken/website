@@ -179,6 +179,15 @@ img {
     z-index: -1;
 }
 
+/* Toningen följer själva bilden i stället för fönstrets höjd.
+   Full bredd tar också bort sidokanter på extra breda skärmar. */
+img.spinroll-start-banner {
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 98%);
+}
+
 /* Menyknapp */
 .menyknapp {
     position: fixed;
