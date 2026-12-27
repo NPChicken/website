@@ -55,7 +55,7 @@ body {
     width: 100%;
     max-width: 1300px;
     margin: 0 auto;
-    padding: 60px 40px;
+    padding: 60px 40px 36px;
 }
 
 /* Vänster sida – 3D-modellen */
@@ -148,7 +148,7 @@ body {
     .produkt-sektion {
         flex-direction: column;
         gap: 10px;
-        padding: 30px 20px;
+        padding: 30px 20px 20px;
     }
 
     .modell-container {
@@ -448,7 +448,7 @@ button.kop-knapp {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 30px 30px 100px;
+    padding: 20px 30px 60px;
     font-family: Arial, sans-serif;
 }
 
@@ -457,7 +457,7 @@ button.kop-knapp {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
 }
 
 .fakta-ruta {
@@ -470,7 +470,7 @@ button.kop-knapp {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 180px;
+    min-height: 156px;
 }
 
 .fakta-ikon {
@@ -525,7 +525,7 @@ button.kop-knapp {
 /* Mobil */
 @media (max-width: 500px) {
     .produktinformation {
-        padding: 20px 15px 60px;
+        padding: 14px 15px 36px;
     }
 
     .snabbfakta {
@@ -534,7 +534,7 @@ button.kop-knapp {
 
     .fakta-ruta {
         padding: 20px 10px;
-        min-height: 150px;
+        min-height: 132px;
     }
 
     .fakta-ruta p {
@@ -593,7 +593,7 @@ button.kop-knapp {
     position: relative;
     z-index: 1;
     width: 100vw;
-    margin: clamp(90px, 10vw, 145px) 0 0 calc(50% - 50vw);
+    margin: clamp(90px, 7vw, 116px) 0 0 calc(50% - 50vw);
     padding: clamp(77px, 9vw, 128px) 32px clamp(135px, 12vw, 175px);
     /* Bakgrunden slutar före SVG-vågen, så sidobanden kan löpa
        obrutet bakom den genomskinliga delen av nederkanten. */
