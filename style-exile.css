@@ -371,3 +371,24 @@ button.kop-knapp {
     cursor: not-allowed;
     pointer-events: none;
 }
+
+
+/* Beskrivningen som flyttats från startsidan till Exile-sidan. */
+.exile-about {
+    margin: 42px 0 0;
+}
+.exile-about h2 {
+    font-size: clamp(28px, 3.5vw, 38px);
+    margin: 12px 0 18px;
+}
+.exile-about p:not(.exile-kicker) {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 0 15px;
+}
+.exile-about p:last-child {
+    margin-bottom: 0;
+}
+@media (max-width: 540px) {
+    .exile-about { margin-top: 30px; }
+}
