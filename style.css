@@ -1469,3 +1469,35 @@ button.kop-knapp {
     .spinroll-social-bottom { --ribbon-rise: 18.5px; padding-top: 25px; padding-bottom: 25px; }
     .spinroll-social-bottom > span { transform: translateY(-.75px) rotate(atan2(calc(-1 * var(--ribbon-rise)), 100vw)); }
 }
+
+
+/* Dekorativa girlanger längs startsidans kanter */
+.side-garland {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: auto !important;
+    width: clamp(120px, 16vw, 220px) !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: top center !important;
+    z-index: 3 !important;
+    pointer-events: none;
+}
+
+.side-garland-left {
+    left: 0 !important;
+    right: auto !important;
+}
+
+.side-garland-right {
+    right: 0 !important;
+    left: auto !important;
+}
+
+@media (max-width: 650px) {
+    .side-garland {
+        width: clamp(70px, 17vw, 115px) !important;
+        opacity: .9;
+    }
+}
