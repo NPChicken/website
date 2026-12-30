@@ -1396,37 +1396,33 @@ button.kop-knapp {
 }
 
 
-/* Dekorativa girlanger som börjar längst upp och följer med sidans scrollning */
-body {
+/* Girlanger längs startsidans kanter: börjar längst upp och slutar vid sidfoten.
+   Teckningarna är gjorda för sidans hela höjd, därför styr höjden storleken. */
+.girland-yta {
     position: relative;
 }
 
-.side-garland {
-    position: absolute !important;
-    top: 0 !important;
-    bottom: auto !important;
-    width: clamp(120px, 16vw, 220px) !important;
-    height: auto !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    object-position: top center !important;
-    z-index: 3 !important;
+.girlanger {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
     pointer-events: none;
+    z-index: 3;
 }
 
-.side-garland-left {
-    left: 0 !important;
-    right: auto !important;
+.girlanger img {
+    position: absolute;
+    top: 0;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    z-index: auto;
 }
 
-.side-garland-right {
-    right: 0 !important;
-    left: auto !important;
-}
+.girlanger .girland-vanster { left: 0; }
+.girlanger .girland-hoger { left: auto; right: 0; }
 
-@media (max-width: 650px) {
-    .side-garland {
-        width: clamp(70px, 17vw, 115px) !important;
-        opacity: .9;
-    }
+/* På smala skärmar skulle teckningarna täcka texten. */
+@media (max-width: 1100px) {
+    .girlanger { display: none; }
 }
