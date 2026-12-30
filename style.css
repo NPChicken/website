@@ -55,7 +55,7 @@ body {
     width: 100%;
     max-width: 1300px;
     margin: 0 auto;
-    padding: 60px 40px;
+    padding: 60px 40px 20px;
 }
 
 /* Vänster sida – 3D-modellen */
@@ -148,7 +148,7 @@ body {
     .produkt-sektion {
         flex-direction: column;
         gap: 10px;
-        padding: 30px 20px;
+        padding: 30px 20px 14px;
     }
 
     .modell-container {
@@ -177,6 +177,15 @@ img {
     top: 0;
     left: 0;
     z-index: -1;
+}
+
+/* Toningen följer själva bilden i stället för fönstrets höjd.
+   Full bredd tar också bort sidokanter på extra breda skärmar. */
+img.spinroll-start-banner {
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 98%);
 }
 
 /* Menyknapp */
@@ -439,7 +448,7 @@ button.kop-knapp {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 30px 30px 100px;
+    padding: 12px 30px 60px;
     font-family: Arial, sans-serif;
 }
 
@@ -448,7 +457,7 @@ button.kop-knapp {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
 }
 
 .fakta-ruta {
@@ -461,7 +470,7 @@ button.kop-knapp {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 180px;
+    min-height: 156px;
 }
 
 .fakta-ikon {
@@ -516,7 +525,7 @@ button.kop-knapp {
 /* Mobil */
 @media (max-width: 500px) {
     .produktinformation {
-        padding: 20px 15px 60px;
+        padding: 10px 15px 36px;
     }
 
     .snabbfakta {
@@ -525,7 +534,7 @@ button.kop-knapp {
 
     .fakta-ruta {
         padding: 20px 10px;
-        min-height: 150px;
+        min-height: 132px;
     }
 
     .fakta-ruta p {
@@ -553,95 +562,11 @@ button.kop-knapp {
     overflow: hidden;
 }
 
-/* Vänster och höger peach-form */
-.rod-fortsattning::before,
-.rod-fortsattning::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: 90px;
-    height: 100%;
-    background: #f2c99e;
-    opacity: 0.22;
-    pointer-events: none;
-    z-index: 0;
-
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.35) 8%,
-        black 18%,
-        black 100%
-    );
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, 0.35) 8%,
-        black 18%,
-        black 100%
-    );
-}
-
-/* Vänster sida */
-.rod-fortsattning::before {
-    left: 0;
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        72% 8%,
-        100% 16%,
-        68% 24%,
-        100% 32%,
-        74% 40%,
-        100% 48%,
-        66% 56%,
-        100% 64%,
-        72% 72%,
-        100% 80%,
-        70% 88%,
-        100% 96%,
-        78% 100%,
-        0 100%
-    );
-}
-
-/* Höger sida */
-.rod-fortsattning::after {
-    right: 0;
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        100% 100%,
-        22% 100%,
-        0 96%,
-        30% 88%,
-        0 80%,
-        28% 72%,
-        0 64%,
-        34% 56%,
-        0 48%,
-        26% 40%,
-        0 32%,
-        32% 24%,
-        0 16%,
-        28% 8%
-    );
-}
-
 /* Innehållet ska ligga framför */
 .produkt-sektion,
 .produktinformation {
     position: relative;
     z-index: 1;
-}
-
-/* Lite mildare på mobil */
-@media (max-width: 750px) {
-    .rod-fortsattning::before,
-    .rod-fortsattning::after {
-        width: 45px;
-        opacity: 0.16;
-    }
 }
 
 /* Offentlig lagertillgänglighet för Exile */
@@ -668,7 +593,7 @@ button.kop-knapp {
     position: relative;
     z-index: 1;
     width: 100vw;
-    margin: clamp(90px, 10vw, 145px) 0 0 calc(50% - 50vw);
+    margin: clamp(90px, 7vw, 116px) 0 0 calc(50% - 50vw);
     padding: clamp(77px, 9vw, 128px) 32px clamp(135px, 12vw, 175px);
     /* Bakgrunden slutar före SVG-vågen, så sidobanden kan löpa
        obrutet bakom den genomskinliga delen av nederkanten. */
