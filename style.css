@@ -1471,9 +1471,13 @@ button.kop-knapp {
 }
 
 
-/* Dekorativa girlanger längs startsidans kanter */
+/* Dekorativa girlanger som börjar längst upp och följer med sidans scrollning */
+body {
+    position: relative;
+}
+
 .side-garland {
-    position: fixed !important;
+    position: absolute !important;
     top: 0 !important;
     bottom: auto !important;
     width: clamp(120px, 16vw, 220px) !important;
