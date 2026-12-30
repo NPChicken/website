@@ -1399,6 +1399,7 @@ button.kop-knapp {
 /* Girlanger längs startsidans kanter: börjar längst upp och slutar vid sidfoten.
    Teckningarna är gjorda för sidans hela höjd, därför styr höjden storleken. */
 .girland-yta {
+    display: flow-root; /* annars trycker draperiets marginal ner hela ytan */
     position: relative;
 }
 
