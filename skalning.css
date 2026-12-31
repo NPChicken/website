@@ -1,0 +1,157 @@
+/* Startsidan på skärmar från 1100 px: hela sidan visas som på en 13-tums iPad
+   (1366 px bred) och skalas upp eller ner, så att girlanderna hamnar rätt.
+   Zoomen sätts av skalning.js. Ändras ett vw- eller vh-värde i style.css
+   behöver motsvarande värde här ändras också. */
+html.skalad .girland-yta,
+html.skalad .spinroll-footer {
+    zoom: var(--skala);
+}
+
+html.skalad .draperi {
+    margin-top: 358.4px;
+    height: 358.4px;
+}
+
+html.skalad .rod-fortsattning {
+    min-height: 3072px;
+    padding-top: 174.08px;
+}
+
+html.skalad .kop-sektion h2 {
+    font-size: clamp(40px, 68.3px, 70px);
+}
+
+html.skalad .logga-container {
+    top: 593.92px;
+    width: min(calc(1366px - 48px), clamp(700px, 569.171px, 1200px));
+}
+
+html.skalad .spinroll-vision {
+    width: 1366px;
+    margin: clamp(90px, 95.62px, 116px) 0 0 calc(50% - 683px);
+    padding: clamp(77px, 122.94px, 128px) 32px clamp(135px, 163.92px, 175px);
+}
+
+html.skalad .spinroll-vision-intro {
+    margin: 0 auto clamp(47px, 81.96px, 85px);
+}
+
+html.skalad .spinroll-vision h2 {
+    font-size: clamp(43px, 81.96px, 82px);
+}
+
+html.skalad .spinroll-vision-content {
+    gap: clamp(30px, 79.228px, 84px);
+}
+
+html.skalad .spinroll-vision-story p {
+    font-size: clamp(16px, 19.807px, 18px);
+}
+
+html.skalad .spinroll-vision-story p:nth-child(3) {
+    font-size: clamp(18px, 24.588px, 22px);
+}
+
+html.skalad .spinroll-vision-ending {
+    font-size: clamp(18px, 25.271px, 23px) !important;
+}
+
+html.skalad .spinroll-games {
+    padding: clamp(108px, 163.92px, 175px) 28px clamp(90px, 136.6px, 145px);
+}
+
+html.skalad .spinroll-games-heading {
+    margin: 0 0 clamp(46px, 81.96px, 77px);
+}
+
+html.skalad .spinroll-games-heading h2 {
+    font-size: clamp(55px, 125.672px, 120px);
+}
+
+html.skalad .spinroll-games-heading > p {
+    font-size: clamp(17px, 23.222px, 21px);
+}
+
+html.skalad .spinroll-games-details {
+    padding: clamp(32px, 69.666px, 76px);
+}
+
+html.skalad .spinroll-games-details h3 {
+    font-size: clamp(66px, 98.352px, 102px);
+}
+
+html.skalad .spinroll-games-tagline {
+    font-size: clamp(19px, 27.32px, 25px) !important;
+}
+
+html.skalad .spinroll-games-outro {
+    font-size: clamp(16px, 23.222px, 20px);
+}
+
+html.skalad .spinroll-social {
+    padding: clamp(115px, 150.26px, 165px) 26px 0;
+}
+
+html.skalad .spinroll-social-inner {
+    gap: clamp(35px, 68.3px, 85px);
+}
+
+html.skalad .spinroll-social h2 {
+    font-size: clamp(55px, 87.424px, 91px);
+}
+
+html.skalad .spinroll-social-copy > p {
+    font-size: clamp(17px, 20.49px, 20px);
+}
+
+html.skalad .spinroll-social-button strong {
+    font-size: clamp(20px, 24.588px, 24px);
+}
+
+html.skalad .spinroll-social-stamp {
+    width: clamp(115px, 177.58px, 160px);
+    font-size: clamp(17px, 25.954px, 24px);
+}
+
+html.skalad .spinroll-social-bottom {
+    margin: clamp(30px, 68.3px, 70px) -26px 0;
+    font-size: clamp(11px, 17.758px, 17px);
+}
+
+html.skalad .spinroll-calendar {
+    padding: clamp(88px, 122.94px, 135px) 26px clamp(95px, 136.6px, 145px);
+}
+
+html.skalad .spinroll-calendar-header {
+    margin-bottom: clamp(35px, 68.3px, 62px);
+}
+
+html.skalad .spinroll-calendar-header h2 {
+    font-size: clamp(52px, 109.28px, 106px);
+}
+
+html.skalad .spinroll-calendar-header p {
+    font-size: clamp(16px, 20.49px, 19px);
+}
+
+html.skalad .spinroll-calendar-event {
+    gap: clamp(20px, 47.81px, 48px);
+    padding: clamp(20px, 40.98px, 30px);
+}
+
+html.skalad .spinroll-calendar-event-title {
+    font-size: clamp(23px, 40.98px, 32px);
+}
+
+html.skalad .spinroll-calendar-empty {
+    gap: clamp(20px, 54.64px, 44px);
+    padding: clamp(26px, 68.3px, 58px);
+}
+
+html.skalad .spinroll-calendar-empty h3 {
+    font-size: clamp(27px, 40.98px, 42px);
+}
+
+html.skalad .spinroll-social-bottom > span {
+    transform: translateY(-1.25px) rotate(atan2(calc(-1 * var(--ribbon-rise)), 1366px));
+}
