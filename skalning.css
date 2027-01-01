@@ -187,3 +187,15 @@ html.skalad .spinroll-social {
 html.skalad .spinroll-calendar {
     padding-bottom: 142px;
 }
+
+/* Bitarna som skalning.js lägger ut. Utan skript visas de hela bilderna. */
+.girland-bit {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-repeat: no-repeat;
+}
+
+.girlanger.delad img {
+    display: none;
+}
