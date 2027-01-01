@@ -1394,3 +1394,39 @@ button.kop-knapp {
     .spinroll-social-bottom { --ribbon-rise: 18.5px; padding-top: 25px; padding-bottom: 25px; }
     .spinroll-social-bottom > span { transform: translateY(-.75px) rotate(atan2(calc(-1 * var(--ribbon-rise)), 100vw)); }
 }
+
+
+/* Girlanger på startsidan. Varje teckning är gjord över hela sidan,
+   från toppen till sidfoten, och följer därför skärmens bredd. */
+body {
+    position: relative;
+}
+
+.girland-yta {
+    display: flow-root; /* annars trycker draperiets marginal ner innehållet */
+}
+
+.girlanger {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.girlanger img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: auto;
+}
+
+/* På smala skärmar skulle teckningarna täcka texten. */
+@media (max-width: 1099px) {
+    .girlanger { display: none; }
+}
