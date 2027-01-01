@@ -155,3 +155,35 @@ html.skalad .spinroll-calendar-empty h3 {
 html.skalad .spinroll-social-bottom > span {
     transform: translateY(-1.25px) rotate(atan2(calc(-1 * var(--ribbon-rise)), 1366px));
 }
+
+/* Finjustering mot konstnärens teckning (mätt i 1366 px bredd).
+   Sidan har ändrats sedan teckningen gjordes, så avstånden återställs här. */
+html.skalad .logga-container {
+    top: 565px;
+}
+
+html.skalad .produkt-sektion {
+    position: relative;
+    top: -46px;
+}
+
+html.skalad .snabbfakta {
+    position: relative;
+    top: 13px;
+}
+
+html.skalad .fakta-ruta {
+    min-height: 183px;
+}
+
+html.skalad .spinroll-vision {
+    margin-top: 203px;
+}
+
+html.skalad .spinroll-social {
+    padding-top: 157px;
+}
+
+html.skalad .spinroll-calendar {
+    padding-bottom: 142px;
+}
